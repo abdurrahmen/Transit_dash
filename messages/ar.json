@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "Transit DZ",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "search": "بحث",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "today": "اليوم"
+  },
+  "nav": {
+    "dashboard": "لوحة القيادة",
+    "files": "الملفات",
+    "clients": "العملاء",
+    "documents": "الوثائق",
+    "authorisations": "التراخيص",
+    "team": "الفريق",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات",
+    "audit": "سجل التدقيق",
+    "groupWork": "العمل",
+    "groupChecks": "الضوابط",
+    "groupTeam": "الفريق",
+    "groupAdmin": "الإدارة"
+  },
+  "breadcrumb": {
+    "home": "الصفحة الرئيسية",
+    "dashboard": "لوحة القيادة",
+    "files": "الملفات",
+    "clients": "العملاء",
+    "documents": "الوثائق",
+    "authorisations": "التراخيص",
+    "team": "الفريق",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات",
+    "audit": "سجل التدقيق",
+    "preview": "معاينة"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام",
+    "switchTheme": "تغيير المظهر"
+  },
+  "language": {
+    "french": "Français",
+    "arabic": "العربية",
+    "switchLanguage": "تغيير اللغة"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج",
+    "signUp": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "resetPassword": "إعادة تعيين كلمة المرور"
+  },
+  "preview": {
+    "title": "معاينة الواجهة",
+    "description": "تعرض هذه الصفحة واجهة التطبيق قبل تكامل قاعدة البيانات.",
+    "lightThemeTitle": "المظهر الفاتح",
+    "lightThemeDescription": "بدّل قائمة المظهر للتبديل بين الأوضاع الفاتحة والداكنة.",
+    "rtlTitle": "دعم RTL",
+    "rtlDescription": "بدّل قائمة اللغة للتبديل بين الفرنسية والعربية.",
+    "responsiveTitle": "تصميم متجاوب",
+    "responsiveDescription": "غيّر حجم المتصفح لرؤية السلوك المتجاوب في نقاط التوقف المختلفة."
+  }
+}

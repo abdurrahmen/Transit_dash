@@ -6,15 +6,15 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
 
 ## Tasks
 
-- [-] 1. Initialize project foundation and Git repository
+- [x] 1. Initialize project foundation and Git repository
   - Initialize Git repository with appropriate .gitignore rules
   - Create .env.example file with Supabase environment variable placeholders
   - Ensure node_modules, .next, and .env* (except .env.example) are ignored
   - Make initial commit
   - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-- [ ] 2. Implement design token system
-  - [~] 2.1 Create comprehensive app/globals.css with all design tokens
+- [x] 2. Implement design token system
+  - [x] 2.1 Create comprehensive app/globals.css with all design tokens
     - Define 60+ color tokens for light theme (:root) with exact hex values
     - Define 60+ color tokens for dark theme (.dark) with exact hex values
     - Include surface, brand, status, channel, chart, and sidebar token categories
@@ -23,14 +23,14 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Add Tailwind @theme inline mappings for all CSS variable tokens
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-  - [~] 2.2 Add Arabic typography overrides
+  - [x] 2.2 Add Arabic typography overrides
     - Create [lang="ar"] selector with Arabic-first font stack
     - Override typography scale sizes and line-heights for Arabic
     - Ensure overline is not uppercase in Arabic (uppercase with letter-spacing only for French)
     - _Requirements: 2.6, 3.6, 3.8, 3.9_
 
-- [ ] 3. Configure fonts and root layout
-  - [~] 3.1 Load IBM Plex fonts in app/layout.tsx
+- [x] 3. Configure fonts and root layout
+  - [x] 3.1 Load IBM Plex fonts in app/layout.tsx
     - Load IBM Plex Sans with variable weight for Latin text using next/font
     - Load IBM Plex Sans Arabic with weights 400, 500, 600, 700 using next/font
     - Load IBM Plex Mono with weights 400, 500 for identifiers using next/font
@@ -38,7 +38,7 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Create CSS variables --font-plex-sans, --font-plex-arabic, --font-plex-mono
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
 
-  - [~] 3.2 Set up root layout with theme and direction providers
+  - [x] 3.2 Set up root layout with theme and direction providers
     - Wrap application in next-themes ThemeProvider with light default theme
     - Wrap application in shadcn DirectionProvider with lang and dir attributes
     - Apply font CSS variables to body element
@@ -46,8 +46,8 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Add suppressHydrationWarning to html element for theme support
     - _Requirements: 4.3, 14.1, 14.2, 14.5, 14.6, 16.4, 17.1, 17.2, 17.3, 17.4_
 
-- [ ] 4. Set up internationalization infrastructure
-  - [~] 4.1 Configure next-intl with locale cookie management
+- [x] 4. Set up internationalization infrastructure
+  - [x] 4.1 Configure next-intl with locale cookie management
     - Create lib/i18n/request.ts with next-intl configuration
     - Configure French (fr) as default locale and Arabic (ar) as available locale
     - Read locale preference from 'locale' cookie
@@ -55,14 +55,14 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Add error handling for missing translation keys
     - _Requirements: 4.1, 4.2, 4.5, 4.6_
 
-  - [~] 4.2 Create translation message files
+  - [x] 4.2 Create translation message files
     - Create messages/fr.json with common, nav, theme, and language keys
     - Create messages/ar.json with common, nav, theme, and language keys
     - Include ICU plural forms for Arabic (all six: zero, one, two, few, many, other)
     - _Requirements: 4.4, 4.5_
 
-- [ ] 5. Configure Supabase clients for all contexts
-  - [~] 5.1 Create browser Supabase client
+- [x] 5. Configure Supabase clients for all contexts
+  - [x] 5.1 Create browser Supabase client
     - Create lib/supabase/client.ts exporting createClient function
     - Use createBrowserClient from @supabase/ssr
     - Validate NEXT_PUBLIC_SUPABASE_URL environment variable with clear error message
@@ -70,7 +70,7 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Import Database type from types/database.ts for type safety
     - _Requirements: 5.1, 5.6, 5.7, 5.8_
 
-  - [~] 5.2 Create server Supabase client
+  - [x] 5.2 Create server Supabase client
     - Create lib/supabase/server.ts exporting async createClient function
     - Use createServerClient from @supabase/ssr with cookies() store
     - Implement getAll and setAll cookie methods
@@ -78,36 +78,36 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Import Database type from types/database.ts for type safety
     - _Requirements: 5.2, 5.5_
 
-  - [~] 5.3 Create proxy session refresh logic
+  - [x] 5.3 Create proxy session refresh logic
     - Create lib/supabase/proxy.ts with session refresh helper function
     - Create proxy.ts at project root that calls session helper
     - Export proxy function that refreshes session and handles redirects
     - _Requirements: 5.3, 5.4_
 
-  - [~] 5.4 Create placeholder database types file
+  - [x] 5.4 Create placeholder database types file
     - Create types/database.ts with empty Database type structure
     - Include placeholder for Tables, Views, Functions, and Enums
     - Add comment that this will be populated in M1
     - _Requirements: 5.6_
 
-- [~] 6. Checkpoint - Verify foundation setup
+- [x] 6. Checkpoint - Verify foundation setup
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Implement format utility functions
-  - [~] 7.1 Create money formatting utility
+- [x] 7. Implement format utility functions
+  - [x] 7.1 Create money formatting utility
     - Create lib/format/money.ts with formatMoney function
     - Use fr-DZ locale for all numeric formatting in both French and Arabic
     - Format amounts with two decimals followed by space and "DA" (French) or "د.ج" (Arabic)
     - Return safe fallback for invalid inputs (NaN, non-numbers)
     - _Requirements: 6.1, 6.6, 6.8_
 
-  - [~] 7.2 Create number formatting utility
+  - [x] 7.2 Create number formatting utility
     - Create lib/format/numbers.ts with formatNumber function
     - Use fr-DZ locale for thousand separators and decimal formatting
     - Use same format for both French and Arabic locales
     - _Requirements: 6.2, 6.6_
 
-  - [~] 7.3 Create date formatting utility
+  - [x] 7.3 Create date formatting utility
     - Create lib/format/dates.ts with formatDate function
     - Support 'short' format (dd/MM/yyyy) and 'long' format with month names
     - Use fr-DZ locale for short format in both languages
@@ -116,14 +116,14 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Return em dash placeholder (—) for invalid dates
     - _Requirements: 6.3, 6.6, 6.7, 6.9_
 
-  - [~] 7.4 Create phone formatting utility
+  - [x] 7.4 Create phone formatting utility
     - Create lib/format/phones.ts with formatPhone function
     - Use libphonenumber-js to parse E.164 format phone numbers
     - Format to national display format (0550 12 34 56)
     - Return original string unchanged for invalid phone formats
     - _Requirements: 6.4, 6.10_
 
-  - [~] 7.5 Create file size formatting utility
+  - [x] 7.5 Create file size formatting utility
     - Create lib/format/file-sizes.ts with formatFileSize function
     - Calculate and format bytes into human-readable sizes (o, Ko, Mo, Go)
     - Use fr-DZ locale for number formatting
@@ -172,8 +172,8 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Test zero bytes edge case
     - _Requirements: 6.5, 6.6, 7.5_
 
-- [ ] 9. Configure Vitest testing infrastructure
-  - [~] 9.1 Create Vitest configuration file
+- [x] 9. Configure Vitest testing infrastructure
+  - [x] 9.1 Create Vitest configuration file
     - Create vitest.config.ts with React plugin support
     - Configure path aliases to match TypeScript (@/ alias)
     - Set test environment to Node.js
@@ -194,13 +194,13 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Verify guard test passes for all source files
     - _Requirements: 7.6, 18.5_
 
-- [ ] 10. Install and configure shadcn/ui components
-  - [~] 10.1 Verify shadcn CLI project setup
+- [x] 10. Install and configure shadcn/ui components
+  - [x] 10.1 Verify shadcn CLI project setup
     - Verify components.json has rtl: true and pointer: true settings
     - Verify Radix base is configured correctly
     - _Requirements: 10.8_
 
-  - [~] 10.2 Install required shadcn components
+  - [x] 10.2 Install required shadcn components
     - Install button component (npx shadcn@latest add button)
     - Install card component (npx shadcn@latest add card)
     - Install avatar component (npx shadcn@latest add avatar)
@@ -210,17 +210,17 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Install direction component (npx shadcn@latest add direction)
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
 
-  - [~] 10.3 Restyle components with design tokens
+  - [ ] 10.3 Restyle components with design tokens
     - Update all installed components to use CSS variables from globals.css
     - Replace hardcoded Tailwind colors with design token references
     - Ensure all components use logical CSS properties for RTL support
     - _Requirements: 10.9_
 
-- [~] 11. Checkpoint - Verify components and tests
+- [x] 11. Checkpoint - Verify components and tests
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 12. Build custom Sidebar component
-  - [~] 12.1 Create Sidebar component structure
+  - [x] 12.1 Create Sidebar component structure
     - Create components/layout/sidebar.tsx as Server Component
     - Implement 248px width when expanded, 64px when collapsed
     - Apply navy background color using --sidebar tokens
@@ -228,7 +228,7 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Create semantic nav element with ARIA landmarks
     - _Requirements: 11.2, 11.4, 11.5, 11.11_
 
-  - [~] 12.2 Implement Sidebar navigation groups
+  - [x] 12.2 Implement Sidebar navigation groups
     - Display placeholder logo and firm name in sidebar header
     - Create navigation groups: Work, Checks, Team, Admin with overline labels
     - Style navigation items with icons from lucide-react
@@ -236,13 +236,13 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Use ScrollArea for navigation content
     - _Requirements: 11.6, 11.7, 11.8_
 
-  - [~] 12.3 Add Sidebar responsive behavior
+  - [-] 12.3 Add Sidebar responsive behavior
     - Implement drawer behavior below 1024px viewport width
     - Create hamburger menu button for mobile that toggles drawer
     - Ensure drawer slides in from start edge (left in LTR, right in RTL)
     - _Requirements: 11.9_
 
-  - [~] 12.4 Create SidebarToggle client component
+  - [-] 12.4 Create SidebarToggle client component
     - Create components/layout/sidebar-toggle.tsx as 'use client' component
     - Implement collapse/expand button with ChevronLeft/ChevronRight icons
     - On click, set 'sidebar-collapsed' cookie and call router.refresh()
@@ -250,7 +250,7 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - _Requirements: 11.5_
 
 - [ ] 13. Build Topbar component
-  - [~] 13.1 Create Topbar structure
+  - [x] 13.1 Create Topbar structure
     - Create components/layout/topbar.tsx as Server Component
     - Implement 56px fixed height with bg-card background
     - Add border-b with border-border color
@@ -259,13 +259,13 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Use semantic header element
     - _Requirements: 11.3, 11.11_
 
-  - [~] 13.2 Implement Topbar breadcrumb navigation
+  - [-] 13.2 Implement Topbar breadcrumb navigation
     - Create breadcrumb component at start of topbar
     - Render breadcrumb items as links (except last item as text)
     - Separate items with "/" separator
     - _Requirements: 11.10_
 
-  - [~] 13.3 Add Topbar action buttons
+  - [ ] 13.3 Add Topbar action buttons
     - Add search button in center of topbar
     - Create placeholder for user menu at end of topbar
     - Ensure proper spacing between all topbar elements
@@ -323,8 +323,8 @@ This milestone establishes the foundational infrastructure layer for Transit DZ:
     - Verify sidebar collapse and drawer behavior work correctly
     - _Requirements: 12.4, 12.5, 12.6, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6_
 
-- [ ] 16. Create queries folder structure
-  - [~] 16.1 Create queries directory and README
+- [x] 16. Create queries folder structure
+  - [x] 16.1 Create queries directory and README
     - Create queries/ directory at project root
     - Create queries/README.md explaining SQL file execution order and conventions
     - Document that M0 contains no SQL files (database setup begins in M1)

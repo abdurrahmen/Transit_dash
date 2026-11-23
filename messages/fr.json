@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "Transit DZ",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "search": "Rechercher",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "today": "Aujourd'hui"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "files": "Dossiers",
+    "clients": "Clients",
+    "documents": "Documents",
+    "authorisations": "Autorisations",
+    "team": "Équipe",
+    "notifications": "Notifications",
+    "settings": "Paramètres",
+    "audit": "Journal d'audit",
+    "groupWork": "TRAVAIL",
+    "groupChecks": "CONTRÔLES",
+    "groupTeam": "ÉQUIPE",
+    "groupAdmin": "ADMINISTRATION"
+  },
+  "breadcrumb": {
+    "home": "Accueil",
+    "dashboard": "Tableau de bord",
+    "files": "Dossiers",
+    "clients": "Clients",
+    "documents": "Documents",
+    "authorisations": "Autorisations",
+    "team": "Équipe",
+    "notifications": "Notifications",
+    "settings": "Paramètres",
+    "audit": "Journal d'audit",
+    "preview": "Aperçu"
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "switchTheme": "Changer de thème"
+  },
+  "language": {
+    "french": "Français",
+    "arabic": "العربية",
+    "switchLanguage": "Changer de langue"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signUp": "Créer un compte",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "resetPassword": "Réinitialiser le mot de passe"
+  },
+  "preview": {
+    "title": "Aperçu de l'interface",
+    "description": "Cette page démontre l'interface de l'application avant l'intégration de la base de données.",
+    "lightThemeTitle": "Thème clair",
+    "lightThemeDescription": "Basculez le menu du thème pour changer entre les modes clair et sombre.",
+    "rtlTitle": "Support RTL",
+    "rtlDescription": "Basculez le menu de langue pour changer entre français et arabe.",
+    "responsiveTitle": "Design réactif",
+    "responsiveDescription": "Redimensionnez le navigateur pour voir le comportement responsive à différents points de rupture."
+  }
+}

@@ -23,6 +23,9 @@
 #ignore all the .sql files 
 *.sql
 
+# ignore all the .md files 
+*.md
+
 
 # misc
 .DS_Store

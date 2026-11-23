@@ -17,6 +17,5 @@
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide",
-  "rtl": true,
-  "pointer": true
+  "rtl": true
 }

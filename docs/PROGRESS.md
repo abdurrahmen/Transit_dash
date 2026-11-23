@@ -2,16 +2,16 @@
 
 ## Milestones
 
-- [ ] M0: Foundation
-  - [ ] Git initialization
-  - [ ] Project scaffold with shadcn CLI
-  - [ ] Design tokens and typography
-  - [ ] next-intl setup
-  - [ ] Supabase clients
-  - [ ] lib/format with tests
-  - [ ] AppShell components
-  - [ ] Guard tests
-  - [ ] Quality: build passes, shell works in FR/AR + light/dark + 1440px/390px
+- [x] M0: Foundation
+  - [x] Git initialization
+  - [x] Project scaffold with shadcn CLI
+  - [x] Design tokens and typography
+  - [x] next-intl setup
+  - [x] Supabase clients
+  - [x] lib/format with tests
+  - [x] AppShell components
+  - [x] Guard tests
+  - [x] Quality: build passes, shell works in FR/AR + light/dark + 1440px/390px
 
 - [ ] M1: Accounts, Firm & Team
   - [ ] SQL: 000, 001, 002, 006, 007, 008, 009, 010, 011 (team_members), 012
@@ -94,8 +94,8 @@
   - [ ] Quality: all checks pass; setup ≤10 steps; ready for production
 
 ## Current Status
-**Working on:** Not started
-**Next step:** Begin M0 Foundation
+**Working on:** M0 complete; starting M1 (Accounts, Firm & Team)
+**Next step:** Prepare SQL files (000, 001, 002, 006, 007, 008, 009, 010, 011, 012) for Supabase console execution
 
 ## Blockers
 None
