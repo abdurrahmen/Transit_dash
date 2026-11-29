@@ -58,16 +58,17 @@
   --chart-4: #64748B;
   --chart-5: #B42318;
 
-  /* ========== Sidebar Colors (Navy in both themes) ========== */
-  --sidebar: #0B2239;
-  --sidebar-foreground: #D5DFEC;
-  --sidebar-muted: #93A7C0;
-  --sidebar-accent: #12304F;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-active: #1A4066;
-  --sidebar-primary: #2DD4BF;
-  --sidebar-border: #1C3856;
-  --sidebar-ring: #5BB0E6;
+  /* ========== Sidebar Colors ========== */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0E1A2B;
+  --sidebar-muted: #64748B;
+  --sidebar-accent: #EDF1F6;
+  --sidebar-accent-foreground: #0E1A2B;
+  --sidebar-active: #E3F0F8;
+  --sidebar-active-foreground: #08486C;
+  --sidebar-primary: #0B5C8A;
+  --sidebar-border: #DCE2EA;
+  --sidebar-ring: #0B5C8A;
 
   /* ========== Border Radius ========== */
   --radius: 0.5rem;
@@ -198,13 +199,14 @@
   --chart-4: #94A3B8;
   --chart-5: #F4786C;
 
-  /* ========== Sidebar Colors (Darker Navy in dark theme) ========== */
+  /* ========== Sidebar Colors ========== */
   --sidebar: #07111E;
   --sidebar-foreground: #C9D5E4;
   --sidebar-muted: #8AA0BA;
   --sidebar-accent: #10253B;
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-active: #17385A;
+  --sidebar-active-foreground: #FFFFFF;
   --sidebar-primary: #2DD4BF;
   --sidebar-border: #17304A;
   --sidebar-ring: #5BB0E6;
@@ -318,6 +320,7 @@ html[lang="ar"] {
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -544,10 +547,83 @@ body {
 }
 
 /* ========================================
-   Print Styles
+   Print Stylesheet
    ======================================== */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
 @media print {
-  .no-print {
+  /* Hide the application shell, sidebars, navigation, menus, tabs, and action buttons */
+  aside,
+  header,
+  nav,
+  .app-sidebar,
+  [data-slot="dialog"],
+  [data-slot="popover"],
+  [role="tablist"],
+  .no-print,
+  button,
+  .print-hidden {
     display: none !important;
   }
+
+  /* Force clean black text on white backgrounds */
+  body,
+  html,
+  main,
+  div,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  table,
+  td,
+  th {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Card styling with break-inside: avoid */
+  [data-slot="card"],
+  .card,
+  article,
+  section {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 12px !important;
+    box-shadow: none !important;
+  }
+
+  /* Table styling */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #e5e7eb !important;
+    padding: 4px 6px !important;
+  }
+
+  /* Print header displayed at the top */
+  .print-only-header {
+    display: block !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid #000000 !important;
+  }
 }
+

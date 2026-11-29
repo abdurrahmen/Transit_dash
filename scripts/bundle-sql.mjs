@@ -10,7 +10,7 @@ if (!fs.existsSync(queriesDir)) {
 
 const files = fs
   .readdirSync(queriesDir)
-  .filter((f) => /^\d{3}_.*\.sql$/.test(f))
+  .filter((f) => /^\d{3}[a-z]?_.*\.sql$/.test(f))
   .sort();
 
 let bundled = `-- Transit DZ - Bundled SQL Migration File\n-- Generated on: ${new Date().toISOString()}\n-- Run in numeric order in Supabase SQL editor\n\n`;

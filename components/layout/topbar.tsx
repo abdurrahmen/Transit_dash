@@ -1,96 +1,118 @@
 import { headers, cookies } from 'next/headers';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { ChevronRight, Search } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { ChevronRight } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
+import { can } from '@/lib/auth/context';
 import { LanguageSwitch } from './language-switch';
 import { ThemeMenu } from './theme-menu';
-
-/**
- * Topbar Component
- * 
- * Server Component that renders the main application topbar.
- * - Height: 56px fixed
- * - Background: bg-card
- * - Border: border-b with border-border color
- * - Layout: flexbox with space-between alignment
- * - Padding: 16px horizontal (using logical properties)
- * - Semantic header element
- * - Breadcrumb navigation at start
- * - Search button in center
- * - User menu placeholder at end
- * 
- * Requirements: 11.3, 11.10, 11.11
- */
+import { UserMenu } from './user-menu';
+import { TopbarSearchTrigger } from './topbar-search-trigger';
+import { NotificationsPopover } from './notifications-popover';
+import type { AppUserContext } from '@/lib/auth/types';
+import type { NotificationRecord } from '@/lib/domain/notifications';
 
 interface BreadcrumbItem {
   label: string;
   href?: string;
 }
 
-/**
- * Parse pathname into breadcrumb items with internationalized labels
- */
 async function getBreadcrumbs(pathname: string): Promise<BreadcrumbItem[]> {
   const t = await getTranslations('breadcrumb');
-  
-  // Split path and filter empty segments
   const segments = pathname.split('/').filter(Boolean);
-  
-  // Always start with home
+
+  if (segments.length === 0 || (segments.length === 1 && segments[0] === 'dashboard')) {
+    return [{ label: t('dashboard') }];
+  }
+
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: t('home'), href: '/' }
+    { label: t('home'), href: '/dashboard' }
   ];
-  
-  // Build breadcrumbs from path segments
+
   let currentPath = '';
   for (const segment of segments) {
+    if (segment === 'dashboard') continue;
     currentPath += `/${segment}`;
-    
-    // Check if we have a translation for this segment
-    // Use the segment key, or fall back to the segment itself
-    let label: string;
-    try {
-      label = t(segment);
-    } catch {
-      // If no translation exists, use the segment as-is
-      label = segment;
-    }
-    
+    const label = t.has(segment as Parameters<typeof t.has>[0])
+      ? t(segment as Parameters<typeof t>[0])
+      : segment;
+
     breadcrumbs.push({
       label,
       href: currentPath
     });
   }
-  
+
   return breadcrumbs;
 }
 
 interface TopbarProps {
   mobileMenu?: React.ReactNode;
+  context?: AppUserContext | null;
 }
 
-export async function Topbar({ mobileMenu }: TopbarProps = {}) {
-  let pathname = '/';
+export async function Topbar({ mobileMenu, context }: TopbarProps = {}) {
+  let pathname = '/dashboard';
   try {
     const headersList = await headers();
-    pathname = headersList.get('x-pathname') || '/';
+    pathname = headersList.get('x-pathname') || '/dashboard';
   } catch {
-    // Graceful fallback when headers() called outside request context (e.g. tests)
-    pathname = '/';
+    pathname = '/dashboard';
   }
 
-  let locale = 'fr';
+  let locale = 'fr' as 'fr' | 'ar';
   try {
     const cookieStore = await cookies();
-    locale = cookieStore.get('locale')?.value || 'fr';
+    locale = (cookieStore.get('locale')?.value || 'fr') as 'fr' | 'ar';
   } catch {
     locale = 'fr';
   }
-  
+
   const breadcrumbs = await getBreadcrumbs(pathname);
-  
+  const tSearch = await getTranslations('search');
+
+  const user = context?.profile ? {
+    name: context.profile.full_name,
+    email: context.profile.email,
+  } : undefined;
+
+  // Fetch notifications and live deadline risk count
+  let notifications: NotificationRecord[] = [];
+  let unreadNotificationsCount = 0;
+  let deadlinesAtRiskCount = 0;
+
+  if (context?.user?.id) {
+    try {
+      const supabase = await createClient();
+      const [notifsRes, unreadRes, deadlinesRes] = await Promise.all([
+        supabase
+          .from('notifications')
+          .select('id, firm_id, user_id, type, file_id, payload, read_at, created_at')
+          .eq('user_id', context.user.id)
+          .order('created_at', { ascending: false })
+          .limit(8),
+        supabase
+          .from('notifications')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', context.user.id)
+          .is('read_at', null),
+        supabase
+          .from('file_deadlines')
+          .select('file_id', { count: 'exact', head: true })
+          .in('severity', ['overdue', 'soon']),
+      ]);
+
+      notifications = (notifsRes.data as NotificationRecord[]) || [];
+      unreadNotificationsCount = unreadRes.count || 0;
+      deadlinesAtRiskCount = deadlinesRes.count || 0;
+    } catch {
+      // Safe fallback if supabase client cannot be created
+    }
+  }
+
+  const canCreateFile = can(context || null, 'files.create');
+  const canCreateClient = can(context || null, 'clients.write');
+
   return (
     <header
       className="flex h-14 items-center justify-between border-b border-border bg-card px-4"
@@ -103,9 +125,9 @@ export async function Topbar({ mobileMenu }: TopbarProps = {}) {
           <ol className="flex items-center gap-2 text-sm">
             {breadcrumbs.map((item, index) => {
               const isLast = index === breadcrumbs.length - 1;
-              
+
               return (
-                <li key={item.href || item.label} className="flex items-center gap-2">
+                <li key={`${item.href || item.label}-${index}`} className="flex items-center gap-2">
                   {!isLast && item.href ? (
                     <>
                       <Link
@@ -127,28 +149,30 @@ export async function Topbar({ mobileMenu }: TopbarProps = {}) {
           </ol>
         </nav>
       </div>
-      
-      {/* Center: Search button */}
-      <div className="flex items-center">
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Search"
-          className="text-muted-foreground hover:text-foreground"
-        >
-          <Search className="size-4" />
-        </Button>
-      </div>
-      
-      {/* End: LanguageSwitch + ThemeMenu + User profile placeholder */}
+
+      {/* End: Global Search + Notifications + LanguageSwitch + ThemeMenu + User Menu */}
       <div className="flex items-center gap-2">
+        {context?.user?.id && (
+          <>
+            <TopbarSearchTrigger
+              userId={context.user.id}
+              canCreateFile={canCreateFile}
+              canCreateClient={canCreateClient}
+              label={tSearch('triggerLabel')}
+            />
+
+            <NotificationsPopover
+              notifications={notifications}
+              unreadCount={unreadNotificationsCount}
+              deadlinesAtRiskCount={deadlinesAtRiskCount}
+              locale={locale}
+            />
+          </>
+        )}
+
         <LanguageSwitch currentLocale={locale} />
         <ThemeMenu />
-        <Avatar size="sm">
-          <AvatarFallback className="bg-primary-subtle text-xs font-semibold text-primary-subtle-foreground">
-            TD
-          </AvatarFallback>
-        </Avatar>
+        <UserMenu user={user} />
       </div>
     </header>
   );

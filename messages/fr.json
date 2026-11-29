@@ -1,76 +1,1726 @@
 {
-  "common": {
-    "appName": "Transit DZ",
-    "loading": "Chargement...",
-    "error": "Erreur",
-    "save": "Enregistrer",
-    "cancel": "Annuler",
-    "search": "Rechercher",
-    "confirm": "Confirmer",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "close": "Fermer",
-    "back": "Retour",
+  "a11y": {
+    "breadcrumb": "Fil d’Ariane",
+    "collapseSidebar": "Replier la barre latérale",
+    "expandSidebar": "Déplier la barre latérale",
+    "mainNav": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "topbar": "Barre supérieure"
+  },
+  "audit": {
+    "actions": {
+      "authorisations": {
+        "delete": "Autorisation supprimée",
+        "insert": "Autorisation créée",
+        "update": "Autorisation modifiée"
+      },
+      "business_rules": {
+        "delete": "Règle de gestion supprimée",
+        "insert": "Règle de gestion ajoutée",
+        "update": "Règle modifiée"
+      },
+      "checklist_items": {
+        "delete": "Élément de checklist supprimé",
+        "insert": "Élément de checklist ajouté",
+        "update": "Élément de checklist modifié"
+      },
+      "clients": {
+        "delete": "Client supprimé",
+        "insert": "Client créé",
+        "update": "Client modifié"
+      },
+      "delegates": {
+        "delete": "Habilitation annulée",
+        "insert": "Habilitation créée",
+        "update": "Habilitation modifiée"
+      },
+      "document_templates": {
+        "delete": "Modèle de document supprimé",
+        "insert": "Modèle de document créé",
+        "update": "Modèle de document modifié"
+      },
+      "document_types": {
+        "delete": "Type de document supprimé",
+        "insert": "Type de document créé",
+        "update": "Type de document modifié"
+      },
+      "document_versions": {
+        "delete": "Version supprimée",
+        "insert": "Nouvelle version",
+        "update": "Version modifiée"
+      },
+      "documents": {
+        "delete": "Document supprimé",
+        "download": "Document téléchargé",
+        "insert": "Document ajouté",
+        "update": "Document modifié"
+      },
+      "member_roles": {
+        "delete": "Rôle retiré",
+        "insert": "Rôle attribué",
+        "update": "Rôles modifiés"
+      },
+      "memberships": {
+        "delete": "Membre retiré",
+        "insert": "Membre ajouté",
+        "update": "Membre modifié"
+      },
+      "product_families": {
+        "delete": "Famille de produits supprimée",
+        "insert": "Famille de produits créée",
+        "update": "Famille de produits modifiée"
+      },
+      "shipping_files": {
+        "delete": "Dossier supprimé",
+        "insert": "Dossier créé",
+        "update": "Dossier modifié"
+      }
+    },
+    "columns": {
+      "authorisations": {
+        "expires_on": "Date d'expiration",
+        "obtained_on": "Date d'obtention",
+        "reference": "Référence",
+        "requested_on": "Date de demande",
+        "single_window_entered_on": "Saisie au Guichet unique",
+        "status": "Statut"
+      },
+      "business_rules": {
+        "value": "Valeur de la règle"
+      },
+      "clients": {
+        "address": "Adresse",
+        "archived_at": "Archivage",
+        "city": "Ville",
+        "email": "E-mail",
+        "name": "Nom du client",
+        "nif": "NIF",
+        "nis": "NIS",
+        "phone": "Téléphone",
+        "trade_register_no": "Registre de commerce"
+      },
+      "common": {
+        "active": "Actif",
+        "code": "Code",
+        "created_at": "Date de création",
+        "description": "Description",
+        "name": "Nom",
+        "new": "Nouvel état",
+        "status": "Statut",
+        "updated_at": "Date de mise à jour",
+        "value": "Valeur"
+      },
+      "shipping_files": {
+        "arrived_on": "Date d'arrivée",
+        "assigned_to": "Assigné à",
+        "bill_of_lading_no": "N° Connaissement",
+        "customs_channel": "Circuit douanier",
+        "declaration_lodged_on": "Date de dépôt",
+        "declaration_no": "N° Déclaration",
+        "declaration_notes": "Notes de déclaration",
+        "declaration_status": "Statut de déclaration",
+        "delivery_order_no": "N° Bon à délivrer",
+        "delivery_order_received_on": "Date de réception BAD",
+        "goods_description": "Description des marchandises",
+        "stage": "Étape",
+        "status": "Statut"
+      }
+    },
+    "description": "Historique immuable de toutes les actions, modifications et téléchargements au sein du cabinet.",
+    "diff": {
+      "newValue": "Nouvelle valeur",
+      "oldValue": "Ancienne valeur",
+      "showLess": "Afficher moins",
+      "showMore": "Afficher plus",
+      "title": "Modifications détaillées"
+    },
+    "empty": "Aucune entrée trouvée dans le journal d'audit",
+    "entities": {
+      "authorisations": "Autorisation",
+      "business_rules": "Règle de gestion",
+      "checklist_items": "Élément de checklist",
+      "clients": "Client",
+      "delegates": "Habilitation signataire",
+      "document_templates": "Modèle de document",
+      "document_types": "Type de document",
+      "document_versions": "Version de document",
+      "documents": "Document",
+      "member_roles": "Rôles du membre",
+      "memberships": "Membre",
+      "product_families": "Famille de produits",
+      "shipping_files": "Dossier"
+    },
+    "filters": {
+      "allEntities": "Toutes les entités",
+      "allPersons": "Tous les auteurs",
+      "button": "Filtres",
+      "entityType": "Type d'entité",
+      "fileFilter": "Dossier",
+      "from": "Du",
+      "person": "Auteur",
+      "to": "Au"
+    },
+    "genericOps": {
+      "delete": "Suppression",
+      "insert": "Création",
+      "update": "Modification"
+    },
+    "headers": {
+      "action": "Action",
+      "record": "Enregistrement",
+      "summary": "Résumé",
+      "when": "Date et heure",
+      "who": "Auteur"
+    },
     "next": "Suivant",
+    "paginationInfo": "Page {page} sur {totalPages} ({total} entrées)",
     "previous": "Précédent",
-    "today": "Aujourd'hui"
-  },
-  "nav": {
-    "dashboard": "Tableau de bord",
-    "files": "Dossiers",
-    "clients": "Clients",
-    "documents": "Documents",
-    "authorisations": "Autorisations",
-    "team": "Équipe",
-    "notifications": "Notifications",
-    "settings": "Paramètres",
-    "audit": "Journal d'audit",
-    "groupWork": "TRAVAIL",
-    "groupChecks": "CONTRÔLES",
-    "groupTeam": "ÉQUIPE",
-    "groupAdmin": "ADMINISTRATION"
-  },
-  "breadcrumb": {
-    "home": "Accueil",
-    "dashboard": "Tableau de bord",
-    "files": "Dossiers",
-    "clients": "Clients",
-    "documents": "Documents",
-    "authorisations": "Autorisations",
-    "team": "Équipe",
-    "notifications": "Notifications",
-    "settings": "Paramètres",
-    "audit": "Journal d'audit",
-    "preview": "Aperçu"
-  },
-  "theme": {
-    "light": "Clair",
-    "dark": "Sombre",
-    "system": "Système",
-    "switchTheme": "Changer de thème"
-  },
-  "language": {
-    "french": "Français",
-    "arabic": "العربية",
-    "switchLanguage": "Changer de langue"
+    "systemActor": "Système",
+    "title": "Journal d'audit"
   },
   "auth": {
+    "checkEmail": "Vérifiez votre boîte e-mail pour confirmer votre compte, puis connectez-vous.",
+    "confirmPassword": "Confirmer le mot de passe",
+    "createAccountToAccept": "Créer un compte pour accepter",
+    "email": "Adresse e-mail",
+    "footer": "Transit DZ · Gestion des dossiers de dédouanement",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotSubtitle": "Entrez votre adresse e-mail pour recevoir le lien de réinitialisation",
+    "forgotTitle": "Récupération du compte",
+    "fullName": "Nom complet",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "locale": "Langue d'affichage",
+    "loginSubtitle": "Système de gestion pour commissionnaires en douane",
+    "loginTitle": "Connexion à votre espace",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "password": "Mot de passe",
+    "phone": "Numéro de téléphone",
+    "profile": "Mon profil",
+    "registerSubtitle": "Rejoignez votre cabinet ou créez un nouvel espace",
+    "registerTitle": "Créer un compte",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "resetSent": "Un e-mail de réinitialisation a été envoyé si le compte existe.",
+    "resetSubtitle": "Choisissez un mot de passe sécurisé pour votre compte",
+    "resetTitle": "Nouveau mot de passe",
+    "saved": "Mot de passe mis à jour avec succès",
+    "sendResetLink": "Envoyer le lien",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
     "signUp": "Créer un compte",
-    "email": "Adresse e-mail",
-    "password": "Mot de passe",
-    "forgotPassword": "Mot de passe oublié ?",
-    "resetPassword": "Réinitialiser le mot de passe"
+    "sign_out": "Se déconnecter",
+    "user_menu": "Menu utilisateur"
   },
-  "preview": {
-    "title": "Aperçu de l'interface",
-    "description": "Cette page démontre l'interface de l'application avant l'intégration de la base de données.",
-    "lightThemeTitle": "Thème clair",
-    "lightThemeDescription": "Basculez le menu du thème pour changer entre les modes clair et sombre.",
-    "rtlTitle": "Support RTL",
-    "rtlDescription": "Basculez le menu de langue pour changer entre français et arabe.",
-    "responsiveTitle": "Design réactif",
-    "responsiveDescription": "Redimensionnez le navigateur pour voir le comportement responsive à différents points de rupture."
+  "authorisations": {
+    "actions": {
+      "markObtained": "Marquer comme obtenue",
+      "markRefused": "Marquer comme refusée",
+      "markRequested": "Marquer comme demandée",
+      "markSingleWindow": "Marquer saisie au guichet unique",
+      "newAuthorisation": "Nouvelle autorisation",
+      "openFile": "Ouvrir le dossier"
+    },
+    "allClients": "Tous les clients",
+    "allStatuses": "Tous les statuts",
+    "columns": {
+      "actions": "Actions",
+      "client": "Client",
+      "expiresOn": "Expire le",
+      "file": "Dossier",
+      "kind": "Type d'autorisation",
+      "reference": "Référence / N°",
+      "requestedOn": "Demandé le",
+      "singleWindow": "Guichet unique",
+      "status": "Statut"
+    },
+    "delete": {
+      "description": "Êtes-vous sûr de vouloir supprimer l'autorisation « {name} » ? Cette action est irréversible.",
+      "title": "Supprimer l'autorisation"
+    },
+    "errors": {
+      "expiresBeforeObtained": "La date d'expiration ne peut être antérieure à la date d'obtention.",
+      "obtainedBeforeRequested": "La date d'obtention ne peut être antérieure à la date de demande.",
+      "obtainedOnRequired": "La date d'obtention est obligatoire pour une autorisation obtenue."
+    },
+    "fileList": {
+      "noAuthorisations": "Aucune autorisation enregistrée pour ce dossier.",
+      "subtitle": "Autorisations techniques et certificats requis pour ce dédouanement.",
+      "title": "Autorisations & Certificats du dossier"
+    },
+    "filterClient": "Client",
+    "filterStatus": "Statut",
+    "noAuthorisations": "Aucune autorisation enregistrée.",
+    "noExpiring": "Aucune autorisation arrivant à échéance prochainement.",
+    "noTodo": "Aucune autorisation à demander ou en cours.",
+    "notEntered": "Non saisi",
+    "searchPlaceholder": "Rechercher par type, organisme, référence ou client...",
+    "sheet": {
+      "attachedScanName": "Scan joint",
+      "clientLabel": "Client",
+      "editDesc": "Mettre à jour les informations, statuts et dates d'échéance.",
+      "editTitle": "Modifier l'autorisation",
+      "expiresOnLabel": "Date d'expiration",
+      "fileLabel": "Dossier associé",
+      "issuingBodyLabel": "Organisme émetteur (Ministère, Direction...)",
+      "kindLabel": "Type / Nature",
+      "newDesc": "Enregistrer une nouvelle autorisation ou certificat requis.",
+      "newTitle": "Nouvelle autorisation",
+      "noFileLinked": "Aucun dossier (générique client)",
+      "noOpenFilesForClient": "Aucun dossier ouvert pour ce client",
+      "noScanAttached": "Aucun scan joint pour le moment.",
+      "notesLabel": "Notes & observations",
+      "notesPlaceholder": "Ajouter des observations, réserves ou détails...",
+      "obtainedOnLabel": "Date d'obtention",
+      "referenceLabel": "N° de référence / dossier",
+      "refusedNotesPlaceholder": "Indiquer impérativement le motif du refus...",
+      "replaceScan": "Remplacer le scan",
+      "requestedOnLabel": "Date de dépôt / demande",
+      "scanAttachmentLabel": "Document scanné",
+      "searchOrTypeKind": "Rechercher ou saisir un type...",
+      "selectClient": "Sélectionner un client",
+      "selectFile": "Sélectionner un dossier",
+      "selectKind": "Sélectionner ou saisir un type",
+      "singleWindowHelp": "Cochez si l'autorisation a été enregistrée sur la plateforme du guichet unique.",
+      "singleWindowLabel": "Saisie effectuée au guichet unique",
+      "statusDatesHeading": "Dates et suivi d'instruction",
+      "statusLabel": "Statut",
+      "uploadScanButton": "Téléverser le scan de l'autorisation",
+      "useCustomKind": "Utiliser « {name} »"
+    },
+    "singleWindowNotEntered": "Non saisi au guichet unique",
+    "status": {
+      "expiredBadge": "Expirée",
+      "expiringSoonBadge": "Expire bientôt",
+      "obtained": "Obtenue",
+      "refused": "Refusée",
+      "requested": "Demandée",
+      "to_request": "À demander"
+    },
+    "subtitle": "Suivi des demandes d'autorisations techniques, certificats et guichet unique.",
+    "tabs": {
+      "all": "Toutes les autorisations",
+      "expiring": "Échéance proche",
+      "todo": "À demander / En cours"
+    },
+    "title": "Autorisations et Certificats",
+    "toasts": {
+      "deleted": "Autorisation supprimée avec succès.",
+      "markedRequested": "{kind} marquée comme demandée",
+      "markedSingleWindow": "{kind} marquée saisie au guichet unique",
+      "saved": "Autorisation enregistrée avec succès."
+    }
+  },
+  "breadcrumb": {
+    "audit": "Journal d'audit",
+    "authorisations": "Autorisations",
+    "clients": "Clients",
+    "dashboard": "Tableau de bord",
+    "documents": "Documents",
+    "files": "Dossiers",
+    "firm": "Cabinet",
+    "home": "Accueil",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "team": "Équipe"
+  },
+  "checklists": {
+    "description": "Configuration des familles de marchandises et des documents requis.",
+    "documentTypes": {
+      "active": "Actif",
+      "archiveAction": "Archiver",
+      "archiveConfirmDesc": "Ce type de document n'apparaîtra plus dans les check-lists des nouveaux dossiers, mais reste présent sur les dossiers qui l'utilisent déjà.",
+      "archiveConfirmTitle": "Archiver ce type de document ?",
+      "archived": "Archivé",
+      "moveDown": "Descendre",
+      "moveUp": "Monter",
+      "name": "Nom du document",
+      "position": "Ordre",
+      "restoreAction": "Restaurer",
+      "restoreConfirmDesc": "Ce type de document réapparaîtra dans la configuration des check-lists.",
+      "restoreConfirmTitle": "Restaurer ce type de document ?",
+      "save": "Créer le document",
+      "saving": "Création...",
+      "scope": "Portée",
+      "scopeClient": "Client",
+      "scopeFile": "Dossier",
+      "scopeLockedHint": "La portée d'un document (dossier ou client) est fixée définitivement à la création.",
+      "status": "Statut",
+      "title": "Types de documents douaniers"
+    },
+    "documentTypesTab": "Types de documents",
+    "families": {
+      "archiveAction": "Archiver la famille",
+      "archiveConfirmDesc": "Cette famille ne sera plus proposée lors de la création de nouveaux dossiers, mais ses dossiers en cours conservent leurs exigences.",
+      "archiveConfirmTitle": "Archiver cette famille de produits ?",
+      "archivedBadge": "Archivée",
+      "clientScopeHeader": "Documents du client",
+      "description": "Description (facultative)",
+      "editorTitle": "Configuration de la famille",
+      "fileScopeHeader": "Documents du dossier",
+      "name": "Nom de la famille",
+      "noteNotice": "Les modifications de documents s'appliquent immédiatement à tous les dossiers en cours de cette famille.",
+      "requiredCount": "{count, plural, =0 {0 document requis} one {1 document requis} other {# documents requis}}",
+      "restoreAction": "Restaurer la famille",
+      "restoreConfirmDesc": "Cette famille sera de nouveau disponible pour la création de nouveaux dossiers.",
+      "restoreConfirmTitle": "Restaurer cette famille ?",
+      "save": "Enregistrer les modifications",
+      "savedToast": "Modifications enregistrées",
+      "stateNotUsed": "Non requis",
+      "stateOptional": "Facultatif",
+      "stateRequired": "Obligatoire",
+      "title": "Familles de marchandises"
+    },
+    "familiesTab": "Familles de produits",
+    "newDocumentType": "Nouveau type de document",
+    "newFamily": "Nouvelle famille",
+    "title": "Familles & Check-lists"
+  },
+  "clients": {
+    "contacts": {
+      "addContact": "Ajouter un contact",
+      "deleteAction": "Supprimer",
+      "deleteConfirmDesc": "Cette action retirera ce contact de la fiche client.",
+      "deleteConfirmTitle": "Supprimer ce contact ?",
+      "editContact": "Modifier le contact",
+      "email": "Adresse e-mail",
+      "empty": "Aucun contact enregistré pour ce client.",
+      "isPrimary": "Contact principal pour ce client",
+      "jobTitle": "Fonction / Poste",
+      "name": "Nom et prénom",
+      "notes": "Notes",
+      "phone": "Numéro de téléphone",
+      "primaryBadge": "Principal",
+      "save": "Enregistrer le contact",
+      "title": "Contacts de l'entreprise"
+    },
+    "detail": {
+      "archiveAction": "Archiver le client",
+      "archiveConfirmDesc": "Le client ne figurera plus dans les sélecteurs de nouveaux dossiers, mais ses dossiers existants restent conservés.",
+      "archiveConfirmTitle": "Archiver ce client ?",
+      "archivedBadge": "Archivé",
+      "contactsTab": "Contacts",
+      "documentsTab": "Documents",
+      "editAction": "Modifier la fiche",
+      "filesTab": "Dossiers",
+      "m3Notice": "Le suivi des dossiers de ce client sera disponible avec le module Dossiers.",
+      "m4Notice": "La gestion des documents clients (Registre de commerce, Mandat) sera disponible avec le module Documents.",
+      "newFileAction": "Nouveau dossier",
+      "overviewTab": "Vue d'ensemble",
+      "restoreAction": "Restaurer le client",
+      "restoreConfirmDesc": "Le client sera à nouveau disponible pour la création de nouveaux dossiers.",
+      "restoreConfirmTitle": "Restaurer ce client ?",
+      "summaryFilesCount": "Dossiers en cours : {open} | Clôturés : {closed}"
+    },
+    "emptyDescription": "Commencez par ajouter votre premier client importateur.",
+    "emptyTitle": "Aucun client trouvé",
+    "form": {
+      "address": "Adresse complète",
+      "addressSection": "Adresse et localisation",
+      "bankName": "Banque de domiciliation",
+      "bankSection": "Coordonnées bancaires",
+      "cancel": "Annuler",
+      "city": "Ville",
+      "conflictError": "Ce client a été modifié entre-temps. Rechargez la page.",
+      "contactSection": "Coordonnées générales",
+      "duplicateNifError": "Un client avec ce NIF existe déjà.",
+      "duplicateNifLink": "Voir le client existant",
+      "email": "E-mail professionnel",
+      "identitySection": "Identification de l'entreprise",
+      "legalForm": "Forme juridique",
+      "name": "Raison sociale / Nom",
+      "nif": "Numéro d'Identification Fiscale (NIF)",
+      "nis": "Numéro d'Identification Statistique (NIS)",
+      "notes": "Remarques et particularités",
+      "notesSection": "Observations internes",
+      "phone": "Téléphone",
+      "save": "Enregistrer le client",
+      "saving": "Enregistrement...",
+      "selectLegalForm": "Sélectionner la forme",
+      "taxArticle": "Numéro d'Article d'imposition",
+      "titleEdit": "Modifier le client",
+      "titleNew": "Créer un nouveau client",
+      "tradeRegisterNo": "Numéro du Registre de Commerce (RC)",
+      "wilaya": "Wilaya"
+    },
+    "legalForms": {
+      "eurl": "EURL",
+      "other": "Autre",
+      "sarl": "SARL",
+      "snc": "SNC",
+      "sole_proprietorship": "Entreprise individuelle",
+      "spa": "SPA"
+    },
+    "newClient": "Nouveau client",
+    "searchPlaceholder": "Rechercher par nom, NIF, RC ou téléphone...",
+    "showArchived": "Afficher les archivés",
+    "subtitle": "Importateurs et entreprises clientes du cabinet",
+    "table": {
+      "actions": "Actions",
+      "city": "Ville",
+      "name": "Client",
+      "nif": "NIF",
+      "noContact": "Aucun contact",
+      "noFiles": "0 dossier",
+      "openFiles": "Dossiers en cours",
+      "primaryContact": "Contact principal",
+      "status": "Statut"
+    },
+    "title": "Clients"
+  },
+  "common": {
+    "actions": {
+      "cancel": "Annuler"
+    },
+    "appName": "Transit DZ",
+    "back": "Retour",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "details": "Détails",
+    "edit": "Modifier",
+    "error": "Erreur",
+    "loading": "Chargement...",
+    "more": "Plus",
+    "next": "Suivant",
+    "no": "Non",
+    "noReason": "Aucun motif spécifié",
+    "none": "Aucun(e)",
+    "open": "Ouvrir",
+    "optional": "Optionnel",
+    "previous": "Précédent",
+    "reload": "Recharger",
+    "reset": "Réinitialiser",
+    "save": "Enregistrer",
+    "saved": "Enregistré avec succès",
+    "saving": "Enregistrement...",
+    "search": "Rechercher",
+    "skipToContent": "Aller au contenu principal",
+    "status": "Statut",
+    "success": "Opération réussie",
+    "system": "Système",
+    "today": "Aujourd'hui",
+    "unassigned": "Non assigné",
+    "yes": "Oui"
+  },
+  "dashboard": {
+    "greeting": "Bonjour, {name}",
+    "inviteMember": "Inviter un collaborateur",
+    "newClient": "Nouveau client",
+    "newFile": "Nouveau dossier",
+    "quickActions": "Actions rapides",
+    "widgets": {
+      "attention_files": {
+        "empty": "Aucun dossier bloqué ou en circuit rouge",
+        "noProgressTitle": "Sans mise à jour depuis {days} jours",
+        "redChannelTitle": "Circuit rouge non apuré",
+        "seeList": "Voir",
+        "title": "Dossiers à surveiller",
+        "viewAll": "Voir les dossiers prioritaires"
+      },
+      "authorisations": {
+        "empty": "Aucune autorisation en attente ou expirante",
+        "expired": "Expirées",
+        "expiringSoon": "Expire bientôt",
+        "nextExpiring": "Prochaines autorisations à échéance",
+        "title": "Autorisations & Ministères",
+        "todo": "À demander / En cours",
+        "viewAll": "Voir toutes les autorisations"
+      },
+      "deadlines_at_risk": {
+        "empty": "Aucune échéance critique pour le moment",
+        "title": "Échéances critiques",
+        "viewAll": "Voir toutes les échéances"
+      },
+      "documents_queue": {
+        "empty": "Aucun document en attente ou rejeté",
+        "missing": "Manquants",
+        "oldestWaiting": "Plus anciens en attente de vérification",
+        "rejected": "Rejetés",
+        "title": "File des documents",
+        "toVerify": "À vérifier",
+        "viewAll": "Voir la gestion documentaire"
+      },
+      "files_by_stage": {
+        "a11yCaption": "Répartition des dossiers ouverts par étape d'importation maritime",
+        "countHeader": "Nombre de dossiers",
+        "stageHeader": "Étape",
+        "title": "Dossiers par étape",
+        "viewAll": "Voir la répartition complète"
+      },
+      "my_declarations": {
+        "empty": "Aucune déclaration en cours",
+        "inPreparation": "En préparation",
+        "lodgedNoChannel": "Déposées sans circuit",
+        "readyToLodge": "Prêtes à déposer",
+        "title": "Mes déclarations",
+        "viewAll": "Voir mes dossiers",
+        "waitingForDelegate": "En attente d'un signataire"
+      },
+      "my_files": {
+        "createFirstFile": "Créer mon premier dossier",
+        "firstUseDesc": "Créez votre premier dossier pour commencer le suivi de vos opérations de transit.",
+        "firstUseTitle": "Aucun dossier pour le moment",
+        "nextStep": "Prochaine étape",
+        "noAssignedFiles": "Aucun dossier assigné en cours",
+        "title": "Mes dossiers en cours",
+        "viewAll": "Voir tous mes dossiers"
+      },
+      "recently_closed": {
+        "empty": "Aucun dossier clôturé récemment",
+        "title": "Récemment clôturés",
+        "viewAll": "Voir les dossiers archivés"
+      },
+      "signing_authority": {
+        "activeSigners": "{count, plural, one {# signataire habilité} other {# signataires habilités}}",
+        "declareSigner": "Déclarer qui peut signer",
+        "noSigners": "Aucun signataire habilité",
+        "noSignersDesc": "Conformément au Décret 10-288, vous devez déclarer au moins un signataire habilité auprès des douanes pour déposer des déclarations en détail.",
+        "noticeWarning": "Délai de notification douane expiré ou proche",
+        "pendingNotices": "{count, plural, one {# annulation à notifier aux douanes} other {# annulations à notifier aux douanes}}",
+        "recordNotified": "Enregistrer la notification aux douanes",
+        "title": "Habilitation à signer"
+      },
+      "team_workload": {
+        "title": "Charge de travail de l'équipe",
+        "unassigned": "Non assignés",
+        "viewAll": "Voir tous les dossiers"
+      }
+    }
+  },
+  "declaration": {
+    "actions": {
+      "backToPreparation": "Retour en préparation",
+      "markLodged": "Enregistrer le dépôt",
+      "markReady": "Marquer prête à déposer",
+      "start": "Démarrer la préparation"
+    },
+    "channel": {
+      "changeButton": "Modifier le circuit",
+      "inspectionOn": "Visite physique prévue le",
+      "labels": {
+        "green": "Circuit Vert (Contrôle non requis)",
+        "orange": "Circuit Orange (Contrôle documentaire)",
+        "red": "Circuit Rouge (Contrôle physique et documentaire)"
+      },
+      "names": {
+        "green": "Circuit Vert",
+        "orange": "Circuit Orange",
+        "red": "Circuit Rouge"
+      },
+      "notScheduled": "Non programmée",
+      "recordButton": "Enregistrer le circuit douanier",
+      "recordedOn": "Enregistré le",
+      "title": "Circuit douanier",
+      "unknown": "Circuit douanier non renseigné",
+      "unknownHelp": "Enregistrez la décision des douanes dès réception."
+    },
+    "details": {
+      "lodgedBy": "Déposée par",
+      "lodgedOn": "Déposée le",
+      "number": "N° d'enregistrement (ALCES)"
+    },
+    "incompleteDialog": {
+      "confirmButton": "Marquer prête à déposer malgré tout",
+      "description": "Les documents suivants ne sont pas encore validés. Vous devez fournir un motif pour continuer.",
+      "reasonHelp": "Ce motif sera consigné dans l'historique et la chronologie du dossier (au moins 10 caractères).",
+      "reasonLabel": "Pourquoi souhaitez-vous continuer ?",
+      "reasonMinLength": "Le motif doit comporter au moins 10 caractères.",
+      "reasonPlaceholder": "Indiquez les raisons pour lesquelles la déclaration peut être finalisée malgré ces documents...",
+      "title": "Certains documents requis ne sont pas vérifiés",
+      "unverifiedListTitle": "{count, plural, =1 {1 document non vérifié} other {# documents non vérifiés}}"
+    },
+    "lodgeDialog": {
+      "badRequiredAlert": "Enregistrez le bon à délivrer avant le dépôt. Une note des douanes du {date} l'exige.",
+      "declarationNoHelp": "Numéro officiel enregistré dans ALCES (3 à 30 caractères).",
+      "declarationNoLabel": "Numéro de déclaration ALCES",
+      "description": "Saisissez le numéro d'enregistrement attribué dans le système ALCES et la date effective de dépôt.",
+      "errors": {
+        "badRequiredInline": "Le bon à délivrer est obligatoire pour déposer à cette date.",
+        "declarationNoBounds": "Le numéro de déclaration doit comporter entre 3 et 30 caractères.",
+        "lodgedOnFuture": "La date de dépôt ne peut pas être dans le futur."
+      },
+      "lodgedOnLabel": "Date de dépôt",
+      "recordDeliveryOrder": "Enregistrer le bon à délivrer",
+      "submitButton": "Valider le dépôt",
+      "successToast": "Déclaration déposée. Enregistrez le circuit douanier dès réception.",
+      "title": "Enregistrer le dépôt de la déclaration"
+    },
+    "notes": {
+      "label": "Notes et consignes ALCES",
+      "placeholder": "Ajouter des notes, numéros de quittance ou instructions de dédouanement...",
+      "saveButton": "Enregistrer les notes",
+      "title": "Observations sur la déclaration"
+    },
+    "progressAria": "Progression de la déclaration",
+    "readiness": {
+      "badMissing": "Bon à délivrer non enregistré",
+      "badMissingAlert": "Enregistrez le bon à délivrer avant le dépôt. Une note des douanes du {date} l'exige.",
+      "badRecorded": "Bon à délivrer enregistré (N° {number})",
+      "badRequiredFrom": "Requis pour les déclarations déposées à compter du {date}",
+      "canSignNo": "Vous n'êtes pas habilité à signer",
+      "canSignNoHelp": "Un signataire agréé doit enregistrer le dépôt de la déclaration",
+      "canSignYes": "Vous êtes habilité à signer et pouvez enregistrer le dépôt",
+      "canSignYesHelp": "Votre compte dispose d'un agrément douanier actif avec pouvoir de signature",
+      "docsAllVerified": "Tous les documents requis sont vérifiés",
+      "docsRatio": "{verified} sur {total} vérifiés",
+      "docsWarning": "Certains documents requis sont en attente ou manquants",
+      "recordDeliveryOrder": "Enregistrer le bon à délivrer",
+      "title": "Avant le dépôt",
+      "viewDocuments": "Voir les documents"
+    },
+    "statuses": {
+      "in_preparation": "En préparation",
+      "lodged": "Déposée",
+      "not_started": "Non démarrée",
+      "ready_to_lodge": "Prête à déposer"
+    },
+    "title": "Déclaration en détail",
+    "toasts": {
+      "notesSaved": "Notes de la déclaration enregistrées",
+      "readyToLodgeSuccess": "Déclaration marquée prête à déposer"
+    },
+    "tooltips": {
+      "cannotPrepare": "Seuls les déclarants agréés peuvent préparer les déclarations",
+      "cannotSign": "Seuls les déclarants agréés peuvent signer"
+    }
+  },
+  "documents": {
+    "actions": {
+      "addDocument": "Ajouter un document",
+      "newVersion": "Nouvelle version",
+      "open": "Consulter",
+      "reject": "Rejeter",
+      "upload": "Téléverser",
+      "uploadNewVersion": "Téléverser nouvelle version",
+      "verify": "Vérifier",
+      "versions": "Historique"
+    },
+    "add": {
+      "clientScope": "Portée client",
+      "description": "Sélectionnez le type de document et téléversez un ou plusieurs fichiers.",
+      "filesLabel": "Fichier(s) à téléverser",
+      "optional": "optionnel",
+      "selectTypePlaceholder": "Sélectionner un type...",
+      "title": "Ajouter un document",
+      "titleLabel": "Titre ou libellé spécifique",
+      "titlePlaceholder": "Ex. Facture commerciale originale N° 402",
+      "typeLabel": "Type de document"
+    },
+    "checklistSubtitle": "Documents requis pour ce dossier selon la famille de marchandises.",
+    "checklistTitle": "Liste de contrôle des documents",
+    "clientDocumentTag": "Document client",
+    "clientDocumentsSubtitle": "Documents permanents du client applicables à l'ensemble des dossiers.",
+    "clientDocumentsTitle": "Documents du client",
+    "delete": {
+      "description": "Êtes-vous sûr de vouloir supprimer ce document et toutes ses versions associées ? Cette action est irréversible.",
+      "title": "Supprimer le document"
+    },
+    "dropzone": {
+      "allowedFormatsHint": "PDF, JPG, PNG, DOCX, XLSX (taille maximale 20 Mo)",
+      "clickToUpload": "Cliquez pour téléverser",
+      "dropSingleOrBrowse": "Déposer le fichier ou cliquer pour parcourir",
+      "orDragAndDrop": "ou glissez-déposez vos fichiers",
+      "remove": "Supprimer",
+      "retry": "Réessayer",
+      "saving": "Enregistrement des métadonnées...",
+      "uploaded": "Téléversé (v{version})",
+      "uploading": "Téléversement vers le stockage..."
+    },
+    "errors": {
+      "fileTooLarge": "Le fichier dépasse la taille maximale autorisée de 20 Mo.",
+      "invalidFileType": "Format de fichier non autorisé. Formats acceptés : PDF, JPG, PNG, DOCX, XLSX.",
+      "missingType": "Le type de document est requis avant le téléversement.",
+      "savingFailed": "Échec de l'enregistrement des métadonnées du document.",
+      "uploadFailed": "Échec du téléversement vers le stockage."
+    },
+    "fileClosedNotice": "Ce dossier est clôturé. Les modifications et ajouts de documents sont verrouillés.",
+    "noChecklistItems": "Aucun document requis configuré pour cette famille.",
+    "noOtherDocuments": "Aucun autre document téléversé pour le moment.",
+    "otherDocumentsSubtitle": "Documents complémentaires ou non listés dans la liste de contrôle.",
+    "otherDocumentsTitle": "Autres documents",
+    "queue": {
+      "actions": {
+        "open": "Consulter",
+        "reject": "Rejeter",
+        "upload": "Téléverser",
+        "uploadNewVersion": "Nouvelle version",
+        "verify": "Valider"
+      },
+      "allAssignees": "Tous les assignés",
+      "allClients": "Tous les clients",
+      "allTypes": "Tous les types",
+      "clientBadge": "Client",
+      "columns": {
+        "actions": "Actions",
+        "assignedTo": "Assigné à",
+        "client": "Client",
+        "documentType": "Type de document",
+        "fileNumber": "N° Dossier",
+        "fileOrClient": "Dossier / Client",
+        "nextDeadline": "Prochaine échéance",
+        "reason": "Motif",
+        "rejectedBy": "Rejeté par",
+        "uploadedAt": "Date de téléversement",
+        "uploadedBy": "Téléversé par",
+        "version": "Version"
+      },
+      "filterAssignee": "Assigné à",
+      "filterClient": "Client",
+      "filterType": "Type de document",
+      "noMissing": "Aucun document requis manquant pour les dossiers ouverts.",
+      "noRejected": "Aucun document rejeté actuellement.",
+      "noToVerify": "Aucun document en attente de vérification.",
+      "searchPlaceholder": "Rechercher par client, type ou dossier...",
+      "subtitle": "Suivi global des vérifications en attente, rejets et documents manquants.",
+      "system": "Système",
+      "tabs": {
+        "missing": "Manquants",
+        "rejected": "Rejetés",
+        "toVerify": "À vérifier"
+      },
+      "title": "File de tri des documents",
+      "unassigned": "Non assigné",
+      "uploadDialog": {
+        "title": "Téléverser {name}"
+      }
+    },
+    "reject": {
+      "confirmReject": "Confirmer le rejet",
+      "description": "Indiquez le motif précis du rejet pour « {name} » (au moins 5 caractères).",
+      "reasonHelp": "Ce motif sera visible par toute l'équipe et archivé dans l'audit.",
+      "reasonLabel": "Motif du rejet",
+      "reasonMinLength": "Le motif du rejet doit comporter au moins 5 caractères.",
+      "reasonPlaceholder": "Ex. Cachet illisible, page manquante, document expiré...",
+      "rejecting": "Rejet en cours...",
+      "title": "Rejeter le document"
+    },
+    "rejectionReason": "Motif du rejet",
+    "reverifyWarning": {
+      "description": "Ce document est déjà vérifié. Le téléversement d'une nouvelle version remettra le document en attente de vérification. Souhaitez-vous continuer ?",
+      "proceed": "Continuer le téléversement",
+      "title": "Remplacement d'un document vérifié"
+    },
+    "status": {
+      "missing": "Manquant",
+      "pending": "En attente",
+      "rejected": "Rejeté",
+      "verified": "Vérifié"
+    },
+    "versions": {
+      "button": "Versions",
+      "download": "Télécharger",
+      "noVersions": "Aucune version archivée.",
+      "title": "Historique des versions",
+      "totalVersions": "{count, plural, =1 {1 version} other {# versions}}",
+      "unknownUploader": "Utilisateur inconnu"
+    }
+  },
+  "errors": {
+    "generic": "Une erreur inattendue est survenue. Veuillez réessayer.",
+    "rpc": {
+      "already_member": "Cet utilisateur appartient déjà à un cabinet de transit.",
+      "assignee_not_member": "La personne assignée doit être membre actif du cabinet.",
+      "bad_required": "Le bon à délivrer doit être enregistré avant le dépôt de la déclaration.",
+      "cannot_sign": "Seuls les déclarants habilités au registre légal peuvent signer les déclarations.",
+      "checklist_incomplete": "Certains documents requis de la liste de contrôle ne sont pas vérifiés.",
+      "declaration_no_invalid": "Le numéro de déclaration doit comporter entre 3 et 30 caractères.",
+      "declaration_not_lodged": "La déclaration doit être déposée avant d'enregistrer le circuit.",
+      "declaration_not_ready": "La déclaration n'est pas prête à être déposée.",
+      "delegate_exists": "Un enregistrement actif d'habilitation existe déjà pour cette personne.",
+      "file_not_open": "Ce dossier est clôturé ou annulé et ne peut plus être modifié.",
+      "forbidden": "Action non autorisée pour vos rôles actuels.",
+      "invalid_rule_key": "Clé de règle métier non reconnue.",
+      "invalid_rule_value": "La valeur spécifiée pour cette règle est hors des limites autorisées.",
+      "invitation_email_mismatch": "L'adresse e-mail de connexion ne correspond pas à l'invitation.",
+      "invitation_invalid": "Ce lien d'invitation est invalide ou expiré.",
+      "last_owner": "Opération refusée : le cabinet doit conserver au moins un propriétaire actif.",
+      "lodged_on_invalid": "La date de dépôt de la déclaration est invalide ou dans le futur.",
+      "no_roles": "Vous devez attribuer au moins un rôle.",
+      "not_found": "L'élément demandé est introuvable.",
+      "reason_required": "Un motif valide d'au moins 10 caractères est requis pour continuer."
+    },
+    "unauthorized": "Vous n'avez pas l'autorisation d'effectuer cette opération.",
+    "validation": "Données saisies invalides. Veuillez vérifier les champs."
+  },
+  "files": {
+    "actions": {
+      "actionsButton": "Actions",
+      "assignFiles": "Réassigner",
+      "cancel": "Annuler le dossier",
+      "cancelConfirmButton": "Confirmer l'annulation",
+      "cancelDialogDesc": "Veuillez préciser le motif obligatoire de l'annulation. Cette action est irréversible.",
+      "cancelDialogDescription": "Veuillez préciser le motif obligatoire de l'annulation. Cette action est irréversible.",
+      "cancelDialogTitle": "Annuler le dossier",
+      "cancelFile": "Annuler le dossier",
+      "cancelReasonLabel": "Motif de l'annulation",
+      "cancelReasonPlaceholder": "Ex: Importation annulée par le client...",
+      "changeStage": "Changer d'étape",
+      "close": "Clôturer le dossier",
+      "closeConfirmButton": "Clôturer le dossier",
+      "closeConfirmDescription": "Le dossier passera en lecture seule et ne pourra plus être modifié. Êtes-vous sûr de vouloir continuer ?",
+      "closeConfirmTitle": "Confirmer la clôture du dossier",
+      "closeDialogDesc": "Le dossier passera en lecture seule et ne pourra plus être modifié dans cette version. Êtes-vous sûr de vouloir continuer ?",
+      "closeDialogTitle": "Confirmer la clôture du dossier",
+      "closeFile": "Clôturer le dossier",
+      "closeTooltip": "Passez d'abord le dossier en Livraison et facturation",
+      "closeTooltipNotClosable": "Passez d'abord le dossier en Livraison et facturation",
+      "edit": "Modifier les détails",
+      "editDetails": "Modifier les détails",
+      "openFilesSuffix": "dossier(s)",
+      "print": "Imprimer la fiche",
+      "printSummary": "Imprimer la fiche",
+      "reassign": "Réassigner le dossier",
+      "reassignTitle": "Réassigner le dossier",
+      "selectAssignee": "Sélectionner un collaborateur",
+      "selectAssigneePlaceholder": "Sélectionner un collaborateur...",
+      "title": "Actions sur le dossier",
+      "viewAudit": "Historique d'audit",
+      "viewAuditLog": "Journal d'audit"
+    },
+    "bulk": {
+      "assignBtn": "Attribuer",
+      "assignDescription": "Attribuer les dossiers sélectionnés à un collaborateur.",
+      "assignTitle": "Réassignation des dossiers",
+      "assignTo": "Assigner à",
+      "assignedCount": "{count} dossier(s) sélectionné(s)",
+      "confirmButton": "Confirmer l'attribution",
+      "description": "{count, plural, one {# dossier sélectionné} other {# dossiers sélectionnés}} à réassigner.",
+      "openFilesSuffix": "dossier(s) en cours",
+      "selectAssignee": "Nouveau responsable",
+      "selectAssigneePlaceholder": "Sélectionner un collaborateur...",
+      "title": "Réassignation groupée"
+    },
+    "changeStage": {
+      "backwardWarning": "Vous rétrogradez le dossier vers une étape antérieure. Une note explicative est obligatoirement requise.",
+      "backwardsNoteLabel": "Motif obligatoire de la rétrogradation",
+      "backwardsNotePlaceholder": "Précisez la raison de ce changement d'étape (obligatoire)...",
+      "backwardsWarning": "Vous rétrogradez le dossier vers une étape antérieure.",
+      "currentStage": "Étape actuelle",
+      "declarationNotLodged": "La déclaration doit être déposée avant de passer aux étapes de visite ou de droits.",
+      "dialogDescription": "Faites progresser ou rétrogradez l'étape de traitement.",
+      "dialogTitle": "Changer l'étape du dossier",
+      "lodgeDeclarationFirstHint": "Dépôt de déclaration requis au préalable",
+      "note": "Justification / Note explicative",
+      "notePlaceholder": "Indiquez la raison du changement d'étape...",
+      "noteRequiredForBackwards": "Une note explicative d'au moins 10 caractères est obligatoire pour rétrograder une étape.",
+      "saveBtn": "Mettre à jour l'étape",
+      "selectStage": "Sélectionner une étape",
+      "skippingStagesNotice": "Attention : vous sautez des étapes intermédiaires du processus.",
+      "targetStage": "Nouvelle étape",
+      "targetStageLabel": "Nouvelle étape",
+      "title": "Changer l'étape du dossier"
+    },
+    "channel": {
+      "channelLabel": "Circuit attribué",
+      "description": "Enregistrez le circuit attribué par le système douanier ALCES suite au dépôt de la déclaration.",
+      "dialogDescription": "Enregistrez le circuit attribué par la douane suite au dépôt de la déclaration.",
+      "dialogTitle": "Circuit douanier ALCES",
+      "green": "Circuit Vert (Admission pour conforme / Sans contrôle)",
+      "greenDesc": "Admission pour conforme / Sans contrôle",
+      "inspectionDateHint": "Obligatoire pour le circuit rouge, recommandée pour les autres circuits.",
+      "inspectionDateLabel": "Date de visite physique",
+      "inspectionOn": "Date de la visite physique",
+      "inspectionRequiredForRed": "La date de visite est recommandée pour le circuit rouge.",
+      "orange": "Circuit Orange (Contrôle documentaire)",
+      "orangeDesc": "Contrôle documentaire",
+      "recordedSuccess": "Circuit douanier enregistré avec succès",
+      "red": "Circuit Rouge (Visite physique et documentaire)",
+      "redDesc": "Visite physique et contrôle documentaire approfondi",
+      "selectChannelLabel": "Circuit attribué",
+      "title": "Résultat du circuit douanier"
+    },
+    "containers": {
+      "addContainer": "Ajouter un conteneur",
+      "addContainerButton": "Ajouter un conteneur",
+      "addDialogTitle": "Ajouter un conteneur",
+      "bicWarning": "Ce numéro ne respecte pas le format standard ISO 6346 (4 lettres suivies de 7 chiffres).",
+      "containerNo": "Numéro de conteneur",
+      "containerNoPlaceholder": "Ex: MSCU1234567",
+      "count": "{count, plural, zero {0 conteneur} one {1 conteneur} other {# conteneurs}}",
+      "deleteConfirm": "Êtes-vous sûr de vouloir retirer ce conteneur du dossier ?",
+      "deleteContainer": "Supprimer le conteneur",
+      "deleteDialogDescription": "Êtes-vous sûr de vouloir supprimer ce conteneur du dossier ?",
+      "deleteDialogTitle": "Supprimer le conteneur",
+      "editContainer": "Modifier le conteneur",
+      "editDialogTitle": "Modifier le conteneur",
+      "empty": "Aucun conteneur enregistré pour ce dossier",
+      "noContainers": "Aucun conteneur enregistré pour ce dossier.",
+      "nonStandardWarning": "Ce numéro ne respecte pas le format international ISO 6346 (4 lettres + 7 chiffres).",
+      "notes": "Notes / Observations",
+      "notesLabel": "Notes / Observations",
+      "notesPlaceholder": "Remarques ou particularités sur le conteneur...",
+      "numberLabel": "Numéro de conteneur",
+      "sealLabel": "Numéro de plomb / scellé",
+      "sealNo": "Numéro de plomb / scellé",
+      "sectionTitle": "Conteneurs",
+      "tableActions": "Actions",
+      "tableNotes": "Observations",
+      "tableNumber": "N° Conteneur",
+      "tableSeal": "N° Plomb / Scellé",
+      "tableType": "Type",
+      "tableWeight": "Poids brut (kg)",
+      "title": "Conteneurs",
+      "type": "Type de conteneur",
+      "typeLabel": "Type de conteneur",
+      "typePlaceholder": "Ex: 20' Dry, 40' High Cube...",
+      "weightKg": "Poids brut (kg)",
+      "weightLabel": "Poids brut (kg)"
+    },
+    "deadlines": {
+      "authorisation_expires": "Expiration autorisation",
+      "declaration_due": "Dépôt déclaration",
+      "removal_due": "Enlèvement portuaire",
+      "storage_ends": "Séjour MAD"
+    },
+    "deliveryOrder": {
+      "badNumber": "Numéro du BAD",
+      "badNumberPlaceholder": "Ex: BAD-2026-9874",
+      "description": "Conformément à la note douanière du 21/09/2026, l'enregistrement du BAD est requis avant le dépôt de la déclaration.",
+      "dialogDescription": "Renseignez le numéro et la date de réception du BAD émis par la compagnie maritime.",
+      "dialogTitle": "Enregistrement du Bon à délivrer (BAD)",
+      "numberLabel": "Numéro du BAD",
+      "receivedOn": "Date de réception du BAD",
+      "receivedOnLabel": "Date de réception du BAD",
+      "recordedSuccess": "Bon à délivrer enregistré avec succès",
+      "title": "Enregistrement du Bon à délivrer (BAD)"
+    },
+    "detail": {
+      "bank": {
+        "bank": "Banque domiciliataire",
+        "domiciliation": "Réf. Domiciliation",
+        "domiciliationBank": "Banque domiciliataire",
+        "domiciliationRef": "Réf. Domiciliation",
+        "invoiceAmount": "Montant facture",
+        "invoiceCurrency": "Devise de la facture",
+        "invoiceNo": "N° Facture",
+        "title": "Banque & Facture"
+      },
+      "cancelledBanner": "Ce dossier a été annulé le {date}. Motif : {reason}",
+      "channel": {
+        "green": "Circuit Vert",
+        "orange": "Circuit Orange",
+        "red": "Circuit Rouge"
+      },
+      "closedBanner": "Ce dossier a été clôturé le {date}.",
+      "customs": {
+        "changeChannel": "Modifier le circuit",
+        "channel": "Circuit douanier",
+        "channelLabel": "Circuit douanier",
+        "deliveredDate": "Date de livraison au client",
+        "deliveredOn": "Marchandises livrées le",
+        "dutiesDate": "Date de liquidation des droits",
+        "dutiesSettled": "Droits et taxes acquittés",
+        "inspectionDate": "Date de visite",
+        "notRecorded": "Non encore enregistré",
+        "recordChannel": "Enregistrer le circuit",
+        "recordChannelBtn": "Enregistrer le circuit",
+        "releasedDate": "Date de mainlevée (BAE)",
+        "releasedOn": "Mainlevée (BAE) accordée le",
+        "removedDate": "Date d'enlèvement portuaire",
+        "removedOn": "Marchandises enlevées le",
+        "setToday": "Aujourd'hui",
+        "title": "Douane & Sortie"
+      },
+      "deadlineKinds": {
+        "authorisation_expires": "Expiration autorisation",
+        "declaration_due": "Dépôt déclaration",
+        "removal_due": "Enlèvement portuaire",
+        "storage_ends": "Séjour MAD"
+      },
+      "deadlines": {
+        "empty": "Aucune échéance en cours pour ce dossier",
+        "noActiveDeadlines": "Aucune échéance en cours pour ce dossier.",
+        "title": "Échéances opérationnelles"
+      },
+      "declaration": {
+        "lodgedBy": "Déposée par",
+        "lodgedOn": "Déposée le",
+        "notes": "Observations douane",
+        "number": "N° d'enregistrement",
+        "status": "Statut ALCES",
+        "title": "Déclaration en détail"
+      },
+      "deliveryOrder": {
+        "notRecordedNotice": "Le Bon à délivrer n'a pas encore été enregistré.",
+        "number": "N° BAD",
+        "receivedOn": "Reçu le",
+        "recordBtn": "Enregistrer le BAD",
+        "recordButton": "Enregistrer le BAD",
+        "title": "Bon à délivrer (BAD)",
+        "waiting": "En attente du Bon à délivrer de la compagnie maritime"
+      },
+      "setToday": "Aujourd'hui",
+      "shipment": {
+        "actualArrival": "Arrivée effective",
+        "arrivedOn": "Date d'arrivée effective",
+        "bl": "Connaissement (B/L)",
+        "blNumber": "N° Connaissement (B/L)",
+        "dischargePort": "Port de déchargement",
+        "expectedArrival": "Arrivée prévue",
+        "incoterm": "Incoterm",
+        "loadingPort": "Port de chargement",
+        "originCountry": "Pays d'origine",
+        "originIncoterm": "Origine & Incoterm",
+        "ports": "Ports (Chargement / Déchargement)",
+        "setToday": "Aujourd'hui",
+        "shippingLine": "Armateur / Compagnie",
+        "title": "Transport & Expédition",
+        "vessel": "Navire",
+        "vesselName": "Navire"
+      },
+      "status": {
+        "cancelled": "Annulé",
+        "closed": "Clôturé",
+        "open": "En cours"
+      },
+      "summary": {
+        "assignedTo": "Assigné à",
+        "assignee": "Assigné à",
+        "client": "Client",
+        "clientRef": "Réf. client",
+        "createdBy": "Créé par",
+        "createdOn": "Créé le",
+        "creator": "Créé par",
+        "family": "Famille de produits",
+        "stage": "Étape actuelle",
+        "title": "Informations générales"
+      },
+      "tabs": {
+        "authorisations": "Autorisations",
+        "declaration": "Déclaration",
+        "documents": "Documents",
+        "overview": "Vue d'ensemble",
+        "timeline": "Historique"
+      }
+    },
+    "edit": {
+      "bankSection": "Domiciliation et facturation",
+      "conflictDesc": "Un autre utilisateur a modifié ce dossier pendant votre saisie. Rechargez la page pour afficher les données à jour sans écraser ses modifications.",
+      "conflictNotice": "Ce dossier a été modifié par un autre utilisateur. Rechargez la page.",
+      "conflictTitle": "Conflit de modification",
+      "customsSection": "Dates douanières et suivi",
+      "declarationNotesPlaceholder": "Observations particulières sur la déclaration...",
+      "reload": "Recharger la page",
+      "shipmentSection": "Transport et expédition",
+      "title": "Modifier les détails du dossier"
+    },
+    "errors": {
+      "conflict": "Ce dossier a été modifié par un autre utilisateur. Rechargez la page."
+    },
+    "form": {
+      "assignedTo": "Assigné à",
+      "assignedToLabel": "Assigné à",
+      "client": "Client / Importateur",
+      "clientLabel": "Client / Importateur",
+      "clientNameRequired": "La raison sociale ou le nom du client est obligatoire.",
+      "clientNifOptional": "Numéro d'Identification Fiscale (optionnel)",
+      "clientPlaceholder": "Sélectionner ou créer un client...",
+      "clientReference": "Référence client (optionnel)",
+      "clientReferenceLabel": "Référence client",
+      "clientReferencePlaceholder": "Ex: CMD-2026-0042",
+      "clientRequired": "Le client est obligatoire",
+      "createBtn": "Créer le dossier",
+      "createClientDialogTitle": "Nouveau client",
+      "createClientInline": "Créer un nouveau client",
+      "createFileSubmit": "Créer le dossier",
+      "createdSuccess": "Dossier {number} créé avec succès",
+      "creating": "Création en cours...",
+      "goodsDescription": "Désignation des marchandises",
+      "goodsDescriptionHint": "Précisez la nature des marchandises pour l'identification douanière",
+      "goodsDescriptionLabel": "Désignation des marchandises",
+      "goodsDescriptionPlaceholder": "Ex: Pièces détachées industrielles...",
+      "goodsDescriptionRequired": "La description des marchandises est obligatoire",
+      "initialStage": "Étape initiale",
+      "initialStageLabel": "Étape initiale",
+      "noClientsFound": "Aucun client trouvé.",
+      "productFamily": "Famille de produits",
+      "productFamilyLabel": "Famille de produits",
+      "productFamilyPlaceholder": "Sélectionner une famille...",
+      "productFamilyRequired": "La famille de produits est obligatoire",
+      "searchClientPlaceholder": "Rechercher par nom, NIF ou ville...",
+      "selectClient": "Sélectionner un client",
+      "selectProductFamily": "Sélectionner une famille...",
+      "subtitle": "Création rapide d'un dossier en moins d'une minute",
+      "title": "Nouveau dossier",
+      "titleEdit": "Modifier le dossier"
+    },
+    "list": {
+      "allAssignees": "Tous les assignés",
+      "allChannels": "Tous les circuits",
+      "allClients": "Tous les clients",
+      "allDeadlines": "Toutes les échéances",
+      "allStages": "Toutes les étapes",
+      "arrivedOn": "Arrivée",
+      "assignee": "Assigné à",
+      "assigneeMe": "Mes dossiers",
+      "billOfLading": "Connaissement",
+      "bulkAssignButton": "Assigner la sélection",
+      "channel": "Circuit",
+      "channelGreen": "Vert",
+      "channelNone": "Non renseigné",
+      "channelOrange": "Orange",
+      "channelRed": "Rouge",
+      "client": "Client",
+      "colAssignee": "Assigné à",
+      "colClient": "Client",
+      "colDeadline": "Échéance",
+      "colGoods": "Marchandises",
+      "colNumber": "N° Dossier",
+      "colStage": "Étape",
+      "colUpdated": "Mis à jour",
+      "createFile": "Nouveau dossier",
+      "createdOn": "Créé le",
+      "deadlineNone": "Sans échéance",
+      "deadlineOverdue": "En retard",
+      "deadlineSoon": "Imminentes",
+      "declarationNo": "N° Déclaration",
+      "declarationStatus": "Statut déclaration",
+      "deliveryOrderDate": "Date BAD",
+      "deliveryOrderNo": "N° BAD",
+      "description": "Marchandises",
+      "emptyDesc": "Aucun dossier ne correspond à vos critères de recherche ou de filtre.",
+      "emptyDescription": "Aucun dossier ne correspond à vos critères actuels.",
+      "emptyTitle": "Aucun dossier trouvé",
+      "export": "Exporter (Excel)",
+      "filterAssignee": "Assigné à",
+      "filterButton": "Filtres",
+      "filterChannel": "Circuit douanier",
+      "filterClient": "Client",
+      "filterDeadline": "Échéance",
+      "filterStage": "Étape",
+      "filters": {
+        "allAssignees": "Tous les assignés",
+        "allChannels": "Tous les circuits",
+        "allClients": "Tous les clients",
+        "allDeadlines": "Toutes les échéances",
+        "allStages": "Toutes les étapes",
+        "me": "Mes dossiers",
+        "noChannel": "Non renseigné",
+        "none": "Sans échéance",
+        "overdue": "En retard",
+        "reset": "Réinitialiser les filtres",
+        "soon": "Imminentes",
+        "unassigned": "Non assignés"
+      },
+      "loading": "Chargement des dossiers...",
+      "missingDocs": "Docs manquants",
+      "newFileButton": "Nouveau dossier",
+      "nextDeadline": "Prochaine échéance",
+      "number": "N° Dossier",
+      "pageDescription": "Gestion et suivi des opérations de dédouanement maritime",
+      "pageTitle": "Dossiers de transit",
+      "paginationInfo": "{start} - {end} sur {total} dossiers",
+      "productFamily": "Famille",
+      "searchPlaceholder": "Rechercher par N°, client, B/L, facture...",
+      "selectAllAria": "Sélectionner tous les dossiers",
+      "selectedCount": "{count, plural, =1 {1 dossier sélectionné} other {# dossiers sélectionnés}}",
+      "showingCount": "Affichage de {from} à {to} sur {total} dossiers",
+      "stage": "Étape",
+      "status": "Statut",
+      "subtitle": "Gestion et suivi des opérations de dédouanement",
+      "title": "Dossiers de transit",
+      "unassigned": "Non assigné",
+      "updated": "Mis à jour",
+      "updatedOn": "Mis à jour le",
+      "views": {
+        "attention": "À surveiller",
+        "closed": "Clôturés",
+        "mine": "Mes dossiers",
+        "open": "En cours"
+      }
+    },
+    "new": {
+      "pageDescription": "Création d'un dossier de transit maritime",
+      "pageTitle": "Nouveau dossier"
+    },
+    "nextStep": {
+      "cardTitle": "Action recommandée",
+      "close_file": {
+        "button": "Clôturer le dossier",
+        "description": "Toutes les formalités sont accomplies : clôturez définitivement le dossier.",
+        "title": "Clôturer le dossier"
+      },
+      "cta_change_stage": "Changer d'étape",
+      "cta_close": "Clôturer le dossier",
+      "cta_declaration": "Voir la déclaration",
+      "cta_edit_dates": "Renseigner la date",
+      "cta_record_bad": "Enregistrer le BAD",
+      "cta_record_channel": "Enregistrer le circuit",
+      "cta_upload_docs": "Ouvrir les documents",
+      "cta_verify_docs": "Vérifier les documents",
+      "mark_declaration_lodged": {
+        "button": "Enregistrer le dépôt",
+        "description": "Enregistrez le numéro ALCES et la date de dépôt auprès de la douane.",
+        "title": "Enregistrer le dépôt de la déclaration"
+      },
+      "mark_ready_to_lodge": {
+        "button": "Valider la déclaration",
+        "description": "La saisie est terminée : validez la déclaration pour signature.",
+        "title": "Marquer prête à déposer"
+      },
+      "move_delivery_invoicing": {
+        "button": "Changer d'étape",
+        "description": "Marchandises enlevées : préparez la livraison finale et la facture.",
+        "title": "Passer à la livraison et facturation"
+      },
+      "move_duties_after_inspection": {
+        "button": "Passer aux droits",
+        "description": "Les contrôles douaniers sont achevés : progressez vers la liquidation.",
+        "title": "Passer aux droits et taxes"
+      },
+      "move_next_stage": {
+        "button": "Changer d'étape",
+        "description": "Le dossier peut progresser vers l'étape suivante du dédouanement.",
+        "title": "Passer à l'étape suivante"
+      },
+      "move_release": {
+        "button": "Changer d'étape",
+        "description": "Les droits sont acquittés : préparez l'obtention du BAE et l'enlèvement.",
+        "title": "Passer à la mainlevée et enlèvement"
+      },
+      "noActionRequired": "Aucune action requise pour l'étape actuelle.",
+      "record_arrival": {
+        "button": "Renseigner la date",
+        "description": "Le navire est arrivé : enregistrez la date effective d'arrivée.",
+        "title": "Enregistrer la date d'arrivée"
+      },
+      "record_channel": {
+        "button": "Enregistrer le circuit",
+        "description": "Enregistrez la décision de circuit (vert, orange, rouge) attribuée.",
+        "title": "Enregistrer le circuit douanier"
+      },
+      "record_delivered": {
+        "button": "Renseigner la livraison",
+        "description": "Enregistrez la date de réception effective des marchandises par le client.",
+        "title": "Enregistrer la date de livraison"
+      },
+      "record_delivery_order": {
+        "button": "Enregistrer le BAD",
+        "description": "L'enregistrement du BAD est obligatoire avant le dépôt de la déclaration.",
+        "title": "Enregistrer le Bon à délivrer (BAD)"
+      },
+      "record_duties_settled": {
+        "button": "Renseigner la date",
+        "description": "Renseignez la date d'acquittement de la quittance douanière.",
+        "title": "Enregistrer le règlement des droits"
+      },
+      "record_released": {
+        "button": "Renseigner le BAE",
+        "description": "Enregistrez la date à laquelle la douane a accordé le Bon à enlever.",
+        "title": "Enregistrer la date de mainlevée (BAE)"
+      },
+      "record_removed": {
+        "button": "Renseigner l'enlèvement",
+        "description": "Les marchandises ont quitté le port : enregistrez la date de sortie.",
+        "title": "Enregistrer la date d'enlèvement portuaire"
+      },
+      "rule10_delivery_invoicing": "Passer à la livraison et facturation",
+      "rule10_release_date": "Enregistrer la date d'octroi de la mainlevée",
+      "rule10_removal_date": "Enregistrer la date d'enlèvement",
+      "rule11_close_file": "Clôturer le dossier",
+      "rule11_delivery_date": "Enregistrer la date de livraison au client",
+      "rule1_shipment": "Passer à l'étape suivante",
+      "rule2_upload_docs": "Téléverser les documents manquants",
+      "rule3_verify_docs": "Vérifier les documents en attente",
+      "rule4_arrival_date": "Enregistrer la date d'arrivée réelle",
+      "rule5_record_bad": "Enregistrer le Bon à délivrer (BAD)",
+      "rule6_mark_lodged": "Enregistrer le dépôt de la déclaration",
+      "rule6_mark_ready": "Marquer la déclaration prête à déposer",
+      "rule6_start_declaration": "Démarrer la préparation de la déclaration",
+      "rule6_waiting_delegate": "En attente d'un déclarant habilité pour déposer",
+      "rule7_record_channel": "Enregistrer le circuit douanier",
+      "rule8_duties": "Valider les visites et passer aux droits",
+      "rule9_release_removal": "Passer à la mainlevée et enlèvement",
+      "rule9_settle_duties": "Enregistrer le règlement des droits et taxes",
+      "start_declaration": {
+        "button": "Ouvrir la déclaration",
+        "description": "Tous les prérequis sont réunis pour commencer la préparation ALCES.",
+        "title": "Démarrer la déclaration en détail"
+      },
+      "title": "Action recommandée",
+      "upload_missing_docs": {
+        "button": "Ouvrir les documents",
+        "description": "Certains documents requis sont manquants ou ont été rejetés.",
+        "title": "Téléverser les documents manquants"
+      },
+      "verify_docs": {
+        "button": "Vérifier les documents",
+        "description": "Des documents téléversés attendent votre vérification avant le dépôt.",
+        "title": "Vérifier les documents en attente"
+      },
+      "waiting_delegate": {
+        "button": "Voir la déclaration",
+        "description": "La déclaration doit être déposée par un signataire agréé Décret 10-288.",
+        "title": "En attente d'un signataire habilité"
+      }
+    },
+    "notes": {
+      "addNote": "Ajouter une note",
+      "composerPlaceholder": "Ajouter une note ou consigne sur ce dossier...",
+      "empty": "Aucune note interne pour ce dossier",
+      "noNotes": "Aucune note interne pour ce dossier.",
+      "placeholder": "Ajouter une observation ou consigne sur ce dossier...",
+      "postBtn": "Publier la note",
+      "postedBy": "Par {name} le {date}",
+      "sectionTitle": "Notes et consignes internes",
+      "sendButton": "Publier la note",
+      "title": "Notes et échanges internes"
+    },
+    "stages": {
+      "arrival": "Arrivée",
+      "customs_clearance": "Dédouanement",
+      "declaration": "Déclaration en détail",
+      "delivery_invoicing": "Livraison et facturation",
+      "delivery_order": "Bon à délivrer (BAD)",
+      "duties": "Droits et taxes",
+      "duties_liquidation": "Liquidation des droits",
+      "inspection": "Circuit et visites",
+      "port_exit": "Sortie portuaire",
+      "pre_domiciliation": "Pré-domiciliation",
+      "release": "Mainlevée et enlèvement",
+      "shipment": "Expédition"
+    },
+    "status": {
+      "cancelled": "Annulé",
+      "closed": "Clôturé",
+      "open": "En cours"
+    },
+    "timeline": {
+      "channelRecorded": "Circuit douanier attribué",
+      "created": "Dossier créé",
+      "customsChannel": "Circuit douanier attribué : {channel}",
+      "declarationLodged": "Déclaration en détail déposée",
+      "deliveryOrder": "Bon à délivrer enregistré (N° {number})",
+      "deliveryOrderReceived": "Bon à délivrer (BAD) reçu",
+      "empty": "Aucun événement enregistré",
+      "fileCreated": "Dossier créé",
+      "from": "depuis",
+      "noEvents": "Aucun événement dans l'historique.",
+      "noteAdded": "Note interne ajoutée",
+      "reassigned": "Dossier réassigné",
+      "stageChanged": "Étape modifiée",
+      "stageChangedTo": "Passage à l'étape : {stage}",
+      "title": "Historique chronologique"
+    }
+  },
+  "invite": {
+    "accept": "Accepter l'invitation",
+    "emailMismatch": "Cette invitation est réservée à l'adresse e-mail {email}.",
+    "expired": "Cette invitation a expiré. Demandez un nouveau lien au cabinet.",
+    "invalid": "Cette invitation n'est plus valide ou a été révoquée.",
+    "roles": "Rôles attribués :",
+    "signInToAccept": "Connectez-vous pour accepter cette invitation",
+    "title": "Invitation à rejoindre {firmName}",
+    "used": "Cette invitation a déjà été acceptée."
+  },
+  "language": {
+    "arabic": "العربية",
+    "french": "Français",
+    "switchLanguage": "Changer de langue"
+  },
+  "nav": {
+    "audit": "Journal d'audit",
+    "authorisations": "Autorisations",
+    "clients": "Clients",
+    "dashboard": "Tableau de bord",
+    "documents": "Documents",
+    "files": "Dossiers",
+    "groupAdmin": "ADMINISTRATION",
+    "groupChecks": "CONTRÔLES",
+    "groupTeam": "ÉQUIPE",
+    "groupWork": "TRAVAIL",
+    "settings": "Paramètres",
+    "team": "Équipe et habilitation"
+  },
+  "notifications": {
+    "bellLabel": "Notifications",
+    "deadlinesAtRisk": "{count, plural, =1 {1 dossier avec une échéance critique} other {# dossiers avec des échéances critiques}}",
+    "empty": "Aucune notification pour le moment",
+    "emptyAllDesc": "Vous n'avez reçu aucune notification pour le moment.",
+    "emptyTitle": "Aucune notification",
+    "emptyUnreadDesc": "Toutes vos notifications ont été lues.",
+    "markAllAsRead": "Tout marquer comme lu",
+    "next": "Suivant",
+    "pageDescription": "Historique des alertes, assignations de dossiers et mises à jour de documents.",
+    "pageTitle": "Centre de notifications",
+    "paginationInfo": "Page {page} sur {totalPages} ({total} notifications)",
+    "previous": "Précédent",
+    "tabs": {
+      "all": "Toutes",
+      "unread": "Non lues"
+    },
+    "title": "Notifications",
+    "viewAll": "Voir toutes les notifications"
+  },
+  "onboarding": {
+    "city": "Ville / Wilaya",
+    "createBtn": "Créer mon cabinet",
+    "createFirmDesc": "Configurez votre cabinet, devenez propriétaire et commencez à gérer vos dossiers.",
+    "createFirmTitle": "Créer un cabinet de transit",
+    "deactivatedDesc": "Votre adhésion à ce cabinet a été désactivée par le propriétaire. Vous ne pouvez plus accéder aux données du cabinet.",
+    "deactivatedTitle": "Compte désactivé",
+    "firmName": "Nom du cabinet / Raison sociale",
+    "joinDesc": "Si vous avez reçu un lien d'invitation, collez-le directement dans votre navigateur pour rejoindre votre équipe.",
+    "joinHint": "Les invitations sont envoyées sous forme de lien sécurisé par le propriétaire de votre cabinet.",
+    "joinTitle": "Rejoindre avec un lien",
+    "phone": "Téléphone du cabinet",
+    "subtitle": "Pour commencer, créez votre cabinet de transit ou rejoignez une équipe existante.",
+    "title": "Bienvenue sur Transit DZ"
+  },
+  "rules": {
+    "badConfirm": {
+      "cancel": "Garder l'obligation",
+      "confirm": "Confirmer la désactivation",
+      "description": "Vous désactivez une règle imposée par la réglementation douanière. Les déclarations pourront être enregistrées sans bon à délivrer préalable. Voulez-vous continuer ?",
+      "title": "Désactiver l'obligation du Bon à délivrer ?"
+    },
+    "changedBy": "Modifié par {name} le {date}",
+    "daysSuffix": "jours",
+    "description": "Délais réglementaires, conditions d'enregistrement et préfixes de numérotation.",
+    "groups": {
+      "deadlines": {
+        "authorisationWarningDays": "Seuil d'alerte des autorisations",
+        "authorisationWarningDaysHint": "Nombre de jours avant expiration d'une autorisation pour déclencher l'alerte (0 à 90).",
+        "deadlineWarningDays": "Seuil d'alerte des échéances",
+        "deadlineWarningDaysHint": "Nombre de jours avant l'échéance à partir duquel le statut passe en alerte orange (0 à 30).",
+        "declarationWindowDays": "Délai de dépôt de déclaration",
+        "declarationWindowDaysHint": "Délai en jours ouvrés à compter de l'arrivée pour enregistrer la déclaration en douane (1 à 365).",
+        "removalAfterReleaseDays": "Délai d'enlèvement après BAE",
+        "removalAfterReleaseDaysHint": "Délai accordé pour l'enlèvement physique des marchandises après octroi du bon à enlever (1 à 365).",
+        "temporaryStorageDays": "Séjour sous magasin ou aire de dédouanement (MAD)",
+        "temporaryStorageDaysHint": "Délai maximal autorisé de séjour des marchandises sous douane avant mise en dépôt d'office (1 à 365).",
+        "title": "Délais légaux et alertes"
+      },
+      "deliveryOrder": {
+        "badRequiredBeforeDeclaration": "Bon à délivrer (BAD) obligatoire avant déclaration",
+        "badRequiredBeforeDeclarationHint": "Exiger l'enregistrement du BAD avant de permettre le passage en statut Déclaration déposée.",
+        "badRequiredFrom": "Date d'application de l'obligation BAD",
+        "badRequiredFromHint": "Date légale d'entrée en vigueur de l'exigence du BAD préalable.",
+        "delegateNoticeDays": "Délai de notification des radiations",
+        "delegateNoticeDaysHint": "Délai légal pour notifier l'administration des douanes lors de la révocation d'un signataire (1 à 60).",
+        "title": "Bon à délivrer et habilitations",
+        "undeclaredMayPrepare": "Préparation par le personnel non habilité",
+        "undeclaredMayPrepareHint": "Autoriser la saisie et préparation des dossiers aux collaborateurs non inscrits au registre douanier."
+      },
+      "numbering": {
+        "fileNumberPrefix": "Préfixe des numéros de dossier",
+        "fileNumberPrefixHint": "2 à 5 lettres majuscules (ex: DT). Ne modifie que les nouveaux dossiers créés par la suite.",
+        "title": "Numérotation des dossiers"
+      }
+    },
+    "resetToDefault": "Rétablir la valeur par défaut",
+    "saveAll": "Enregistrer toutes les règles",
+    "savedToast": "Règles métier mises à jour avec succès",
+    "saving": "Enregistrement en cours...",
+    "title": "Règles métier",
+    "warningBanner": "Ces délais proviennent de textes antérieurs à ALCES. Vérifiez-les avec les textes en vigueur avant de vous y fier."
+  },
+  "search": {
+    "actions": {
+      "newClient": "Créer un nouveau client",
+      "newFile": "Créer un nouveau dossier"
+    },
+    "clients": "Clients",
+    "dialogTitle": "Recherche globale",
+    "files": "Dossiers",
+    "noResults": "Aucun résultat pour « {query} »",
+    "placeholder": "Rechercher un dossier, un client, un NIF...",
+    "quickActions": "Actions rapides",
+    "recent": "Récents",
+    "triggerLabel": "Rechercher..."
+  },
+  "settings": {
+    "checklistsTab": "Familles & Check-lists",
+    "firm": {
+      "address": "Adresse du siège",
+      "city": "Ville / Port de rattachement",
+      "conflict": "Ces informations ont été modifiées entre-temps. Rechargez la page avant d’enregistrer.",
+      "description": "Coordonnées officielles et référence d'agrément en douane.",
+      "email": "E-mail de contact",
+      "licenceRef": "Référence d'agrément douanier",
+      "name": "Raison sociale",
+      "phone": "Téléphone professionnel",
+      "save": "Enregistrer les modifications",
+      "title": "Fiche du cabinet"
+    },
+    "firmTab": "Cabinet de transit",
+    "nav": "Sections des paramètres",
+    "profile": {
+      "description": "Gérez vos coordonnées et vos préférences linguistiques.",
+      "locale": "Langue de l'application",
+      "name": "Nom complet",
+      "newPassword": "Nouveau mot de passe",
+      "passwordDesc": "Mettez à jour votre mot de passe de connexion.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "passwordTitle": "Sécurité du compte",
+      "phone": "Téléphone personnel",
+      "save": "Enregistrer le profil",
+      "savePassword": "Changer le mot de passe",
+      "title": "Informations personnelles"
+    },
+    "profileTab": "Mon profil",
+    "rulesTab": "Règles métier",
+    "title": "Paramètres"
+  },
+  "states": {
+    "backToDashboard": "Retour au tableau de bord",
+    "errorTitle": "Une erreur est survenue",
+    "noPermissionDesc": "Vos rôles ne donnent pas accès à cette section. Contactez le propriétaire du cabinet.",
+    "noPermissionTitle": "Accès restreint",
+    "notFoundDesc": "La page demandée n’existe pas ou a été déplacée.",
+    "notFoundTitle": "Page introuvable",
+    "retry": "Réessayer"
+  },
+  "team": {
+    "cancelDelegateDesc": "L'habilitation sera annulée à la date d'aujourd'hui. Les douanes doivent être informées dans un délai de 8 jours (Décret 10-288).",
+    "cancelDelegateTitle": "Annuler l'habilitation ?",
+    "columns": {
+      "actions": "Actions",
+      "canSign": "Signature",
+      "cancelledOn": "Date d'annulation",
+      "customsRef": "Réf. agrément / douane",
+      "declaredOn": "Date d'agrément",
+      "email": "E-mail",
+      "expiresOn": "Expire le",
+      "invitedOn": "Créée le",
+      "kind": "Qualité",
+      "name": "Nom & Prénom",
+      "notifiedOn": "Douane notifiée le",
+      "roles": "Rôles",
+      "status": "Statut",
+      "tasks": "Missions autorisées"
+    },
+    "copied": "Lien copié !",
+    "copyLink": "Copier le lien",
+    "createInviteBtn": "Générer l'invitation",
+    "days": "{count} jours",
+    "deactivateConfirmDesc": "Le collaborateur n'aura plus accès au cabinet. Ses dossiers assignés resteront intacts.",
+    "deactivateConfirmTitle": "Désactiver ce collaborateur ?",
+    "delegates": {
+      "active": "Actif",
+      "addDelegate": "Ajouter un signataire",
+      "canSign": "Habilité",
+      "cancelDelegate": "Annuler l'habilitation",
+      "cancelledOn": "Annulé le {date}",
+      "cannotSign": "Non habilité",
+      "declaredLabel": "Date de la décision",
+      "decreeNote": "Articles 11 à 14 du Décret exécutif 10-288 relatif aux commissionnaires en douane.",
+      "delegate": "Délégué mandaté",
+      "editDelegate": "Modifier l'habilitation",
+      "kindLabel": "Qualité",
+      "licence_holder": "Titulaire de l'agrément",
+      "member": "Collaborateur",
+      "notesLabel": "Observations (facultatif)",
+      "refLabel": "Réf. de la décision des douanes",
+      "tasks": {
+        "other_formalities": "Accomplissement des autres formalités douanières",
+        "present_goods": "Présentation des marchandises à la visite",
+        "sign_declarations": "Signature des déclarations en détail"
+      },
+      "tasksLabel": "Missions autorisées par les douanes"
+    },
+    "description": "Gestion des collaborateurs, des accès et du registre légal des signataires habilités (Décret 10-288).",
+    "empty": {
+      "invitations": "Aucune invitation pour le moment.",
+      "members": "Aucun membre ne correspond aux filtres.",
+      "signing": "Aucune personne n’est encore inscrite au registre."
+    },
+    "expiresIn": "Durée de validité",
+    "filters": {
+      "allRoles": "Tous les rôles",
+      "allStatuses": "Tous les statuts",
+      "search": "Rechercher un nom ou un e-mail"
+    },
+    "inviteBtn": "Inviter un membre",
+    "inviteDialogDesc": "Générez un lien sécurisé à usage unique pour intégrer un nouveau membre.",
+    "inviteDialogTitle": "Créer un lien d'invitation",
+    "inviteEmailHint": "Si elle est renseignée, seul ce compte pourra accepter l’invitation.",
+    "inviteEmailLabel": "Adresse e-mail (facultative)",
+    "inviteLinkLabel": "Lien d’invitation",
+    "inviteSuccessNotice": "Ce lien d'invitation ne sera affiché qu'une seule fois. Copiez-le maintenant.",
+    "markNotified": "Douanes notifiées",
+    "member": {
+      "accessTitle": "Accès",
+      "back": "Retour à l’équipe",
+      "deactivate": "Désactiver",
+      "deactivatedOn": "Désactivé le {date}",
+      "filesSoon": "Les dossiers apparaîtront ici dès la mise en service du module Dossiers.",
+      "filesTitle": "Dossiers assignés",
+      "joinedOn": "Membre depuis le {date}",
+      "reactivate": "Réactiver",
+      "rolesDesc": "Les rôles déterminent les permissions. Un cabinet garde toujours au moins un propriétaire actif.",
+      "rolesTitle": "Rôles",
+      "saveRoles": "Enregistrer les rôles",
+      "signingNone": "Cette personne n’est pas inscrite au registre des signataires.",
+      "signingTitle": "Habilitation à signer"
+    },
+    "noticeAlert": "Attention : {name} a une habilitation révoquée non notifiée aux douanes. Il reste {days} jours pour notifier l'administration.",
+    "noticeCountdown": "{name} : {days, plural, =0 {dernier jour pour notifier les douanes} one {# jour restant pour notifier les douanes} other {# jours restants pour notifier les douanes}}.",
+    "noticeOverdue": "{name} : le délai de notification aux douanes est dépassé de {days, plural, one {# jour} other {# jours}}.",
+    "noticeTitle": "Notification aux douanes (Décret 10-288, art. 13)",
+    "publicLink": "Lien ouvert (sans e-mail)",
+    "reactivateConfirmDesc": "Le collaborateur pourra de nouveau accéder au cabinet avec ses rôles.",
+    "reactivateConfirmTitle": "Réactiver ce collaborateur ?",
+    "revokeConfirmDesc": "Le destinataire ne pourra plus utiliser ce lien pour rejoindre votre cabinet.",
+    "revokeConfirmTitle": "Révoquer l'invitation ?",
+    "roleDescriptions": {
+      "accountant": "Consultation financière et clôture des dossiers",
+      "chef_declarant": "Supervision des déclarations, assignations et validation",
+      "declarant": "Préparation et dédouanement des dossiers assignés",
+      "documentation_clerk": "Traitement des pièces et suivi documentaire complet",
+      "owner": "Gestion complète du cabinet, des règles et des accès",
+      "port_agent": "Visite douanière et suivi physique des marchandises"
+    },
+    "roles": {
+      "accountant": "Comptable",
+      "chef_declarant": "Chef déclarant",
+      "declarant": "Déclarant",
+      "documentation_clerk": "Agent de documentation",
+      "owner": "Propriétaire",
+      "port_agent": "Agent de port"
+    },
+    "rolesLabel": "Rôles attribués",
+    "shareWhatsApp": "Partager sur WhatsApp",
+    "status": {
+      "accepted": "Acceptée",
+      "active": "Actif",
+      "deactivated": "Désactivé",
+      "expired": "Expirée",
+      "pending": "En attente",
+      "revoked": "Révoquée"
+    },
+    "tabs": {
+      "invitations": "Invitations",
+      "members": "Membres",
+      "signing": "Registre des signataires"
+    },
+    "title": "Équipe et habilitation",
+    "whatsappText": "Rejoignez notre cabinet sur Transit DZ : {url}"
+  },
+  "theme": {
+    "dark": "Sombre",
+    "light": "Clair",
+    "switchTheme": "Changer de thème",
+    "system": "Système",
+    "title": "Apparence"
+  },
+  "validation": {
+    "client_name_required": "La raison sociale ou le nom du client est obligatoire",
+    "contact_name_required": "Le nom du contact est obligatoire",
+    "customs_reference_required": "La référence douanière est obligatoire",
+    "date_invalid": "Format de date invalide (AAAA-MM-JJ)",
+    "days_range_0_30": "La valeur doit être comprise entre 0 et 30 jours",
+    "days_range_0_90": "La valeur doit être comprise entre 0 et 90 jours",
+    "days_range_1_365": "La valeur doit être comprise entre 1 et 365 jours",
+    "days_range_1_60": "La valeur doit être comprise entre 1 et 60 jours",
+    "digits_only": "Ce champ n'accepte que des chiffres",
+    "email_invalid": "Adresse e-mail invalide",
+    "firm_name_required": "La raison sociale du cabinet est obligatoire",
+    "name_required": "Le nom doit comporter au moins 2 caractères",
+    "password_min": "Le mot de passe doit comporter au moins 6 caractères",
+    "passwords_must_match": "Les mots de passe ne correspondent pas",
+    "prefix_format": "Le préfixe doit comporter entre 2 et 5 lettres majuscules (A-Z)",
+    "roles_required": "Veuillez sélectionner au moins un rôle",
+    "tasks_required": "Veuillez sélectionner au moins une mission douanière"
   }
 }

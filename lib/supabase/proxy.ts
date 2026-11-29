@@ -48,19 +48,40 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-  const isAuthRoute =
+  request.headers.set('x-pathname', pathname);
+
+  // Never redirect static assets, Next internal files, or API routes
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname === '/favicon.ico' ||
+    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|css|js)$/.test(pathname)
+  ) {
+    return response;
+  }
+
+  const isPublicRoute =
     pathname.startsWith('/login') ||
     pathname.startsWith('/register') ||
     pathname.startsWith('/forgot-password') ||
     pathname.startsWith('/reset-password') ||
     pathname.startsWith('/invite') ||
-    pathname.startsWith('/auth/confirm');
-  const isPublicRoute = isAuthRoute || pathname.startsWith('/preview') || pathname === '/';
+    pathname.startsWith('/auth');
 
   if (!user && !isPublicRoute) {
-    const loginUrl = request.nextUrl.clone();
-    loginUrl.pathname = '/login';
+    const loginUrl = new URL('/login', request.url);
+    const nextPath = request.nextUrl.pathname + request.nextUrl.search;
+    if (nextPath !== '/' && nextPath !== '/dashboard') {
+      loginUrl.searchParams.set('next', nextPath);
+    }
     return NextResponse.redirect(loginUrl);
+  }
+
+  // Redirect signed-in users away from auth pages to /dashboard
+  if (user && (pathname === '/login' || pathname === '/register')) {
+    const nextParam = request.nextUrl.searchParams.get('next');
+    const destination = nextParam && /^\/[^/\\]/.test(nextParam) ? nextParam : '/dashboard';
+    return NextResponse.redirect(new URL(destination, request.url));
   }
 
   return response;

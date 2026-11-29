@@ -9,6 +9,10 @@ One line per decision: what and why.
 - Omit `getSession()` across the entire app in favor of `getUser()` / `getClaims()`: strictly adheres to guard tests and Supabase security recommendations.
 - Add flexible argument order for `formatDate`: accommodates both `(date, format, locale)` and `(date, locale, format)` callers.
 - Add `scripts/bundle-sql.mjs` exposed as `pnpm sql:bundle`: bundles numbered SQL files in `queries/` into `queries/_all.sql`.
+- Configure security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) in `next.config.ts`: hardens response headers against MIME sniffing, clickjacking, and unneeded browser features.
+- Omit Content-Security-Policy (CSP) in `next.config.ts`: prevents breaking Next.js 16 Turbopack inline hydration scripts and streaming chunk execution per Section 12.
+- Anchor demo seed (`queries/090_demo_seed.sql`) dynamically to oldest existing firm: ensures seed script is idempotent and never collides with multi-tenant firms.
+- Read-only verification suite (`queries/098_verify.sql`): verifies RLS posture (0 unprotected tables, 1 counter table), reference matrix (6/28/85), anon privilege lockdown, and storage configuration without state modification.
 
 ## Package Versions
 - Next.js: `16.4.6`

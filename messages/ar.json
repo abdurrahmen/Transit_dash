@@ -1,76 +1,1726 @@
 {
-  "common": {
-    "appName": "Transit DZ",
-    "loading": "جاري التحميل...",
-    "error": "خطأ",
-    "save": "حفظ",
-    "cancel": "إلغاء",
-    "search": "بحث",
-    "confirm": "تأكيد",
-    "delete": "حذف",
-    "edit": "تعديل",
-    "close": "إغلاق",
-    "back": "رجوع",
+  "a11y": {
+    "breadcrumb": "مسار التنقل",
+    "collapseSidebar": "طي الشريط الجانبي",
+    "expandSidebar": "توسيع الشريط الجانبي",
+    "mainNav": "التنقل الرئيسي",
+    "openMenu": "فتح القائمة",
+    "topbar": "الشريط العلوي"
+  },
+  "audit": {
+    "actions": {
+      "authorisations": {
+        "delete": "حذف ترخيص",
+        "insert": "إنشاء ترخيص",
+        "update": "تعديل ترخيص"
+      },
+      "business_rules": {
+        "delete": "تم حذف قاعدة العمل",
+        "insert": "تمت إضافة قاعدة العمل",
+        "update": "تم تعديل قاعدة العمل"
+      },
+      "checklist_items": {
+        "delete": "تم حذف عنصر قائمة التحقق",
+        "insert": "تمت إضافة عنصر قائمة التحقق",
+        "update": "تم تعديل عنصر قائمة التحقق"
+      },
+      "clients": {
+        "delete": "حذف عميل",
+        "insert": "إضافة عميل",
+        "update": "تعديل عميل"
+      },
+      "delegates": {
+        "delete": "إلغاء تفويض",
+        "insert": "تفويض بالتوقيع",
+        "update": "تعديل تفويض"
+      },
+      "document_templates": {
+        "delete": "تم حذف نموذج المستند",
+        "insert": "تم إنشاء نموذج المستند",
+        "update": "تم تعديل نموذج المستند"
+      },
+      "document_types": {
+        "delete": "تم حذف نوع المستند",
+        "insert": "تم إنشاء نوع المستند",
+        "update": "تم تعديل نوع المستند"
+      },
+      "document_versions": {
+        "delete": "حذف نسخة",
+        "insert": "إضافة نسخة جديدة",
+        "update": "تعديل نسخة"
+      },
+      "documents": {
+        "delete": "حذف مستند",
+        "download": "تحميل مستند",
+        "insert": "إضافة مستند",
+        "update": "تعديل مستند"
+      },
+      "member_roles": {
+        "delete": "سحب صلاحية",
+        "insert": "منح صلاحية",
+        "update": "تعديل صلاحيات"
+      },
+      "memberships": {
+        "delete": "إلغاء عضوية",
+        "insert": "إضافة عضو",
+        "update": "تعديل عضو"
+      },
+      "product_families": {
+        "delete": "تم حذف عائلة المنتجات",
+        "insert": "تم إنشاء عائلة المنتجات",
+        "update": "تم تعديل عائلة المنتجات"
+      },
+      "shipping_files": {
+        "delete": "حذف ملف",
+        "insert": "إنشاء ملف",
+        "update": "تعديل ملف"
+      }
+    },
+    "columns": {
+      "authorisations": {
+        "expires_on": "تاريخ انتهاء الصلاحية",
+        "obtained_on": "تاريخ الحصول",
+        "reference": "المرجع",
+        "requested_on": "تاريخ الطلب",
+        "single_window_entered_on": "تاريخ التسجيل بالشباك الموحد",
+        "status": "الحالة"
+      },
+      "business_rules": {
+        "value": "قيمة القاعدة"
+      },
+      "clients": {
+        "address": "العنوان",
+        "archived_at": "الأرشفة",
+        "city": "المدينة",
+        "email": "البريد الإلكتروني",
+        "name": "اسم العميل",
+        "nif": "الرقم الجبائي",
+        "nis": "الرقم الإحصائي",
+        "phone": "الهاتف",
+        "trade_register_no": "السجل التجاري"
+      },
+      "common": {
+        "active": "نشط",
+        "code": "الرمز",
+        "created_at": "تاريخ الإنشاء",
+        "description": "الوصف",
+        "name": "الاسم",
+        "new": "الحالة الجديدة",
+        "status": "الحالة",
+        "updated_at": "تاريخ التحديث",
+        "value": "القيمة"
+      },
+      "shipping_files": {
+        "arrived_on": "تاريخ الوصول",
+        "assigned_to": "معين إلى",
+        "bill_of_lading_no": "رقم سند الشحن",
+        "customs_channel": "المسار الجمركي",
+        "declaration_lodged_on": "تاريخ الإيداع",
+        "declaration_no": "رقم التصريح",
+        "declaration_notes": "ملاحظات التصريح",
+        "declaration_status": "حالة التصريح",
+        "delivery_order_no": "رقم إذن التسليم",
+        "delivery_order_received_on": "تاريخ استلام إذن التسليم",
+        "goods_description": "وصف البضاعة",
+        "stage": "المرحلة",
+        "status": "الحالة"
+      }
+    },
+    "description": "سجل غير قابل للتعديل لجميع العمليات والتغييرات والتحميلات داخل المكتب.",
+    "diff": {
+      "newValue": "القيمة الجديدة",
+      "oldValue": "القيمة السابقة",
+      "showLess": "عرض أقل",
+      "showMore": "عرض المزيد",
+      "title": "تفاصيل التغييرات"
+    },
+    "empty": "لا توجد سجلات في سجل المراقبة والتدقيق",
+    "entities": {
+      "authorisations": "ترخيص",
+      "business_rules": "قاعدة عمل",
+      "checklist_items": "عنصر قائمة التحقق",
+      "clients": "عميل",
+      "delegates": "مفوّض بالتوقيع",
+      "document_templates": "نموذج المستند",
+      "document_types": "نوع المستند",
+      "document_versions": "نسخة مستند",
+      "documents": "مستند",
+      "member_roles": "صلاحيات العضو",
+      "memberships": "عضو",
+      "product_families": "عائلة المنتجات",
+      "shipping_files": "ملف عبور"
+    },
+    "filters": {
+      "allEntities": "جميع السجلات",
+      "allPersons": "جميع المنفّذين",
+      "button": "تصفية",
+      "entityType": "نوع السجل",
+      "fileFilter": "الملف",
+      "from": "من",
+      "person": "المنفّذ",
+      "to": "إلى"
+    },
+    "genericOps": {
+      "delete": "حذف",
+      "insert": "إنشاء",
+      "update": "تعديل"
+    },
+    "headers": {
+      "action": "الإجراء",
+      "record": "السجل",
+      "summary": "الملخص",
+      "when": "التاريخ والوقت",
+      "who": "المنفّذ"
+    },
     "next": "التالي",
+    "paginationInfo": "الصفحة {page} من {totalPages} ({total} سجل)",
     "previous": "السابق",
-    "today": "اليوم"
-  },
-  "nav": {
-    "dashboard": "لوحة القيادة",
-    "files": "الملفات",
-    "clients": "العملاء",
-    "documents": "الوثائق",
-    "authorisations": "التراخيص",
-    "team": "الفريق",
-    "notifications": "الإشعارات",
-    "settings": "الإعدادات",
-    "audit": "سجل التدقيق",
-    "groupWork": "العمل",
-    "groupChecks": "الضوابط",
-    "groupTeam": "الفريق",
-    "groupAdmin": "الإدارة"
-  },
-  "breadcrumb": {
-    "home": "الصفحة الرئيسية",
-    "dashboard": "لوحة القيادة",
-    "files": "الملفات",
-    "clients": "العملاء",
-    "documents": "الوثائق",
-    "authorisations": "التراخيص",
-    "team": "الفريق",
-    "notifications": "الإشعارات",
-    "settings": "الإعدادات",
-    "audit": "سجل التدقيق",
-    "preview": "معاينة"
-  },
-  "theme": {
-    "light": "فاتح",
-    "dark": "داكن",
-    "system": "النظام",
-    "switchTheme": "تغيير المظهر"
-  },
-  "language": {
-    "french": "Français",
-    "arabic": "العربية",
-    "switchLanguage": "تغيير اللغة"
+    "systemActor": "النظام",
+    "title": "سجل المراقبة والتدقيق"
   },
   "auth": {
+    "checkEmail": "تحقق من بريدك الإلكتروني لتأكيد حسابك، ثم سجّل الدخول.",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "createAccountToAccept": "إنشاء حساب لقبول الدعوة",
+    "email": "البريد الإلكتروني",
+    "footer": "Transit DZ · تسيير ملفات الجمركة",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "forgotSubtitle": "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين",
+    "forgotTitle": "استعادة الحساب",
+    "fullName": "الاسم الكامل",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "locale": "لغة العرض",
+    "loginSubtitle": "نظام إدارة وكلاء العبور الجمركيين المعتمدين",
+    "loginTitle": "تسجيل الدخول إلى حسابك",
+    "noAccount": "ليس لديك حساب؟",
+    "password": "كلمة المرور",
+    "phone": "رقم الهاتف",
+    "profile": "ملفي الشخصي",
+    "registerSubtitle": "انضم إلى مكتب العبور أو أنشئ مكتباً جديداً",
+    "registerTitle": "إنشاء حساب جديد",
+    "resetPassword": "إعادة تعيين كلمة المرور",
+    "resetSent": "تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني إن وجد.",
+    "resetSubtitle": "اختر كلمة مرور آمنة لحسابك",
+    "resetTitle": "كلمة مرور جديدة",
+    "saved": "تم تحديث كلمة المرور بنجاح",
+    "sendResetLink": "إرسال الرابط",
     "signIn": "تسجيل الدخول",
     "signOut": "تسجيل الخروج",
     "signUp": "إنشاء حساب",
-    "email": "البريد الإلكتروني",
-    "password": "كلمة المرور",
-    "forgotPassword": "هل نسيت كلمة المرور؟",
-    "resetPassword": "إعادة تعيين كلمة المرور"
+    "sign_out": "تسجيل الخروج",
+    "user_menu": "قائمة المستخدم"
   },
-  "preview": {
-    "title": "معاينة الواجهة",
-    "description": "تعرض هذه الصفحة واجهة التطبيق قبل تكامل قاعدة البيانات.",
-    "lightThemeTitle": "المظهر الفاتح",
-    "lightThemeDescription": "بدّل قائمة المظهر للتبديل بين الأوضاع الفاتحة والداكنة.",
-    "rtlTitle": "دعم RTL",
-    "rtlDescription": "بدّل قائمة اللغة للتبديل بين الفرنسية والعربية.",
-    "responsiveTitle": "تصميم متجاوب",
-    "responsiveDescription": "غيّر حجم المتصفح لرؤية السلوك المتجاوب في نقاط التوقف المختلفة."
+  "authorisations": {
+    "actions": {
+      "markObtained": "تحديد كتم الحصول عليها",
+      "markRefused": "تحديد كمرفوضة",
+      "markRequested": "تحديد كتم طلبها",
+      "markSingleWindow": "تحديد كمسجلة في الشباك الموحد",
+      "newAuthorisation": "ترخيص جديد",
+      "openFile": "فتح الملف"
+    },
+    "allClients": "جميع العملاء",
+    "allStatuses": "جميع الحالات",
+    "columns": {
+      "actions": "الإجراءات",
+      "client": "العميل",
+      "expiresOn": "تاريخ الانتهاء",
+      "file": "الملف",
+      "kind": "نوع الترخيص",
+      "reference": "المرجع / الرقم",
+      "requestedOn": "تاريخ الطلب",
+      "singleWindow": "الشباك الموحد",
+      "status": "الحالة"
+    },
+    "delete": {
+      "description": "هل أنت متأكد من حذف الترخيص « {name} »؟ هذا الإجراء لا يمكن التراجع عنه.",
+      "title": "حذف الترخيص"
+    },
+    "errors": {
+      "expiresBeforeObtained": "لا يمكن أن يكون تاريخ الانتهاء سابقاً لتاريخ الحصول على الترخيص.",
+      "obtainedBeforeRequested": "لا يمكن أن يكون تاريخ الحصول على الترخيص سابقاً لتاريخ الطلب.",
+      "obtainedOnRequired": "تاريخ الحصول على الترخيص إلزامي للتراخيص الممنوحة."
+    },
+    "fileList": {
+      "noAuthorisations": "لا توجد تراخيص مسجلة لهذا الملف.",
+      "subtitle": "التراخيص الفنية والشهادات المطلوبة لعملية التخليص الجمركي هذه.",
+      "title": "تراخيص وشهادات الملف"
+    },
+    "filterClient": "العميل",
+    "filterStatus": "الحالة",
+    "noAuthorisations": "لا توجد تراخيص مسجلة.",
+    "noExpiring": "لا توجد تراخيص تنتهي صلاحيتها قريباً.",
+    "noTodo": "لا توجد تراخيص قيد الطلب أو مطلوب طلبها.",
+    "notEntered": "غير مسجل",
+    "searchPlaceholder": "البحث حسب النوع، الهيئة، المرجع أو العميل...",
+    "sheet": {
+      "attachedScanName": "المستند المرفق",
+      "clientLabel": "العميل",
+      "editDesc": "تحديث المعلومات والحالات وتواريخ الصلاحية.",
+      "editTitle": "تعديل الترخيص",
+      "expiresOnLabel": "تاريخ انتهاء الصلاحية",
+      "fileLabel": "الملف المرتبط",
+      "issuingBodyLabel": "الهيئة المصدرة (وزارة، مديرية...)",
+      "kindLabel": "النوع / الطبيعة",
+      "newDesc": "تسجيل ترخيص جديد أو شهادة مطلوبة.",
+      "newTitle": "ترخيص جديد",
+      "noFileLinked": "بدون ملف (خاص بالعميل عام)",
+      "noOpenFilesForClient": "لا توجد ملفات مفتوحة لهذا العميل",
+      "noScanAttached": "لم يتم إرفاق نسخة ممسوحة ضوئياً بعد.",
+      "notesLabel": "ملاحظات وتوجيهات",
+      "notesPlaceholder": "أضف ملاحظات أو تفاصيل...",
+      "obtainedOnLabel": "تاريخ الحصول عليها",
+      "referenceLabel": "رقم المرجع / الملف",
+      "refusedNotesPlaceholder": "يرجى كتابة سبب الرفض بدقة...",
+      "replaceScan": "استبدال المستند",
+      "requestedOnLabel": "تاريخ إيداع الطلب",
+      "scanAttachmentLabel": "المستند الممسوح ضوئياً",
+      "searchOrTypeKind": "ابحث أو أدخل نوعاً...",
+      "selectClient": "اختر عميلاً",
+      "selectFile": "اختر ملفاً",
+      "selectKind": "اختر أو أدخل نوعاً",
+      "singleWindowHelp": "حدد هذا الخيار إذا تم تسجيل الترخيص على منصة الشباك الموحد.",
+      "singleWindowLabel": "تم التسجيل في الشباك الموحد",
+      "statusDatesHeading": "التواريخ ومتابعة المعاملة",
+      "statusLabel": "الحالة",
+      "uploadScanButton": "تحميل نسخة الترخيص الممسوحة",
+      "useCustomKind": "استخدام « {name} »"
+    },
+    "singleWindowNotEntered": "غير مسجل في الشباك الموحد",
+    "status": {
+      "expiredBadge": "منتهية الصلاحية",
+      "expiringSoonBadge": "ينتهي قريباً",
+      "obtained": "تم الحصول عليها",
+      "refused": "مرفوضة",
+      "requested": "تم طلبها",
+      "to_request": "مطلوب طلبها"
+    },
+    "subtitle": "متابعة طلبات التراخيص الفنية والشهادات والشباك الموحد.",
+    "tabs": {
+      "all": "جميع التراخيص",
+      "expiring": "تنتهي قريباً",
+      "todo": "مطلوب طلبها / قيد المتابعة"
+    },
+    "title": "التراخيص والشهادات",
+    "toasts": {
+      "deleted": "تم حذف الترخيص بنجاح.",
+      "markedRequested": "تم تحديد {kind} كتم طلبها",
+      "markedSingleWindow": "تم تحديد {kind} كمسجلة بالشباك الموحد",
+      "saved": "تم حفظ الترخيص بنجاح."
+    }
+  },
+  "breadcrumb": {
+    "audit": "سجل التدقيق",
+    "authorisations": "الرخص والاعتمادات",
+    "clients": "الزبائن",
+    "dashboard": "لوحة القيادة",
+    "documents": "الوثائق",
+    "files": "ملفات العبور",
+    "firm": "مكتب العبور",
+    "home": "الرئيسية",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "team": "الفريق"
+  },
+  "checklists": {
+    "description": "تهيئة عائلات البضائع والوثائق المطلوبة لكل عائلة.",
+    "documentTypes": {
+      "active": "نشط",
+      "archiveAction": "أرشفة",
+      "archiveConfirmDesc": "لن يظهر هذا النوع في قوائم التحقق الجديدة، مع بقائه على الملفات التي تستخدمه حالياً.",
+      "archiveConfirmTitle": "أرشفة نوع الوثيقة هذا؟",
+      "archived": "مؤرشف",
+      "moveDown": "تحريك للأسفل",
+      "moveUp": "تحريك للأعلى",
+      "name": "اسم الوثيقة",
+      "position": "الترتيب",
+      "restoreAction": "استعادة",
+      "restoreConfirmDesc": "سيعاد إدراج نوع الوثيقة في إعدادات قوائم التحقق.",
+      "restoreConfirmTitle": "استعادة نوع الوثيقة هذا؟",
+      "save": "إنشاء الوثيقة",
+      "saving": "جاري الإنشاء...",
+      "scope": "النطاق",
+      "scopeClient": "عميل",
+      "scopeFile": "ملف",
+      "scopeLockedHint": "نطاق الوثيقة (ملف أو عميل) يثبت نهائياً عند الإنشاء ولا يمكن تعديله.",
+      "status": "الحالة",
+      "title": "أنواع الوثائق الجمركية"
+    },
+    "documentTypesTab": "أنواع الوثائق",
+    "families": {
+      "archiveAction": "أرشفة العائلة",
+      "archiveConfirmDesc": "لن تظهر هذه العائلة عند إنشاء ملفات جديدة، مع بقاء ملفاتها الجارية محتفظة بمتطلباتها.",
+      "archiveConfirmTitle": "أرشفة عائلة المنتجات هذه؟",
+      "archivedBadge": "مؤرشفة",
+      "clientScopeHeader": "وثائق العميل",
+      "description": "الوصف (اختياري)",
+      "editorTitle": "إعدادات العائلة",
+      "fileScopeHeader": "وثائق الملف",
+      "name": "اسم العائلة",
+      "noteNotice": "تعديلات الوثائق تسري فورياً على جميع الملفات الجارية التابعة لهذه العائلة.",
+      "requiredCount": "{count, plural, =0 {0 وثيقة مطلوبة} one {وثيقة واحدة مطلوبة} other {# وثائق مطلوبة}}",
+      "restoreAction": "استعادة العائلة",
+      "restoreConfirmDesc": "ستتاح هذه العائلة مجدداً عند إنشاء ملفات جديدة.",
+      "restoreConfirmTitle": "استعادة هذه العائلة؟",
+      "save": "حفظ التعديلات",
+      "savedToast": "تم حفظ التعديلات",
+      "stateNotUsed": "غير مستخدم",
+      "stateOptional": "اختياري",
+      "stateRequired": "إلزامي",
+      "title": "عائلات البضائع"
+    },
+    "familiesTab": "عائلات المنتجات",
+    "newDocumentType": "نوع وثيقة جديد",
+    "newFamily": "عائلة جديدة",
+    "title": "العائلات وقوائم التحقق"
+  },
+  "clients": {
+    "contacts": {
+      "addContact": "إضافة جهة اتصال",
+      "deleteAction": "حذف",
+      "deleteConfirmDesc": "سيتم إزالة جهة الاتصال من بطاقة العميل نهائياً.",
+      "deleteConfirmTitle": "حذف جهة الاتصال هذه؟",
+      "editContact": "تعديل جهة الاتصال",
+      "email": "البريد الإلكتروني",
+      "empty": "لا توجد جهات اتصال مسجلة لهذا العميل.",
+      "isPrimary": "جهة الاتصال الرئيسية لهذا العميل",
+      "jobTitle": "المسمى الوظيفي",
+      "name": "الاسم الكامل",
+      "notes": "ملاحظات",
+      "phone": "رقم الهاتف",
+      "primaryBadge": "رئيسي",
+      "save": "حفظ جهة الاتصال",
+      "title": "جهات الاتصال بالشركة"
+    },
+    "detail": {
+      "archiveAction": "أرشفة العميل",
+      "archiveConfirmDesc": "لن يظهر العميل في قوائم إنشاء الملفات الجديدة، مع بقاء ملفاته السابقة محفوظة.",
+      "archiveConfirmTitle": "أرشفة هذا العميل؟",
+      "archivedBadge": "مؤرشف",
+      "contactsTab": "جهات الاتصال",
+      "documentsTab": "الوثائق",
+      "editAction": "تعديل البطاقة",
+      "filesTab": "الملفات",
+      "m3Notice": "ستتاح متابعة ملفات هذا العميل مع إطلاق وحدة الملفات.",
+      "m4Notice": "ستتاح إدارة وثائق العميل (السجل التجاري، الوكالة) مع إطلاق وحدة الوثائق.",
+      "newFileAction": "ملف جديد",
+      "overviewTab": "نظرة عامة",
+      "restoreAction": "استعادة العميل",
+      "restoreConfirmDesc": "سيتاح العميل مجدداً لإنشاء ملفات جمركية جديدة.",
+      "restoreConfirmTitle": "استعادة هذا العميل؟",
+      "summaryFilesCount": "الملفات الجارية: {open} | الملفات المغلقة: {closed}"
+    },
+    "emptyDescription": "ابدأ بإضافة أول عميل مستورد لمكتبك.",
+    "emptyTitle": "لم يتم العثور على أي عميل",
+    "form": {
+      "address": "العنوان الكامل",
+      "addressSection": "العنوان والموقع",
+      "bankName": "بنك التوطين",
+      "bankSection": "البيانات البنكية",
+      "cancel": "إلغاء",
+      "city": "المدينة",
+      "conflictError": "عُدّلت هذه البيانات في الأثناء. أعد تحميل الصفحة.",
+      "contactSection": "معلومات الاتصال العامة",
+      "duplicateNifError": "يوجد عميل مسجل بهذا المعرف الجبائي مسبقاً.",
+      "duplicateNifLink": "عرض العميل المسجل",
+      "email": "البريد الإلكتروني المهني",
+      "identitySection": "الهوية القانونية للشركة",
+      "legalForm": "الشكل القانوني",
+      "name": "التسمية القانونية / الاسم",
+      "nif": "رقم التعريف الجبائي (NIF)",
+      "nis": "رقم التعريف الإحصائي (NIS)",
+      "notes": "ملاحظات وخصوصيات",
+      "notesSection": "ملاحظات داخلية",
+      "phone": "الهاتف",
+      "save": "حفظ بيانات العميل",
+      "saving": "جاري الحفظ...",
+      "selectLegalForm": "اختر الشكل القانوني",
+      "taxArticle": "رقم المادة الضريبية",
+      "titleEdit": "تعديل بيانات العميل",
+      "titleNew": "إضافة عميل جديد",
+      "tradeRegisterNo": "رقم السجل التجاري (RC)",
+      "wilaya": "الولاية"
+    },
+    "legalForms": {
+      "eurl": "ش.ذ.ش.و.ذ.م.م (EURL)",
+      "other": "أخرى",
+      "sarl": "ش.ذ.م.م (SARL)",
+      "snc": "ش.ت (SNC)",
+      "sole_proprietorship": "مؤسسة فردية",
+      "spa": "ش.ذ.أ (SPA)"
+    },
+    "newClient": "عميل جديد",
+    "searchPlaceholder": "البحث بالاسم، المعرف الجبائي، السجل التجاري أو الهاتف...",
+    "showArchived": "عرض المؤرشفين",
+    "subtitle": "المستوردون والشركات المتعاملة مع مكتب العبور",
+    "table": {
+      "actions": "إجراءات",
+      "city": "المدينة",
+      "name": "العميل",
+      "nif": "المعرف الجبائي (NIF)",
+      "noContact": "لا توجد جهة اتصال",
+      "noFiles": "0 ملف",
+      "openFiles": "الملفات الجارية",
+      "primaryContact": "جهة الاتصال الرئيسية",
+      "status": "الحالة"
+    },
+    "title": "العملاء"
+  },
+  "common": {
+    "actions": {
+      "cancel": "إلغاء"
+    },
+    "appName": "Transit DZ",
+    "back": "رجوع",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "details": "التفاصيل",
+    "edit": "تعديل",
+    "error": "خطأ",
+    "loading": "جاري التحميل...",
+    "more": "المزيد",
+    "next": "التالي",
+    "no": "لا",
+    "noReason": "لم يُحدد سبب",
+    "none": "لا يوجد",
+    "open": "فتح",
+    "optional": "اختياري",
+    "previous": "السابق",
+    "reload": "إعادة تحميل",
+    "reset": "إعادة ضبط",
+    "save": "حفظ",
+    "saved": "تم الحفظ بنجاح",
+    "saving": "جارٍ الحفظ...",
+    "search": "بحث",
+    "skipToContent": "الانتقال إلى المحتوى الرئيسي",
+    "status": "الحالة",
+    "success": "تمت العملية بنجاح",
+    "system": "النظام",
+    "today": "اليوم",
+    "unassigned": "غير مخصص",
+    "yes": "نعم"
+  },
+  "dashboard": {
+    "greeting": "مرحباً، {name}",
+    "inviteMember": "دعوة عضو جديد",
+    "newClient": "عميل جديد",
+    "newFile": "ملف عبور جديد",
+    "quickActions": "إجراءات سريعة",
+    "widgets": {
+      "attention_files": {
+        "empty": "لا توجد ملفات متوقفة أو في المسار الأحمر",
+        "noProgressTitle": "دون تحديث منذ {days} أيام",
+        "redChannelTitle": "مسار أحمر قيد المعالجة",
+        "seeList": "عرض",
+        "title": "ملفات تتطلب الانتباه",
+        "viewAll": "عرض الملفات ذات الأولوية"
+      },
+      "authorisations": {
+        "empty": "لا توجد تراخيص معلقة أو شارفت على الانتهاء",
+        "expired": "منتهية الصلاحية",
+        "expiringSoon": "توشك على الانتهاء",
+        "nextExpiring": "التراخيص القادمة حسب الأجل",
+        "title": "التراخيص والوزارات",
+        "todo": "مطلوبة / قيد الطلب",
+        "viewAll": "عرض كل التراخيص"
+      },
+      "deadlines_at_risk": {
+        "empty": "لا توجد مواعيد حرجة في الوقت الحالي",
+        "title": "المواعيد النهائية الحرجة",
+        "viewAll": "عرض كل المواعيد"
+      },
+      "documents_queue": {
+        "empty": "لا توجد مستندات بانتظار التدقيق أو مرفوضة",
+        "missing": "ناقصة",
+        "oldestWaiting": "الأقدم بانتظار التحقق",
+        "rejected": "مرفوضة",
+        "title": "قائمة المستندات",
+        "toVerify": "بانتظار التدقيق",
+        "viewAll": "عرض إدارة المستندات"
+      },
+      "files_by_stage": {
+        "a11yCaption": "توزيع الملفات المفتوحة حسب مراحل الاستيراد البحري",
+        "countHeader": "عدد الملفات",
+        "stageHeader": "المرحلة",
+        "title": "الملفات حسب المرحلة",
+        "viewAll": "عرض التوزيع الكامل"
+      },
+      "my_declarations": {
+        "empty": "لا توجد تصاريح جمركية قيد المعالجة",
+        "inPreparation": "قيد التحضير",
+        "lodgedNoChannel": "مودعة دون مسار",
+        "readyToLodge": "جاهزة للإيداع",
+        "title": "تصاريحي الجمركية",
+        "viewAll": "عرض ملفاتي",
+        "waitingForDelegate": "بانتظار مفوّض للتوقيع"
+      },
+      "my_files": {
+        "createFirstFile": "إنشاء أول ملف",
+        "firstUseDesc": "أنشئ ملفك الأول لبدء متابعة عمليات العبور والتخليص الجمركي.",
+        "firstUseTitle": "لا توجد ملفات حتى الآن",
+        "nextStep": "الخطوة التالية",
+        "noAssignedFiles": "لا توجد ملفات معينة لك حالياً",
+        "title": "ملفاتي قيد المعالجة",
+        "viewAll": "عرض كل ملفاتي"
+      },
+      "recently_closed": {
+        "empty": "لا توجد ملفات مغلقة مؤخراً",
+        "title": "الملفات المغلقة مؤخراً",
+        "viewAll": "عرض الملفات المؤرشفة"
+      },
+      "signing_authority": {
+        "activeSigners": "{count, plural, zero {لا يوجد موقّعون مؤهلون} one {موقّع واحد مؤهل} two {موقّعان مؤهلان} few {# موقّعين مؤهلين} many {# موقّعاً مؤهلاً} other {# موقّع مؤهل}}",
+        "declareSigner": "التصريح بمفوّض للتوقيع",
+        "noSigners": "لا يوجد موقّع مؤهل",
+        "noSignersDesc": "وفقاً للمرسوم التنفيذي 10-288، يجب التصريح بمفوّض واحد على الأقل لدى مصالح الجمارك لإيداع التصاريح المفصلة.",
+        "noticeWarning": "أجل إخطار إدارة الجمارك شارف على الانتهاء أو انقضى",
+        "pendingNotices": "{count, plural, zero {لا يوجد إلغاء بانتظار الإخطار} one {إلغاء واحد بانتظار إخطار الجمارك} two {إلغاءان بانتظار إخطار الجمارك} few {# إلغاءات بانتظار إخطار الجمارك} many {# إلغاءً بانتظار إخطار الجمارك} other {# إلغاء بانتظار إخطار الجمارك}}",
+        "recordNotified": "تسجيل إخطار مصالح الجمارك",
+        "title": "صلاحية التوقيع"
+      },
+      "team_workload": {
+        "title": "توزيع العمل على الفريق",
+        "unassigned": "غير معينة",
+        "viewAll": "عرض كل الملفات"
+      }
+    }
+  },
+  "declaration": {
+    "actions": {
+      "backToPreparation": "العودة إلى التحضير",
+      "markLodged": "تسجيل إيداع التصريح",
+      "markReady": "تحديد كجاهز للإيداع",
+      "start": "بدء تحضير التصريح"
+    },
+    "channel": {
+      "changeButton": "تعديل المسار",
+      "inspectionOn": "تاريخ المعاينة المادية المقرر",
+      "labels": {
+        "green": "المسار الأخضر (معفى من المراقبة)",
+        "orange": "المسار البرتقالي (مراقبة وثائقية)",
+        "red": "المسار الأحمر (فحص مادي ووثائقي)"
+      },
+      "names": {
+        "green": "المسار الأخضر",
+        "orange": "المسار البرتقالي",
+        "red": "المسار الأحمر"
+      },
+      "notScheduled": "غير مبرمج",
+      "recordButton": "تسجيل المسار الجمركي",
+      "recordedOn": "تاريخ التسجيل",
+      "title": "المسار الجمركي",
+      "unknown": "المسار الجمركي غير محدد بعد",
+      "unknownHelp": "سجّل قرار الجمارك بمجرد استلامه."
+    },
+    "details": {
+      "lodgedBy": "تم الإيداع بواسطة",
+      "lodgedOn": "تاريخ الإيداع",
+      "number": "رقم التسجيل (ALCES)"
+    },
+    "incompleteDialog": {
+      "confirmButton": "تحديد كجاهز للإيداع على أي حال",
+      "description": "الوثائق التالية غير مدققة حتى الآن. يجب تقديم مبرر للمتابعة.",
+      "reasonHelp": "سيتم تسجيل هذا المبرر في السجل الزمني للملف (10 أحرف على الأقل).",
+      "reasonLabel": "لماذا ترغب في المتابعة؟",
+      "reasonMinLength": "يجب ألا يقل المبرر عن 10 أحرف.",
+      "reasonPlaceholder": "بيّن الأسباب التي تتيح إتمام التصريح رغم هذه الوثائق...",
+      "title": "بعض الوثائق المطلوبة لم يتم التحقق منها",
+      "unverifiedListTitle": "{count, plural, =1 {وثيقة واحدة غير مدققة} other {# وثائق غير مدققة}}"
+    },
+    "lodgeDialog": {
+      "badRequiredAlert": "يجب تسجيل إذن التسليم قبل الإيداع. تعليمة الجمارك المؤرخة في {date} تلزم بذلك.",
+      "declarationNoHelp": "الرقم الرسمي المسجل في نظام ALCES (من 3 إلى 30 حرفاً).",
+      "declarationNoLabel": "رقم التصريح في نظام ALCES",
+      "description": "أدخل رقم التسجيل الرسمي الممنوح في نظام ALCES وتاريخ الإيداع الفعلي.",
+      "errors": {
+        "badRequiredInline": "إذن التسليم إلزامي لإيداع التصريح في هذا التاريخ.",
+        "declarationNoBounds": "يجب أن يتراوح رقم التصريح بين 3 و30 حرفاً.",
+        "lodgedOnFuture": "لا يمكن أن يكون تاريخ الإيداع في المستقبل."
+      },
+      "lodgedOnLabel": "تاريخ الإيداع",
+      "recordDeliveryOrder": "تسجيل إذن التسليم",
+      "submitButton": "تأكيد الإيداع",
+      "successToast": "تم إيداع التصريح بنجاح. يرجى تسجيل المسار الجمركي فور وروده.",
+      "title": "تسجيل إيداع التصريح المفصل"
+    },
+    "notes": {
+      "label": "ملاحظات وتعليمات ALCES",
+      "placeholder": "إضافة ملاحظات، أرقام إيصالات، أو تعليمات جمركية...",
+      "saveButton": "حفظ الملاحظات",
+      "title": "ملاحظات حول التصريح"
+    },
+    "progressAria": "مراحل التصريح المفصل",
+    "readiness": {
+      "badMissing": "إذن التسليم غير مسجل",
+      "badMissingAlert": "يجب تسجيل إذن التسليم (BAD) قبل الإيداع. تعليمة الجمارك المؤرخة في {date} تلزم بذلك.",
+      "badRecorded": "تم تسجيل إذن التسليم (رقم {number})",
+      "badRequiredFrom": "مطلوب للتصاريح المودعة ابتداءً من {date}",
+      "canSignNo": "لست مفوضاً للتوقيع",
+      "canSignNoHelp": "يجب على مصرّح معتمد قانونياً تسجيل إيداع التصريح",
+      "canSignYes": "أنت مفوض للتوقيع ويمكنك تسجيل إيداع التصريح",
+      "canSignYesHelp": "حسابك يملك اعتماداً جمركياً نشطاً مع صلاحية التوقيع",
+      "docsAllVerified": "تم التحقق من كافة الوثائق المطلوبة",
+      "docsRatio": "{verified} من أصل {total} تم التحقق منها",
+      "docsWarning": "بعض الوثائق المطلوبة لا تزال معلقة أو ناقصة",
+      "recordDeliveryOrder": "تسجيل إذن التسليم",
+      "title": "قبل الإيداع",
+      "viewDocuments": "عرض الوثائق"
+    },
+    "statuses": {
+      "in_preparation": "قيد التحضير",
+      "lodged": "تم الإيداع",
+      "not_started": "لم يبدأ",
+      "ready_to_lodge": "جاهز للإيداع"
+    },
+    "title": "التصريح المفصل",
+    "toasts": {
+      "notesSaved": "تم حفظ ملاحظات التصريح بنجاح",
+      "readyToLodgeSuccess": "تم تحديد التصريح كجاهز للإيداع"
+    },
+    "tooltips": {
+      "cannotPrepare": "فقط المصرّحون المعتمدون يمكنهم تحضير التصاريح المفصلة",
+      "cannotSign": "فقط المصرّحون المعتمدون يحق لهم التوقيع"
+    }
+  },
+  "documents": {
+    "actions": {
+      "addDocument": "إضافة مستند",
+      "newVersion": "نسخة جديدة",
+      "open": "فتح",
+      "reject": "رفض",
+      "upload": "تحميل",
+      "uploadNewVersion": "تحميل نسخة جديدة",
+      "verify": "تحقق",
+      "versions": "السجل"
+    },
+    "add": {
+      "clientScope": "على مستوى العميل",
+      "description": "اختر نوع المستند وقم بتحميل ملف واحد أو أكثر.",
+      "filesLabel": "الملف(ات) المراد تحميلها",
+      "optional": "اختياري",
+      "selectTypePlaceholder": "اختر نوعاً...",
+      "title": "إضافة مستند",
+      "titleLabel": "العنوان أو الوصف المحدد",
+      "titlePlaceholder": "مثال: الفاتورة التجارية الأصلية رقم 402",
+      "typeLabel": "نوع المستند"
+    },
+    "checklistSubtitle": "المستندات المطلوبة لهذا الملف بناءً على فئة البضائع.",
+    "checklistTitle": "قائمة التحقق من المستندات",
+    "clientDocumentTag": "مستند عميل",
+    "clientDocumentsSubtitle": "المستندات الدائمة للعميل المطبقة على جميع الملفات.",
+    "clientDocumentsTitle": "مستندات العميل",
+    "delete": {
+      "description": "هل أنت متأكد من حذف هذا المستند وجميع النسخ المرتبطة به؟ لا يمكن التراجع عن هذا الإجراء.",
+      "title": "حذف المستند"
+    },
+    "dropzone": {
+      "allowedFormatsHint": "PDF, JPG, PNG, DOCX, XLSX (الحد الأقصى للحجم 20 ميغابايت)",
+      "clickToUpload": "انقر للتحميل",
+      "dropSingleOrBrowse": "أسقط الملف هنا أو انقر للتصفح",
+      "orDragAndDrop": "أو اسحب وأفلت ملفاتك هنا",
+      "remove": "إزالة",
+      "retry": "إعادة المحاولة",
+      "saving": "جارٍ حفظ البيانات...",
+      "uploaded": "تم التحميل (نسخة {version})",
+      "uploading": "جارٍ الرفع إلى التخزين..."
+    },
+    "errors": {
+      "fileTooLarge": "يتجاوز حجم الملف الحد الأقصى المسموح به وهو 20 ميغابايت.",
+      "invalidFileType": "صيغة الملف غير مسموح بها. الصيغ المقبولة: PDF, JPG, PNG, DOCX, XLSX.",
+      "missingType": "نوع المستند مطلوب قبل البدء بالتحميل.",
+      "savingFailed": "فشل في حفظ بيانات المستند.",
+      "uploadFailed": "فشل في رفع الملف إلى التخزين."
+    },
+    "fileClosedNotice": "هذا الملف مغلق. تم قفل التعديلات وإضافة المستندات.",
+    "noChecklistItems": "لا توجد مستندات مطلوبة مهيأة لهذه الفئة.",
+    "noOtherDocuments": "لم يتم تحميل أي مستندات أخرى حتى الآن.",
+    "otherDocumentsSubtitle": "مستندات تكميلية أو غير مدرجة في قائمة التحقق.",
+    "otherDocumentsTitle": "مستندات أخرى",
+    "queue": {
+      "actions": {
+        "open": "فتح",
+        "reject": "رفض",
+        "upload": "تحميل",
+        "uploadNewVersion": "نسخة جديدة",
+        "verify": "اعتماد"
+      },
+      "allAssignees": "جميع المعينين",
+      "allClients": "جميع العملاء",
+      "allTypes": "جميع الأنواع",
+      "clientBadge": "عميل",
+      "columns": {
+        "actions": "الإجراءات",
+        "assignedTo": "المعين له",
+        "client": "العميل",
+        "documentType": "نوع المستند",
+        "fileNumber": "رقم الملف",
+        "fileOrClient": "الملف / العميل",
+        "nextDeadline": "الموعد القادم",
+        "reason": "السبب",
+        "rejectedBy": "تم الرفض بواسطة",
+        "uploadedAt": "تاريخ التحميل",
+        "uploadedBy": "تم التحميل بواسطة",
+        "version": "النسخة"
+      },
+      "filterAssignee": "المعين له",
+      "filterClient": "العميل",
+      "filterType": "نوع المستند",
+      "noMissing": "لا توجد مستندات مطلوبة مفقودة للملفات المفتوحة.",
+      "noRejected": "لا توجد مستندات مرفوضة حالياً.",
+      "noToVerify": "لا توجد مستندات بانتظار المراجعة.",
+      "searchPlaceholder": "البحث حسب العميل، النوع أو الملف...",
+      "subtitle": "متابعة شاملة للمستندات المعلقة والمرفوضة والمفقودة.",
+      "system": "النظام",
+      "tabs": {
+        "missing": "المفقودة",
+        "rejected": "المرفوضة",
+        "toVerify": "للمراجعة"
+      },
+      "title": "طابور فرز المستندات",
+      "unassigned": "غير معين",
+      "uploadDialog": {
+        "title": "تحميل {name}"
+      }
+    },
+    "reject": {
+      "confirmReject": "تأكيد الرفض",
+      "description": "يرجى تحديد سبب الرفض الدقيق للمستند « {name} » (5 أحرف على الأقل).",
+      "reasonHelp": "سيكون هذا السبب مرئياً لجميع أعضاء الفريق ومحفوظاً في سجل التدقيق.",
+      "reasonLabel": "سبب الرفض",
+      "reasonMinLength": "يجب أن يتكون سبب الرفض من 5 أحرف على الأقل.",
+      "reasonPlaceholder": "مثال: الختم غير واضح، صفحة ناقصة، مستند منتهي الصلاحية...",
+      "rejecting": "جارٍ الرفض...",
+      "title": "رفض المستند"
+    },
+    "rejectionReason": "سبب الرفض",
+    "reverifyWarning": {
+      "description": "تم التحقق من هذا المستند بالفعل. تحميل نسخة جديدة سيعيد المستند إلى حالة الانتظار للتحقق. هل ترغب في المتابعة؟",
+      "proceed": "متابعة التحميل",
+      "title": "استبدال مستند تم التحقق منه"
+    },
+    "status": {
+      "missing": "مفقود",
+      "pending": "قيد الانتظار",
+      "rejected": "مرفوض",
+      "verified": "تم التحقق"
+    },
+    "versions": {
+      "button": "النسخ",
+      "download": "تنزيل",
+      "noVersions": "لا توجد نسخ محفوظة.",
+      "title": "سجل النسخ",
+      "totalVersions": "{count, plural, =0 {لا توجد نسخ} =1 {نسخة واحدة} =2 {نسختان} few {# نسخ} many {# نسخة} other {# نسخة}}",
+      "unknownUploader": "مستخدم غير معروف"
+    }
+  },
+  "errors": {
+    "generic": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "rpc": {
+      "already_member": "هذا المستخدم ينتمي بالفعل إلى مكتب عبور جمركي.",
+      "assignee_not_member": "يجب أن يكون الشخص المعين عضواً نشطاً في المكتب.",
+      "bad_required": "يجب تسجيل إذن التسليم (BAD) قبل إيداع التصريح الجمركي.",
+      "cannot_sign": "فقط المصرّحون المعتمدون في سجل التفويض يمكنهم توقيع التصاريح.",
+      "checklist_incomplete": "بعض الوثائق المطلوبة في قائمة التحقق لم يتم التحقق منها بعد.",
+      "declaration_no_invalid": "يجب أن يتراوح رقم التصريح المفصل بين 3 و30 حرفاً.",
+      "declaration_not_lodged": "يجب تسجيل إيداع التصريح المفصل أولاً قبل تسجيل المسار الجمركي.",
+      "declaration_not_ready": "التصريح المفصل غير جاهز للإيداع بعد.",
+      "delegate_exists": "يوجد بالفعل تسجيل تفويض نشط لهذا الشخص.",
+      "file_not_open": "هذا الملف مغلق أو ملغى ولا يمكن تعديله بعد الآن.",
+      "forbidden": "إجراء غير مصرح به وفقاً لأدوارك الحالية.",
+      "invalid_rule_key": "مفتاح قاعدة العمل غير معروف.",
+      "invalid_rule_value": "القيمة المحددة لهذه القاعدة خارج النطاق القانوني المسموح به.",
+      "invitation_email_mismatch": "البريد الإلكتروني المسجل لا يتطابق مع الدعوة.",
+      "invitation_invalid": "رابط الدعوة غير صالح أو انتهت صلاحيته.",
+      "last_owner": "عملية مرفوضة: يجب أن يضم المكتب مالكاً نشطاً واحداً على الأقل.",
+      "lodged_on_invalid": "تاريخ إيداع التصريح غير صالح أو يقع في المستقبل.",
+      "no_roles": "يجب تحديد دور واحد على الأقل.",
+      "not_found": "العنصر المطلوب غير موجود.",
+      "reason_required": "يجب تقديم سبب صالح لا يقل عن 10 أحرف للمتابعة."
+    },
+    "unauthorized": "ليس لديك الصلاحية لتنفيذ هذا الإجراء.",
+    "validation": "البيانات المدخلة غير صالحة. يرجى التحقق من الحقول."
+  },
+  "files": {
+    "actions": {
+      "actionsButton": "الإجراءات",
+      "assignFiles": "إعادة التعيين",
+      "cancel": "إلغاء الملف",
+      "cancelConfirmButton": "تأكيد الإلغاء",
+      "cancelDialogDesc": "يرجى تحديد سبب الإلغاء الإلزامي. هذا الإجراء نهائي ولا رجعة فيه.",
+      "cancelDialogDescription": "يرجى تحديد سبب الإلغاء الإلزامي. هذا الإجراء نهائي ولا رجعة فيه.",
+      "cancelDialogTitle": "إلغاء الملف",
+      "cancelFile": "إلغاء الملف",
+      "cancelReasonLabel": "سبب الإلغاء",
+      "cancelReasonPlaceholder": "مثال: تم إلغاء الاستيراد من قبل العميل...",
+      "changeStage": "تغيير المرحلة",
+      "close": "إغلاق الملف",
+      "closeConfirmButton": "إغلاق الملف",
+      "closeConfirmDescription": "سيصبح الملف للقراءة فقط ولن يمكن تعديله في هذه النسخة. هل أنت متأكد من المتابعة؟",
+      "closeConfirmTitle": "تأكيد إغلاق الملف",
+      "closeDialogDesc": "سيصبح الملف للقراءة فقط ولن يمكن تعديله في هذه النسخة. هل أنت متأكد من المتابعة؟",
+      "closeDialogTitle": "تأكيد إغلاق الملف",
+      "closeFile": "إغلاق الملف",
+      "closeTooltip": "يجب نقل الملف إلى مرحلة التسليم والفوترة أولاً",
+      "closeTooltipNotClosable": "يجب نقل الملف إلى مرحلة التسليم والفوترة أولاً",
+      "edit": "تعديل البيانات",
+      "editDetails": "تعديل البيانات",
+      "openFilesSuffix": "ملف(ات)",
+      "print": "طباعة الملخص",
+      "printSummary": "طباعة البطاقة",
+      "reassign": "إعادة تعيين الملف",
+      "reassignTitle": "إعادة تعيين الملف",
+      "selectAssignee": "اختيار عضو في الفريق",
+      "selectAssigneePlaceholder": "اختيار عضو في الفريق...",
+      "title": "إجراءات الملف",
+      "viewAudit": "سجل المراقبة",
+      "viewAuditLog": "سجل المراقبة والتدقيق"
+    },
+    "bulk": {
+      "assignBtn": "تعيين",
+      "assignDescription": "إسناد الملفات المحددة إلى أحد أعضاء الفريق.",
+      "assignTitle": "إعادة تخصيص الملفات",
+      "assignTo": "تعيين إلى",
+      "assignedCount": "{count} ملف محدد",
+      "confirmButton": "تأكيد التخصيص",
+      "description": "{count, plural, zero {لا يوجد أي ملف محدد} one {ملف واحد محدد} two {ملفان محددان} few {# ملفات محددة} many {# ملفاً محدداً} other {# ملف محدد}} لإعادة التعيين.",
+      "openFilesSuffix": "ملف(ات) جارية",
+      "selectAssignee": "المسؤول الجديد",
+      "selectAssigneePlaceholder": "اختر عضواً...",
+      "title": "إعادة تعيين متعددة"
+    },
+    "changeStage": {
+      "backwardWarning": "أنت تقوم بإرجاع الملف إلى مرحلة سابقة. يلزم تقديم مبرر توضيحي إلزامي.",
+      "backwardsNoteLabel": "سبب إلزامي للرجوع إلى الخلف",
+      "backwardsNotePlaceholder": "وضح سبب هذا التغيير في المرحلة (إلزامي)...",
+      "backwardsWarning": "أنت تقوم بإرجاع الملف إلى مرحلة سابقة.",
+      "currentStage": "المرحلة الحالية",
+      "declarationNotLodged": "يجب إيداع التصريح المفصل قبل الانتقال إلى مراحل المعاينة أو الرسوم.",
+      "dialogDescription": "قدم أو أرجع مرحلة معالجة الملف.",
+      "dialogTitle": "تغيير مرحلة الملف",
+      "lodgeDeclarationFirstHint": "يتطلب إيداع التصريح مسبقاً",
+      "note": "المبرر / ملاحظة توضيحية",
+      "notePlaceholder": "أدخل سبب تغيير المرحلة...",
+      "noteRequiredForBackwards": "ملاحظة توضيحية لا تقل عن 10 أحرف مطلوبة لإرجاع المرحلة.",
+      "saveBtn": "تحديث المرحلة",
+      "selectStage": "اختر المرحلة",
+      "skippingStagesNotice": "تنبيه: أنت تتجاوز مراحل وسيطة في المسار.",
+      "targetStage": "المرحلة الجديدة",
+      "targetStageLabel": "المرحلة الجديدة",
+      "title": "تغيير مرحلة الملف"
+    },
+    "channel": {
+      "channelLabel": "المسار المحدد",
+      "description": "تسجيل المسار الجمركي المحدد عبر نظام الجمارك (ALCES) بعد إيداع التصريح.",
+      "dialogDescription": "سجل المسار المحدد من إدارة الجمارك بعد إيداع التصريح.",
+      "dialogTitle": "المسار الجمركي ALCES",
+      "green": "المسار الأخضر (مطابق / دون تفتيش)",
+      "greenDesc": "قبول مطابق / بدون تفتيش",
+      "inspectionDateHint": "إلزامي للمسار الأحمر وموصى به للمسارات الأخرى.",
+      "inspectionDateLabel": "تاريخ المعاينة الفعلية",
+      "inspectionOn": "تاريخ المعاينة الميدانية",
+      "inspectionRequiredForRed": "يُفضل تحديد تاريخ المعاينة للمسار الأحمر.",
+      "orange": "المسار البرتقالي (فحص وثائقي)",
+      "orangeDesc": "تفتيش وثائقي",
+      "recordedSuccess": "تم تسجيل المسار الجمركي بنجاح",
+      "red": "المسار الأحمر (فحص وثائقي ومعاينة فعلية)",
+      "redDesc": "معاينة فعلية وتفتيش وثائقي معمق",
+      "selectChannelLabel": "المسار المحدد",
+      "title": "نتيجة المسار الجمركي"
+    },
+    "containers": {
+      "addContainer": "إضافة حاوية",
+      "addContainerButton": "إضافة حاوية",
+      "addDialogTitle": "إضافة حاوية",
+      "bicWarning": "هذا الرقم لا يتوافق مع المعيار القياسي ISO 6346 (4 أحرف تليها 7 أرقام).",
+      "containerNo": "رقم الحاوية",
+      "containerNoPlaceholder": "مثال: MSCU1234567",
+      "count": "{count, plural, zero {لا توجد حاويات} one {حاوية واحدة} two {حاويتان} few {# حاويات} many {# حاوية} other {# حاوية}}",
+      "deleteConfirm": "هل أنت متأكد من رغبتك في إزالة هذه الحاوية من الملف؟",
+      "deleteContainer": "حذف الحاوية",
+      "deleteDialogDescription": "هل أنت متأكد من رغبتك في إزالة هذه الحاوية من الملف؟",
+      "deleteDialogTitle": "حذف الحاوية",
+      "editContainer": "تعديل الحاوية",
+      "editDialogTitle": "تعديل الحاوية",
+      "empty": "لم يتم تسجيل أي حاوية لهذا الملف",
+      "noContainers": "لا توجد حاويات مسجلة لهذا الملف.",
+      "nonStandardWarning": "هذا الرقم لا يتوافق مع المعيار الدولي ISO 6346 (4 أحرف + 7 أرقام).",
+      "notes": "ملاحظات",
+      "notesLabel": "الملاحظات",
+      "notesPlaceholder": "ملاحظات أو خصوصيات حول الحاوية...",
+      "numberLabel": "رقم الحاوية",
+      "sealLabel": "رقم الختم الرصاصي",
+      "sealNo": "رقم الرصاص / الختم",
+      "sectionTitle": "الحاويات",
+      "tableActions": "الإجراءات",
+      "tableNotes": "ملاحظات",
+      "tableNumber": "رقم الحاوية",
+      "tableSeal": "رقم الختم الرصاصي",
+      "tableType": "النوع",
+      "tableWeight": "الوزن الإجمالي (كغ)",
+      "title": "الحاويات",
+      "type": "نوع الحاوية",
+      "typeLabel": "نوع الحاوية",
+      "typePlaceholder": "مثال: 20 قدم جاف، 40 قدم عالي المكعب...",
+      "weightKg": "الوزن الإجمالي (كغ)",
+      "weightLabel": "الوزن الإجمالي (كغ)"
+    },
+    "deadlines": {
+      "authorisation_expires": "انتهاء صلاحية الرخصة",
+      "declaration_due": "إيداع التصريح",
+      "removal_due": "إخراج البضاعة",
+      "storage_ends": "انتهاء الإيداع المؤقت"
+    },
+    "deliveryOrder": {
+      "badNumber": "رقم إذن التسليم",
+      "badNumberPlaceholder": "مثال: BAD-2026-9874",
+      "description": "وفقاً للمنشور الجمركي المؤرخ في 21/09/2026، يلزم تسجيل إذن التسليم قبل إيداع التصريح.",
+      "dialogDescription": "أدخل رقم وتاريخ استلام إذن التسليم الصادر عن التوكيل الملاحي.",
+      "dialogTitle": "تسجيل إذن التسليم (BAD)",
+      "numberLabel": "رقم إذن التسليم",
+      "receivedOn": "تاريخ استلام إذن التسليم",
+      "receivedOnLabel": "تاريخ استلام إذن التسليم",
+      "recordedSuccess": "تم تسجيل إذن التسليم بنجاح",
+      "title": "تسجيل إذن التسليم (BAD)"
+    },
+    "detail": {
+      "bank": {
+        "bank": "البنك الموطن",
+        "domiciliation": "مرجع التوطين البنكي",
+        "domiciliationBank": "بنك التوطين",
+        "domiciliationRef": "مرجع التوطين البنكي",
+        "invoiceAmount": "قيمة الفاتورة",
+        "invoiceCurrency": "عملة الفاتورة",
+        "invoiceNo": "رقم الفاتورة",
+        "title": "البنك والفاتورة"
+      },
+      "cancelledBanner": "تم إلغاء هذا الملف بتاريخ {date}. السبب: {reason}",
+      "channel": {
+        "green": "المسار الأخضر",
+        "orange": "المسار البرتقالي",
+        "red": "المسار الأحمر"
+      },
+      "closedBanner": "تم إغلاق هذا الملف بتاريخ {date}.",
+      "customs": {
+        "changeChannel": "تعديل المسار الجمركي",
+        "channel": "المسار الجمركي",
+        "channelLabel": "المسار الجمركي",
+        "deliveredDate": "تاريخ التسليم للعميل",
+        "deliveredOn": "تاريخ تسليم البضاعة للعميل",
+        "dutiesDate": "تاريخ تصفية الرسوم",
+        "dutiesSettled": "تم تسديد الحقوق والرسوم",
+        "inspectionDate": "تاريخ المعاينة",
+        "notRecorded": "لم يسجل بعد",
+        "recordChannel": "تسجيل المسار الجمركي",
+        "recordChannelBtn": "تسجيل المسار",
+        "releasedDate": "تاريخ رفع اليد (BAE)",
+        "releasedOn": "تاريخ منح رفع اليد (BAE)",
+        "removedDate": "تاريخ الخروج من الميناء",
+        "removedOn": "تاريخ إخراج البضاعة من الميناء",
+        "setToday": "اليوم",
+        "title": "الجمارك والخروج"
+      },
+      "deadlineKinds": {
+        "authorisation_expires": "انتهاء صلاحية الترخيص",
+        "declaration_due": "إيداع التصريح",
+        "removal_due": "الرفع المينائي",
+        "storage_ends": "مدة المكوث بالمستودع"
+      },
+      "deadlines": {
+        "empty": "لا توجد مواعيد جارية لهذا الملف",
+        "noActiveDeadlines": "لا توجد مواعيد نهائية نشطة لهذا الملف.",
+        "title": "المواعيد التشغيلية"
+      },
+      "declaration": {
+        "lodgedBy": "المودع من قبله",
+        "lodgedOn": "تاريخ الإيداع",
+        "notes": "ملاحظات الجمارك",
+        "number": "رقم التسجيل",
+        "status": "حالة التصريح في ALCES",
+        "title": "التصريح المفصل"
+      },
+      "deliveryOrder": {
+        "notRecordedNotice": "لم يتم تسجيل إذن التسليم بعد.",
+        "number": "رقم إذن التسليم",
+        "receivedOn": "تاريخ الاستلام",
+        "recordBtn": "تسجيل إذن التسليم",
+        "recordButton": "تسجيل إذن التسليم",
+        "title": "إذن التسليم (BAD)",
+        "waiting": "في انتظار إصدار إذن التسليم من شركة الملاحة"
+      },
+      "setToday": "اليوم",
+      "shipment": {
+        "actualArrival": "الوصول الفعلي",
+        "arrivedOn": "تاريخ الوصول الفعلي",
+        "bl": "بوليصة الشحن (B/L)",
+        "blNumber": "رقم سند الشحن (B/L)",
+        "dischargePort": "ميناء التفريغ",
+        "expectedArrival": "الوصول المتوقع",
+        "incoterm": "شرط التجارة (Incoterm)",
+        "loadingPort": "ميناء الشحن",
+        "originCountry": "بلد المنشأ",
+        "originIncoterm": "المنشأ ومصطلحات التجارة",
+        "ports": "الموانئ (شحن / تفريغ)",
+        "setToday": "اليوم",
+        "shippingLine": "شركة الملاحة / الناقل",
+        "title": "النقل والشحن",
+        "vessel": "اسم الباخرة",
+        "vesselName": "السفينة"
+      },
+      "status": {
+        "cancelled": "ملغى",
+        "closed": "مغلق",
+        "open": "قيد المعالجة"
+      },
+      "summary": {
+        "assignedTo": "المكلف بالملف",
+        "assignee": "مخصص إلى",
+        "client": "العميل",
+        "clientRef": "مرجع العميل",
+        "createdBy": "أنشئ بواسطة",
+        "createdOn": "تاريخ الإنشاء",
+        "creator": "تم الإنشاء بواسطة",
+        "family": "فئة المنتجات",
+        "stage": "المرحلة الحالية",
+        "title": "معلومات عامة"
+      },
+      "tabs": {
+        "authorisations": "التراخيص",
+        "declaration": "التصريح",
+        "documents": "الوثائق",
+        "overview": "نظرة عامة",
+        "timeline": "السجل الزمني"
+      }
+    },
+    "edit": {
+      "bankSection": "التوطين البنكي والفوترة",
+      "conflictDesc": "قام مستخدم آخر بتعديل هذا الملف أثناء قيامك بالتحرير. يرجى إعادة تحميل الصفحة لرؤية البيانات المحدثة دون الكتابة فوقها.",
+      "conflictNotice": "تم تعديل هذا الملف من قبل مستخدم آخر. يرجى إعادة تحميل الصفحة.",
+      "conflictTitle": "تعارض في التعديل",
+      "customsSection": "المواعيد الجمركية والمتابعة",
+      "declarationNotesPlaceholder": "ملاحظات خاصة بالتصريح الجمركي...",
+      "reload": "إعادة تحميل الصفحة",
+      "shipmentSection": "النقل والشحن",
+      "title": "تعديل تفاصيل الملف"
+    },
+    "errors": {
+      "conflict": "تم تعديل هذا الملف من قبل مستخدم آخر. يرجى إعادة تحميل الصفحة."
+    },
+    "form": {
+      "assignedTo": "المكلف بالملف",
+      "assignedToLabel": "مخصص إلى",
+      "client": "العميل / المستورد",
+      "clientLabel": "العميل / المستورد",
+      "clientNameRequired": "اسم العميل أو التسمية التجارية إلزامي.",
+      "clientNifOptional": "رقم التعريف الجبائي (اختياري)",
+      "clientPlaceholder": "اختر أو أنشئ عميلاً...",
+      "clientReference": "مرجع العميل (اختياري)",
+      "clientReferenceLabel": "مرجع العميل",
+      "clientReferencePlaceholder": "مثال: CMD-2026-0042",
+      "clientRequired": "العميل إلزامي",
+      "createBtn": "إنشاء الملف",
+      "createClientDialogTitle": "عميل جديد",
+      "createClientInline": "إنشاء عميل جديد",
+      "createFileSubmit": "إنشاء الملف",
+      "createdSuccess": "تم إنشاء الملف {number} بنجاح",
+      "creating": "جاري الإنشاء...",
+      "goodsDescription": "وصف البضاعة",
+      "goodsDescriptionHint": "حدد طبيعة البضائع للتعريف الجمركي",
+      "goodsDescriptionLabel": "تسمية البضائع",
+      "goodsDescriptionPlaceholder": "مثال: قطع غيار صناعية...",
+      "goodsDescriptionRequired": "وصف البضائع إلزامي",
+      "initialStage": "المرحلة الأولية",
+      "initialStageLabel": "المرحلة الأولية",
+      "noClientsFound": "لم يتم العثور على أي عميل.",
+      "productFamily": "فئة المنتجات",
+      "productFamilyLabel": "عائلة المنتجات",
+      "productFamilyPlaceholder": "اختر فئة المنتجات...",
+      "productFamilyRequired": "عائلة المنتجات إلزامية",
+      "searchClientPlaceholder": "بحث بالاسم، رقم التعريف الجبائي أو المدينة...",
+      "selectClient": "اختر عميلاً",
+      "selectProductFamily": "اختر عائلة منتجات...",
+      "subtitle": "إنشاء سريع لملف عبور في أقل من دقيقة",
+      "title": "ملف جديد",
+      "titleEdit": "تعديل الملف"
+    },
+    "list": {
+      "allAssignees": "كل المكلفين",
+      "allChannels": "كل المسارات",
+      "allClients": "كل العملاء",
+      "allDeadlines": "كل المواعيد",
+      "allStages": "كل المراحل",
+      "arrivedOn": "تاريخ الوصول",
+      "assignee": "المكلف بالملف",
+      "assigneeMe": "ملفاتي",
+      "billOfLading": "سند الشحن",
+      "bulkAssignButton": "تعيين المحدد",
+      "channel": "المسار",
+      "channelGreen": "أخضر",
+      "channelNone": "غير محدد",
+      "channelOrange": "برتقالي",
+      "channelRed": "أحمر",
+      "client": "العميل",
+      "colAssignee": "مخصص إلى",
+      "colClient": "العميل",
+      "colDeadline": "الموعد النهائي",
+      "colGoods": "البضائع",
+      "colNumber": "رقم الملف",
+      "colStage": "المرحلة",
+      "colUpdated": "تم التحديث",
+      "createFile": "ملف جديد",
+      "createdOn": "تاريخ الإنشاء",
+      "deadlineNone": "بدون موعد",
+      "deadlineOverdue": "متأخرة",
+      "deadlineSoon": "وشيكة",
+      "declarationNo": "رقم التصريح",
+      "declarationStatus": "حالة التصريح",
+      "deliveryOrderDate": "تاريخ إذن التسليم",
+      "deliveryOrderNo": "رقم إذن التسليم",
+      "description": "البضاعة",
+      "emptyDesc": "لا توجد ملفات تطابق معايير البحث أو التصفية الحالية.",
+      "emptyDescription": "لا توجد ملفات تطابق معاييرك الحالية.",
+      "emptyTitle": "لم يتم العثور على أي ملف",
+      "export": "تصدير (Excel)",
+      "filterAssignee": "المكلف بالملف",
+      "filterButton": "تصفية",
+      "filterChannel": "المسار الجمركي",
+      "filterClient": "العميل",
+      "filterDeadline": "الموعد النهائي",
+      "filterStage": "المرحلة",
+      "filters": {
+        "allAssignees": "كل المكلفين",
+        "allChannels": "كل المسارات",
+        "allClients": "كل العملاء",
+        "allDeadlines": "كل المواعيد",
+        "allStages": "كل المراحل",
+        "me": "ملفاتي",
+        "noChannel": "غير محدد",
+        "none": "بدون موعد",
+        "overdue": "متأخرة",
+        "reset": "إعادة ضبط التصفية",
+        "soon": "وشيكة",
+        "unassigned": "غير معينة"
+      },
+      "loading": "جارٍ تحميل الملفات...",
+      "missingDocs": "وثائق ناقصة",
+      "newFileButton": "ملف جديد",
+      "nextDeadline": "الموعد القادم",
+      "number": "رقم الملف",
+      "pageDescription": "إدارة ومتابعة عمليات الجمركة البحرية",
+      "pageTitle": "ملفات العبور",
+      "paginationInfo": "{start} - {end} من أصل {total} ملف",
+      "productFamily": "فئة البضاعة",
+      "searchPlaceholder": "بحث بالرقم، العميل، بوليصة الشحن، الفاتورة...",
+      "selectAllAria": "تحديد كل الملفات",
+      "selectedCount": "{count, plural, =1 {ملف واحد محدد} other {# ملفات محددة}}",
+      "showingCount": "عرض من {from} إلى {to} من أصل {total} ملف",
+      "stage": "المرحلة",
+      "status": "الحالة",
+      "subtitle": "إدارة ومتابعة عمليات التخليص الجمركي",
+      "title": "ملفات العبور الجمركي",
+      "unassigned": "غير معين",
+      "updated": "آخر تحديث",
+      "updatedOn": "تاريخ التحديث",
+      "views": {
+        "attention": "تتطلب الانتباه",
+        "closed": "المغلقة",
+        "mine": "ملفاتي",
+        "open": "قيد المعالجة"
+      }
+    },
+    "new": {
+      "pageDescription": "إنشاء ملف عبور بحري جديد",
+      "pageTitle": "ملف جديد"
+    },
+    "nextStep": {
+      "cardTitle": "الإجراء الموصى به",
+      "close_file": {
+        "button": "إغلاق الملف",
+        "description": "اكتملت جميع الإجراءات: يمكنك إغلاق الملف نهائياً.",
+        "title": "إغلاق الملف"
+      },
+      "cta_change_stage": "تغيير المرحلة",
+      "cta_close": "إغلاق الملف",
+      "cta_declaration": "عرض التصريح",
+      "cta_edit_dates": "تحديد التاريخ",
+      "cta_record_bad": "تسجيل إذن التسليم",
+      "cta_record_channel": "تسجيل المسار",
+      "cta_upload_docs": "فتح قسم الوثائق",
+      "cta_verify_docs": "مراجعة الوثائق",
+      "mark_declaration_lodged": {
+        "button": "تسجيل الإيداع",
+        "description": "سجل رقم التسجيل وتاريخ الإيداع لدى مصالح الجمارك.",
+        "title": "تسجيل إيداع التصريح"
+      },
+      "mark_ready_to_lodge": {
+        "button": "اعتماد التصريح",
+        "description": "اكتمل الإدخال: اعتمد التصريح لتوقيعه.",
+        "title": "تحديد كجاهز للإيداع"
+      },
+      "move_delivery_invoicing": {
+        "button": "تغيير المرحلة",
+        "description": "تم رفع البضائع: باشر التسليم للعميل وإعداد الفاتورة.",
+        "title": "الانتقال إلى التسليم والفوترة"
+      },
+      "move_duties_after_inspection": {
+        "button": "الانتقال للرسوم",
+        "description": "اكتملت المعاينات الجمركية: تقدم إلى مرحلة تصفية الرسوم.",
+        "title": "الانتقال إلى الرسوم والضرائب"
+      },
+      "move_next_stage": {
+        "button": "تغيير المرحلة",
+        "description": "الملف جاهز للتقدم نحو المرحلة التالية من الجمركة.",
+        "title": "الانتقال إلى المرحلة التالية"
+      },
+      "move_release": {
+        "button": "تغيير المرحلة",
+        "description": "تم تسديد الرسوم: باشر استخراج إذن الرفع والخروج.",
+        "title": "الانتقال إلى رفع اليد والخروج"
+      },
+      "noActionRequired": "لا يوجد إجراء مطلوب للمرحلة الحالية.",
+      "record_arrival": {
+        "button": "تحديد التاريخ",
+        "description": "وصلت السفينة: يرجى تسجيل تاريخ الوصول الفعلي.",
+        "title": "تسجيل تاريخ الوصول"
+      },
+      "record_channel": {
+        "button": "تسجيل المسار",
+        "description": "سجل قرار المسار الجمركي (أخضر، برتقالي، أحمر) المحدد.",
+        "title": "تسجيل المسار الجمركي"
+      },
+      "record_delivered": {
+        "button": "تسجيل التسليم",
+        "description": "سجل تاريخ استلام العميل الفعلي للبضائع.",
+        "title": "تسجيل تاريخ التسليم"
+      },
+      "record_delivery_order": {
+        "button": "تسجيل إذن التسليم",
+        "description": "تسجيل إذن التسليم إلزامي قبل إيداع التصريح المفصل.",
+        "title": "تسجيل إذن التسليم (BAD)"
+      },
+      "record_duties_settled": {
+        "button": "تحديد التاريخ",
+        "description": "حدد تاريخ سداد وصل الرسوم الجمركية.",
+        "title": "تسجيل دفع الرسوم والضرائب"
+      },
+      "record_released": {
+        "button": "تسجيل رفع اليد",
+        "description": "سجل تاريخ منح مصالح الجمارك لإذن رفع اليد (BAE).",
+        "title": "تسجيل تاريخ إذن رفع اليد"
+      },
+      "record_removed": {
+        "button": "تسجيل الخروج",
+        "description": "غادرت البضائع الميناء: سجل تاريخ الخروج المينائي.",
+        "title": "تسجيل تاريخ الخروج من الميناء"
+      },
+      "rule10_delivery_invoicing": "الانتقال إلى مرحلة التسليم والفوترة",
+      "rule10_release_date": "تسجيل تاريخ منح رفع اليد",
+      "rule10_removal_date": "تسجيل تاريخ خروج البضاعة",
+      "rule11_close_file": "إغلاق الملف نهائياً",
+      "rule11_delivery_date": "تسجيل تاريخ التسليم للعميل",
+      "rule1_shipment": "الانتقال إلى المرحلة التالية",
+      "rule2_upload_docs": "تحميل الوثائق الناقصة",
+      "rule3_verify_docs": "التحقق من الوثائق المعلقة",
+      "rule4_arrival_date": "تسجيل تاريخ الوصول الفعلي",
+      "rule5_record_bad": "تسجيل إذن التسليم (BAD)",
+      "rule6_mark_lodged": "تسجيل إيداع التصريح في الجمارك",
+      "rule6_mark_ready": "تحديد التصريح كجاهز للإيداع",
+      "rule6_start_declaration": "بدء إعداد التصريح الجمركي",
+      "rule6_waiting_delegate": "في انتظار مفوض مؤهل لإيداع التصريح",
+      "rule7_record_channel": "تسجيل المسار الجمركي",
+      "rule8_duties": "استكمال المعاينة والانتقال للرسوم",
+      "rule9_release_removal": "الانتقال إلى رفع اليد والخروج",
+      "rule9_settle_duties": "تسجيل تسديد الحقوق والرسوم",
+      "start_declaration": {
+        "button": "فتح التصريح",
+        "description": "الشروط مكتملة لبدء إعداد التصريح على نظام الجمارك.",
+        "title": "بدء إعداد التصريح المفصل"
+      },
+      "title": "الإجراء الموصى به",
+      "upload_missing_docs": {
+        "button": "فتح المستندات",
+        "description": "بعض المستندات الإلزامية ناقصة أو تم رفضها.",
+        "title": "تحميل المستندات الناقصة"
+      },
+      "verify_docs": {
+        "button": "التحقق من المستندات",
+        "description": "توجد مستندات تم تحميلها بانتظار التحقق قبل الإيداع.",
+        "title": "التحقق من المستندات المعلقة"
+      },
+      "waiting_delegate": {
+        "button": "عرض التصريح",
+        "description": "يجب إيداع التصريح بواسطة موقع معتمد وفق المرسوم 10-288.",
+        "title": "في انتظار مصرح معتمد للتوقيع"
+      }
+    },
+    "notes": {
+      "addNote": "إضافة ملاحظة",
+      "composerPlaceholder": "إضافة ملاحظة أو تعليمات حول هذا الملف...",
+      "empty": "لا توجد ملاحظات داخلية لهذا الملف",
+      "noNotes": "لا توجد ملاحظات داخلية لهذا الملف.",
+      "placeholder": "أضف ملاحظة أو تعليمات حول هذا الملف...",
+      "postBtn": "نشر الملاحظة",
+      "postedBy": "بواسطة {name} في {date}",
+      "sectionTitle": "ملاحظات وتعليمات داخلية",
+      "sendButton": "نشر الملاحظة",
+      "title": "الملاحظات والمداولات الداخلية"
+    },
+    "stages": {
+      "arrival": "وصول البضاعة",
+      "customs_clearance": "الجمركة",
+      "declaration": "التصريح المفصل",
+      "delivery_invoicing": "التسليم والفوترة",
+      "delivery_order": "إذن التسليم (BAD)",
+      "duties": "الحقوق والرسوم",
+      "duties_liquidation": "تصفية الرسوم",
+      "inspection": "المسار والمعاينة",
+      "port_exit": "الخروج من الميناء",
+      "pre_domiciliation": "توطين بنكي مسبق",
+      "release": "رفع اليد والخروج",
+      "shipment": "الشحن والنقل"
+    },
+    "status": {
+      "cancelled": "ملغى",
+      "closed": "مغلق",
+      "open": "قيد المعالجة"
+    },
+    "timeline": {
+      "channelRecorded": "تم تحديد المسار الجمركي",
+      "created": "تم إنشاء الملف",
+      "customsChannel": "تم تحديد المسار الجمركي: {channel}",
+      "declarationLodged": "تم إيداع التصريح المفصل",
+      "deliveryOrder": "تم تسجيل إذن التسليم (رقم {number})",
+      "deliveryOrderReceived": "تم استلام إذن التسليم (BAD)",
+      "empty": "لا توجد أحداث مسجلة",
+      "fileCreated": "تم إنشاء الملف",
+      "from": "من",
+      "noEvents": "لا توجد أحداث في السجل.",
+      "noteAdded": "تمت إضافة ملاحظة داخلية",
+      "reassigned": "تمت إعادة تعيين الملف",
+      "stageChanged": "تم تغيير المرحلة",
+      "stageChangedTo": "الانتقال إلى مرحلة: {stage}",
+      "title": "السجل الزمني للأحداث"
+    }
+  },
+  "invite": {
+    "accept": "قبول الدعوة",
+    "emailMismatch": "هذه الدعوة مخصصة حصراً للبريد الإلكتروني {email}.",
+    "expired": "انتهت صلاحية هذه الدعوة. اطلب رابطاً جديداً من المكتب.",
+    "invalid": "رابط الدعوة هذا غير صالح أو تم إلغاؤه.",
+    "roles": "الأدوار الممنوحة:",
+    "signInToAccept": "سجّل الدخول لقبول هذه الدعوة",
+    "title": "دعوة للانضمام إلى {firmName}",
+    "used": "تم استخدام هذه الدعوة وقبولها سابقاً."
+  },
+  "language": {
+    "arabic": "العربية",
+    "french": "Français",
+    "switchLanguage": "تغيير اللغة"
+  },
+  "nav": {
+    "audit": "سجل التدقيق",
+    "authorisations": "الرخص والاعتمادات",
+    "clients": "الزبائن",
+    "dashboard": "لوحة القيادة",
+    "documents": "الوثائق",
+    "files": "ملفات العبور",
+    "groupAdmin": "الإدارة",
+    "groupChecks": "المراقبة",
+    "groupTeam": "الفريق",
+    "groupWork": "العمل",
+    "settings": "الإعدادات",
+    "team": "الفريق وصلاحية التوقيع"
+  },
+  "notifications": {
+    "bellLabel": "الإشعارات",
+    "deadlinesAtRisk": "{count, plural, zero {لا توجد ملفات بمواعيد حرجة} one {ملف واحد بموعد حرج} two {ملفان بمواعيد حرجة} few {# ملفات بمواعيد حرجة} many {# ملفاً بمواعيد حرجة} other {# ملف بمواعيد حرجة}}",
+    "empty": "لا توجد إشعارات في الوقت الحالي",
+    "emptyAllDesc": "لم تتلقَ أي إشعارات حتى الآن.",
+    "emptyTitle": "لا توجد إشعارات",
+    "emptyUnreadDesc": "تمت قراءة جميع إشعاراتك.",
+    "markAllAsRead": "تحديد الكل كمقروء",
+    "next": "التالي",
+    "pageDescription": "سجل التنبيهات، تعيينات الملفات وتحديثات المستندات.",
+    "pageTitle": "مركز الإشعارات",
+    "paginationInfo": "الصفحة {page} من {totalPages} ({total} إشعار)",
+    "previous": "السابق",
+    "tabs": {
+      "all": "الكل",
+      "unread": "غير مقروءة"
+    },
+    "title": "الإشعارات",
+    "viewAll": "عرض كل الإشعارات"
+  },
+  "onboarding": {
+    "city": "المدينة / الولاية",
+    "createBtn": "إنشاء المكتب",
+    "createFirmDesc": "قم بإعداد مكتبك الجمركي، وكن المالك الرئيسي، وابدأ بإدارة ملفات العبور.",
+    "createFirmTitle": "إنشاء مكتب عبور جمركي",
+    "deactivatedDesc": "تم تعطيل عضويتك في هذا المكتب من قبل المالك. لم يعد بإمكانك الوصول إلى بيانات المكتب.",
+    "deactivatedTitle": "الحساب معطل",
+    "firmName": "اسم المكتب / التسمية القانونية",
+    "joinDesc": "إذا تلقيت رابط دعوة من مكتبك، الصقه في المتصفح للانضمام إلى فريق العمل.",
+    "joinHint": "تُرسل الدعوات في شكل رابط آمن من طرف مالك مكتبك.",
+    "joinTitle": "الانضمام عبر رابط",
+    "phone": "هاتف المكتب",
+    "subtitle": "للبدء، أنشئ مكتب العبور الجمركي الخاص بك أو انضم إلى فريق حالي.",
+    "title": "مرحباً بك في Transit DZ"
+  },
+  "rules": {
+    "badConfirm": {
+      "cancel": "الإبقاء على الإلزامية",
+      "confirm": "تأكيد التعطيل",
+      "description": "أنت بصدد تعطيل قاعدة تفرضها اللوائح الجمركية. سيتاح تسجيل إيداع التصاريح دون تسجيل إذن التسليم الملاحي مسبقاً. هل تريد المتابعة؟",
+      "title": "تعطيل إلزامية إذن التسليم؟"
+    },
+    "changedBy": "عُدّل بواسطة {name} في {date}",
+    "daysSuffix": "أيام",
+    "description": "الآجال القانونية، شروط التسجيل وبادئات ترقيم الملفات.",
+    "groups": {
+      "deadlines": {
+        "authorisationWarningDays": "عتبة التنبيه لانتهاء الرخص",
+        "authorisationWarningDaysHint": "عدد الأيام المتبقية قبل انتهاء صلاحية الترخيص لتفعيل التنبيه (0 إلى 90).",
+        "deadlineWarningDays": "عتبة التنبيه لاقتراب الآجال",
+        "deadlineWarningDaysHint": "عدد الأيام المتبقية لبدء ظهور إشارة التحذير البرتقالية لاقتراب الأجل (0 إلى 30).",
+        "declarationWindowDays": "أجل إيداع التصريح الجمركي",
+        "declarationWindowDaysHint": "المهلة المحددة بالأيام لاكتتاب التصريح الجمركي بعد وصول البضاعة (1 إلى 365).",
+        "removalAfterReleaseDays": "أجل رفع البضائع بعد الإفراج (BAE)",
+        "removalAfterReleaseDaysHint": "المهلة الممنوحة للرفع الفعلي للبضائع بعد صدور إذن الرفع (1 إلى 365).",
+        "temporaryStorageDays": "مدة المكوث في المستودعات والمساحات الجمركية (MAD)",
+        "temporaryStorageDaysHint": "المدة القصوى المسموح بها لمكوث البضائع قبل إحالتها للإيداع التلقائي (1 إلى 365).",
+        "title": "الآجال القانونية والتنبيهات"
+      },
+      "deliveryOrder": {
+        "badRequiredBeforeDeclaration": "إلزامية إذن التسليم (BAD) قبل التصريح",
+        "badRequiredBeforeDeclarationHint": "اشتراط تسجيل إذن التسليم الملاحي قبل السماح بتسجيل إيداع التصريح الجمركي.",
+        "badRequiredFrom": "تاريخ سريان إلزامية إذن التسليم",
+        "badRequiredFromHint": "التاريخ القانوني لبدء العمل بإلزامية إذن التسليم المسبق.",
+        "delegateNoticeDays": "أجل إخطار الجمارك بإلغاء التفويض",
+        "delegateNoticeDaysHint": "المهلة القانونية لإخطار إدارة الجمارك عند إلغاء اعتماد أحد الموقعين (1 إلى 60).",
+        "title": "إذن التسليم والتفويضات",
+        "undeclaredMayPrepare": "إعداد التصاريح من طرف غير المفوضين",
+        "undeclaredMayPrepareHint": "السماح للموظفين غير المقيدين في سجل التفويض بإدخال وتحضير بيانات التصاريح."
+      },
+      "numbering": {
+        "fileNumberPrefix": "بادئة أرقام الملفات",
+        "fileNumberPrefixHint": "من 2 إلى 5 أحرف لاتينية كبيرة (مثل DT). يؤثر فقط على الملفات المنشأة لاحقاً.",
+        "title": "ترقيم الملفات"
+      }
+    },
+    "resetToDefault": "استعادة القيمة الافتراضية",
+    "saveAll": "حفظ جميع القواعد",
+    "savedToast": "تم تحديث قواعد العمل بنجاح",
+    "saving": "جاري الحفظ...",
+    "title": "قواعد العمل",
+    "warningBanner": "هذه الآجال مستمدة من نصوص سابقة لنظام ALCES. تحقق منها بمقارنتها مع النصوص السارية قبل الاعتماد عليها."
+  },
+  "search": {
+    "actions": {
+      "newClient": "إضافة عميل جديد",
+      "newFile": "إنشاء ملف جديد"
+    },
+    "clients": "العملاء",
+    "dialogTitle": "بحث شامل",
+    "files": "الملفات",
+    "noResults": "لا توجد نتائج لـ « {query} »",
+    "placeholder": "البحث عن ملف، عميل، رقم التعريف الجبائي NIF...",
+    "quickActions": "إجراءات سريعة",
+    "recent": "عمليات البحث الأخيرة",
+    "triggerLabel": "بحث..."
+  },
+  "settings": {
+    "checklistsTab": "العائلات وقوائم التحقق",
+    "firm": {
+      "address": "عنوان المقر",
+      "city": "المدينة / الميناء الملحق",
+      "conflict": "عُدّلت هذه المعلومات في الأثناء. أعد تحميل الصفحة قبل الحفظ.",
+      "description": "المعلومات الرسمية للمكتب ورقم الاعتماد الجمركي.",
+      "email": "البريد الإلكتروني المهني",
+      "licenceRef": "رقم الاعتماد الجمركي",
+      "name": "التسمية القانونية",
+      "phone": "هاتف المكتب",
+      "save": "حفظ التعديلات",
+      "title": "بيانات مكتب العبور"
+    },
+    "firmTab": "مكتب العبور",
+    "nav": "أقسام الإعدادات",
+    "profile": {
+      "description": "إدارة بياناتك الشخصية وتفضيلات اللغة.",
+      "locale": "لغة التطبيق",
+      "name": "الاسم الكامل",
+      "newPassword": "كلمة المرور الجديدة",
+      "passwordDesc": "تحديث كلمة المرور الخاصة بحسابك.",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "passwordTitle": "أمان الحساب",
+      "phone": "رقم الهاتف الشخصي",
+      "save": "حفظ الملف الشخصي",
+      "savePassword": "تغيير كلمة المرور",
+      "title": "المعلومات الشخصية"
+    },
+    "profileTab": "الملف الشخصي",
+    "rulesTab": "قواعد العمل",
+    "title": "الإعدادات"
+  },
+  "states": {
+    "backToDashboard": "العودة إلى لوحة القيادة",
+    "errorTitle": "حدث خطأ",
+    "noPermissionDesc": "لا تمنحك أدوارك الوصول إلى هذا القسم. تواصل مع مالك المكتب.",
+    "noPermissionTitle": "وصول مقيد",
+    "notFoundDesc": "الصفحة المطلوبة غير موجودة أو تم نقلها.",
+    "notFoundTitle": "الصفحة غير موجودة",
+    "retry": "إعادة المحاولة"
+  },
+  "team": {
+    "cancelDelegateDesc": "سيتم إلغاء التفويض ابتداءً من تاريخ اليوم. يجب إخطار إدارة الجمارك خلال 8 أيام (المرسوم 10-288).",
+    "cancelDelegateTitle": "إلغاء التفويض بالتوقيع؟",
+    "columns": {
+      "actions": "الإجراءات",
+      "canSign": "صلاحية التوقيع",
+      "cancelledOn": "تاريخ الإلغاء",
+      "customsRef": "مرجع الاعتماد / الجمارك",
+      "declaredOn": "تاريخ الاعتماد",
+      "email": "البريد الإلكتروني",
+      "expiresOn": "تاريخ الانتهاء",
+      "invitedOn": "تاريخ الدعوة",
+      "kind": "الصفة",
+      "name": "الاسم واللقب",
+      "notifiedOn": "تاريخ إخطار الجمارك",
+      "roles": "الأدوار",
+      "status": "الحالة",
+      "tasks": "المهام المرخص بها"
+    },
+    "copied": "تم نسخ الرابط!",
+    "copyLink": "نسخ الرابط",
+    "createInviteBtn": "إنشاء الدعوة",
+    "days": "{count} أيام",
+    "deactivateConfirmDesc": "لن يتمكن العضو من تسجيل الدخول إلى المكتب. ستبقى الملفات المعينة له محفوظة.",
+    "deactivateConfirmTitle": "تعطيل هذا العضو؟",
+    "delegates": {
+      "active": "نشط",
+      "addDelegate": "إضافة مفوّض بالتوقيع",
+      "canSign": "مؤهل للتوقيع",
+      "cancelDelegate": "إلغاء التفويض",
+      "cancelledOn": "أُلغي في {date}",
+      "cannotSign": "غير مؤهل للتوقيع",
+      "declaredLabel": "تاريخ المقرر",
+      "decreeNote": "المواد 11 إلى 14 من المرسوم التنفيذي 10-288 المتعلق بالوكلاء لدى الجمارك.",
+      "delegate": "مفوّض معتمد",
+      "editDelegate": "تعديل التفويض",
+      "kindLabel": "الصفة",
+      "licence_holder": "صاحب الاعتماد الجمركي",
+      "member": "العضو",
+      "notesLabel": "ملاحظات (اختياري)",
+      "refLabel": "مرجع مقرر الجمارك",
+      "tasks": {
+        "other_formalities": "القيام بمختلف الإجراءات الجمركية الأخرى",
+        "present_goods": "حضور وإجراءات معاينة البضائع",
+        "sign_declarations": "توقيع التصاريح المفصلة للبضائع"
+      },
+      "tasksLabel": "المهام المرخص بها من الجمارك"
+    },
+    "description": "إدارة المساعدين، الصلاحيات وسجل المفوّضين المؤهلين للتوقيع رسمياً (المرسوم 10-288).",
+    "empty": {
+      "invitations": "لا توجد دعوات حالياً.",
+      "members": "لا يوجد عضو يطابق عوامل التصفية.",
+      "signing": "لم يُسجَّل أي شخص في السجل بعد."
+    },
+    "expiresIn": "مدة الصلاحية",
+    "filters": {
+      "allRoles": "كل الأدوار",
+      "allStatuses": "كل الحالات",
+      "search": "ابحث بالاسم أو البريد"
+    },
+    "inviteBtn": "دعوة عضو",
+    "inviteDialogDesc": "قم بإنشاء رابط دعوة آمن لمرة واحدة لضم عضو جديد إلى المكتب.",
+    "inviteDialogTitle": "إنشاء رابط دعوة",
+    "inviteEmailHint": "عند تحديده، لا يمكن قبول الدعوة إلا من هذا الحساب.",
+    "inviteEmailLabel": "البريد الإلكتروني (اختياري)",
+    "inviteLinkLabel": "رابط الدعوة",
+    "inviteSuccessNotice": "يظهر هذا الرابط لمرة واحدة فقط. يرجى نسخه الآن ومشاركته.",
+    "markNotified": "تم إخطار الجمارك",
+    "member": {
+      "accessTitle": "الوصول",
+      "back": "العودة إلى الفريق",
+      "deactivate": "تعطيل",
+      "deactivatedOn": "تم التعطيل في {date}",
+      "filesSoon": "ستظهر الملفات هنا بعد تشغيل وحدة الملفات.",
+      "filesTitle": "الملفات المسندة",
+      "joinedOn": "عضو منذ {date}",
+      "reactivate": "إعادة التفعيل",
+      "rolesDesc": "تحدد الأدوار الصلاحيات. يجب أن يحتفظ المكتب دائماً بمالك نشط واحد على الأقل.",
+      "rolesTitle": "الأدوار",
+      "saveRoles": "حفظ الأدوار",
+      "signingNone": "هذا الشخص غير مسجل في سجل المفوّضين بالتوقيع.",
+      "signingTitle": "صلاحية التوقيع"
+    },
+    "noticeAlert": "تنبيه: تم إلغاء تفويض {name} دون إخطار الجمارك بعد. يتبقى {days} أيام لإخطار الإدارة.",
+    "noticeCountdown": "{name}: {days, plural, zero {آخر يوم لإخطار الجمارك} one {يوم واحد متبقٍ لإخطار الجمارك} two {يومان متبقيان لإخطار الجمارك} few {# أيام متبقية لإخطار الجمارك} many {# يوماً متبقياً لإخطار الجمارك} other {# يوم متبقٍ لإخطار الجمارك}}.",
+    "noticeOverdue": "{name}: تم تجاوز أجل إخطار الجمارك بـ {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يوماً} other {# يوم}}.",
+    "noticeTitle": "إخطار مصالح الجمارك (المرسوم 10-288، المادة 13)",
+    "publicLink": "رابط مفتوح (بدون بريد)",
+    "reactivateConfirmDesc": "سيتمكن العضو مجدداً من الدخول إلى المكتب بالأدوار المسندة إليه.",
+    "reactivateConfirmTitle": "إعادة تفعيل هذا العضو؟",
+    "revokeConfirmDesc": "لن يتمكن المستلم من استخدام هذا الرابط للانضمام إلى المكتب بعد الآن.",
+    "revokeConfirmTitle": "إلغاء الدعوة؟",
+    "roleDescriptions": {
+      "accountant": "الاطلاع على الجوانب المالية وإقفال الملفات",
+      "chef_declarant": "إشراف على التصريحات وتعيين الملفات واعتمادها",
+      "declarant": "إعداد وتخليص الملفات الجمركية المسندة",
+      "documentation_clerk": "معالجة المستندات والمتابعة الوثائقية لجميع الملفات",
+      "owner": "إدارة شاملة للمكتب والقواعد وصلاحيات الوصول",
+      "port_agent": "معاينة الجمارك والمتابعة الميدانية للبضائع"
+    },
+    "roles": {
+      "accountant": "محاسب",
+      "chef_declarant": "رئيس المصرّحين",
+      "declarant": "مصرّح جمركي",
+      "documentation_clerk": "عامل التوثيق",
+      "owner": "المالك",
+      "port_agent": "وكيل ميناء"
+    },
+    "rolesLabel": "الأدوار الممنوحة",
+    "shareWhatsApp": "مشاركة عبر واتساب",
+    "status": {
+      "accepted": "مقبولة",
+      "active": "نشط",
+      "deactivated": "معطل",
+      "expired": "منتهية",
+      "pending": "معلقة",
+      "revoked": "ملغاة"
+    },
+    "tabs": {
+      "invitations": "الدعوات",
+      "members": "أعضاء الفريق",
+      "signing": "سجل صلاحيات التوقيع"
+    },
+    "title": "الفريق وصلاحية التوقيع",
+    "whatsappText": "انضم إلى مكتبنا على Transit DZ: {url}"
+  },
+  "theme": {
+    "dark": "داكن",
+    "light": "فاتح",
+    "switchTheme": "تغيير المظهر",
+    "system": "النظام",
+    "title": "المظهر"
+  },
+  "validation": {
+    "client_name_required": "التسمية القانونية أو اسم العميل مطلوب",
+    "contact_name_required": "اسم جهة الاتصال مطلوب",
+    "customs_reference_required": "المرجع الجمركي مطلوب",
+    "date_invalid": "صيغة التاريخ غير صالحة (سنة-شهر-يوم)",
+    "days_range_0_30": "يجب أن تكون القيمة بين 0 و 30 يوماً",
+    "days_range_0_90": "يجب أن تكون القيمة بين 0 و 90 يوماً",
+    "days_range_1_365": "يجب أن تكون القيمة بين 1 و 365 يوماً",
+    "days_range_1_60": "يجب أن تكون القيمة بين 1 و 60 يوماً",
+    "digits_only": "هذا الحقل يقبل الأرقام فقط",
+    "email_invalid": "البريد الإلكتروني غير صالح",
+    "firm_name_required": "اسم مكتب العبور مطلوب",
+    "name_required": "يجب ألا يقل الاسم عن حرفين",
+    "password_min": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+    "passwords_must_match": "كلمتا المرور غير متطابقتين",
+    "prefix_format": "يجب أن تتكون البادئة من 2 إلى 5 أحرف لاتينية كبيرة (A-Z)",
+    "roles_required": "يرجى اختيار دور واحد على الأقل",
+    "tasks_required": "يرجى اختيار مهمة جمركية واحدة على الأقل"
   }
 }

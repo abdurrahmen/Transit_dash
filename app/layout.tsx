@@ -28,9 +28,18 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+import { Toaster } from 'sonner';
+
 export const metadata: Metadata = {
-  title: "Transit DZ",
-  description: "Back-office web application for Algerian customs brokers (transitaires)",
+  title: {
+    template: '%s · Transit DZ',
+    default: 'Transit DZ',
+  },
+  description: 'Back-office web application for Algerian customs brokers (transitaires)',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -61,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <DirectionProvider dir={dir}>
             <NextIntlClientProvider messages={messages} locale={locale}>
               {children}
+              <Toaster position="top-center" richColors />
             </NextIntlClientProvider>
           </DirectionProvider>
         </ThemeProvider>

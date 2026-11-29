@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDate, formatTime, formatDateTime, formatRelativeTime } from '@/lib/format/dates';
+import { formatDate, formatTime, formatDateTime, formatRelativeTime, todayDz, addDays, daysBetween } from '@/lib/format/dates';
 
 describe('formatDate', () => {
   it('formats short date as dd/MM/yyyy for French', () => {
@@ -57,5 +57,18 @@ describe('formatRelativeTime', () => {
     const now = new Date();
     expect(formatRelativeTime(now, 'fr')).toBeDefined();
     expect(formatRelativeTime(now, 'ar')).toBeDefined();
+  });
+});
+
+
+describe('calendar helpers', () => {
+  it('todayDz uses Africa/Algiers', () => {
+    // 23:30 UTC on 31 Dec is already 1 Jan in Algiers (UTC+1)
+    expect(todayDz(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');
+  });
+  it('addDays and daysBetween', () => {
+    expect(addDays('2026-02-27', 2)).toBe('2026-03-01');
+    expect(daysBetween('2026-01-01', '2026-01-09')).toBe(8);
+    expect(daysBetween('2026-01-09', '2026-01-01')).toBe(-8);
   });
 });

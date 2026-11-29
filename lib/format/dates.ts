@@ -70,6 +70,10 @@ export function formatDate(
   }).format(parsed);
 }
 
+export function formatDateDz(date: Date | string, locale: 'fr' | 'ar' = 'fr'): string {
+  return formatDate(date, 'short', locale);
+}
+
 /**
  * Formats a time in 24-hour format (HH:mm).
  */
@@ -140,4 +144,37 @@ export function formatRelativeTime(
     const years = Math.round(diffDays / 365);
     return rtf.format(-years, 'year');
   }
+}
+
+/**
+ * Returns today's calendar date in Africa/Algiers as YYYY-MM-DD.
+ * Mirrors private.today_dz() in SQL.
+ */
+export function todayDz(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Africa/Algiers',
+  }).formatToParts(now);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+/**
+ * Adds days to a YYYY-MM-DD calendar date and returns YYYY-MM-DD.
+ */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Whole days from `from` to `to` (both YYYY-MM-DD). Negative when `to` is earlier.
+ */
+export function daysBetween(from: string, to: string): number {
+  const a = Date.parse(`${from}T12:00:00Z`);
+  const b = Date.parse(`${to}T12:00:00Z`);
+  return Math.round((b - a) / 86_400_000);
 }
