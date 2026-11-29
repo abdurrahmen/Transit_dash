@@ -1,0 +1,93 @@
+'use client';
+
+import React, { useState, useTransition } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { resetPasswordAction } from '../actions';
+import { useErrorMessage } from '@/lib/use-error-message';
+
+export default function ResetPasswordPage() {
+  const t = useTranslations('auth');
+  const getErrorMessage = useErrorMessage();
+  const router = useRouter();
+
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+    const formData = new FormData(e.currentTarget);
+
+    startTransition(async () => {
+      const res = await resetPasswordAction(formData);
+      if (!res.ok) {
+        const msg = getErrorMessage(res.error);
+        setError(msg);
+        toast.error(msg);
+      } else {
+        toast.success(t('saved'));
+        router.push('/dashboard');
+      }
+    });
+  };
+
+  return (
+    <Card className="shadow-lg border-border">
+      <CardHeader className="space-y-1">
+        <CardTitle className="text-2xl font-bold">{t('resetTitle')}</CardTitle>
+        <CardDescription>{t('resetSubtitle')}</CardDescription>
+      </CardHeader>
+      <form onSubmit={handleSubmit}>
+        <CardContent className="space-y-4">
+          {error && (
+            <Alert variant="destructive">
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+
+          <div className="space-y-2">
+            <Label htmlFor="password">{t('password')}</Label>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              required
+              dir="ltr"
+              disabled={isPending}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="confirm_password">{t('confirmPassword')}</Label>
+            <Input
+              id="confirm_password"
+              name="confirm_password"
+              type="password"
+              required
+              dir="ltr"
+              disabled={isPending}
+            />
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex flex-col gap-3">
+          <Button type="submit" className="w-full" disabled={isPending}>
+            {isPending ? '...' : t('resetPassword')}
+          </Button>
+
+          <Button asChild variant="ghost" className="w-full">
+            <Link href="/login">{t('signIn')}</Link>
+          </Button>
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}
