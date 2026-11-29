@@ -10,6 +10,22 @@ import type { Database } from '@/types/database';
  * - Returns the response object with refreshed cookies
  */
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Never redirect static assets, Next internal files, or API routes
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname === '/favicon.ico' ||
+    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|css|js)$/.test(pathname)
+  ) {
+    return NextResponse.next({
+      request: {
+        headers: request.headers,
+      },
+    });
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -47,18 +63,7 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
   request.headers.set('x-pathname', pathname);
-
-  // Never redirect static assets, Next internal files, or API routes
-  if (
-    pathname.startsWith('/_next') ||
-    pathname.startsWith('/api') ||
-    pathname === '/favicon.ico' ||
-    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|css|js)$/.test(pathname)
-  ) {
-    return response;
-  }
 
   const isPublicRoute =
     pathname.startsWith('/login') ||

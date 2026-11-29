@@ -28,6 +28,7 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+import { NavigationProgress } from '@/components/layout/navigation-progress';
 import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
@@ -60,7 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plexSans.variable} ${plexArabic.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen">
+      <body className="min-h-screen" dir={dir}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange={false}
         >
           <DirectionProvider dir={dir}>
+            <NavigationProgress />
             <NextIntlClientProvider messages={messages} locale={locale}>
               {children}
               <Toaster position="top-center" richColors />

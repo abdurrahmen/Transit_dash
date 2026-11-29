@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { 
   LayoutDashboard, 
   FolderOpen, 
@@ -11,7 +11,8 @@ import {
   FileCheck, 
   UserCog, 
   Settings, 
-  ClipboardList 
+  ClipboardList,
+  Loader2
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Logo } from '@/components/ui/logo';
@@ -63,6 +64,12 @@ export function SidebarContent({
   user,
 }: SidebarContentProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   const userName = user?.name || 'User';
   const userEmail = user?.email || '';
@@ -73,14 +80,25 @@ export function SidebarContent({
     .map((p) => p[0].toUpperCase())
     .join('') || 'U';
 
+  const isRTL = locale === 'ar';
+  const dir = isRTL ? 'rtl' : 'ltr';
+
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div
+      dir={dir}
+      style={{ direction: dir }}
+      className="flex h-full flex-col bg-sidebar text-sidebar-foreground"
+    >
       {/* Sidebar Header */}
-      <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
+      <div
+        dir={dir}
+        style={{ direction: dir }}
+        className="flex h-14 items-center justify-between border-b border-sidebar-border px-4"
+      >
         <div className="flex items-center gap-3 overflow-hidden">
-          <Logo className="size-7" showText={false} />
+          <Logo className="size-7 shrink-0" showText={false} />
           {!isCollapsed && (
-            <div className="flex flex-col overflow-hidden">
+            <div className="flex flex-col overflow-hidden text-start">
               <span className="font-semibold text-sm truncate text-sidebar-foreground">
                 {firmName || APP_NAME}
               </span>
@@ -90,14 +108,16 @@ export function SidebarContent({
       </div>
 
       {/* Navigation Groups */}
-      <ScrollArea className="flex-1 px-3 py-4">
-        <div className="space-y-6">
+      <ScrollArea dir={dir} style={{ direction: dir }} className="flex-1 px-3 py-4">
+        <div dir={dir} style={{ direction: dir }} className="space-y-6">
           {navigationGroups.map((group) => (
-            <div key={group.labelKey}>
+            <div key={group.labelKey} dir={dir} style={{ direction: dir }}>
               {!isCollapsed && (
                 <div
-                  className="mb-2 px-3 text-xs font-semibold text-sidebar-muted"
+                  className="mb-2 px-3 text-xs font-semibold text-sidebar-muted text-start"
+                  dir={dir}
                   style={{
+                    direction: dir,
                     textTransform: locale === 'ar' ? 'none' : 'uppercase',
                     letterSpacing: locale === 'ar' ? 'normal' : '0.05em',
                   }}
@@ -106,32 +126,50 @@ export function SidebarContent({
                 </div>
               )}
 
-              <div className="space-y-1">
+              <div className="space-y-1" dir={dir} style={{ direction: dir }}>
                 {group.items.map((item) => {
                   const isActive =
                     item.href === '/dashboard'
                       ? pathname === '/dashboard' || pathname === '/'
                       : pathname === item.href || pathname.startsWith(item.href + '/');
+                  const isPending = pendingHref === item.href && !isActive;
                   const Icon = item.icon || NAV_ICONS[item.labelKey] || LayoutDashboard;
 
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={true}
+                      onMouseEnter={() => router.prefetch(item.href)}
+                      onTouchStart={() => router.prefetch(item.href)}
+                      onClick={() => {
+                        if (!isActive) setPendingHref(item.href);
+                      }}
+                      dir={dir}
+                      style={{ direction: dir }}
                       className={cn(
-                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors text-start',
                         'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar',
                         isActive
                           ? 'bg-sidebar-active text-sidebar-active-foreground border-s-[3px] border-s-teal'
                           : 'text-sidebar-foreground/80',
+                        isPending && 'opacity-80 bg-sidebar-accent/50',
                         isCollapsed && 'justify-center px-2'
                       )}
                       aria-current={isActive ? 'page' : undefined}
                       title={isCollapsed ? item.label : undefined}
                     >
-                      <Icon className="size-5 shrink-0" />
-                      {!isCollapsed && <span className="truncate">{item.label}</span>}
+                      {isPending ? (
+                        <Loader2 className="size-5 shrink-0 animate-spin text-teal" />
+                      ) : (
+                        <Icon className="size-5 shrink-0" />
+                      )}
+                      {!isCollapsed && (
+                        <span className="truncate flex-1 text-start" dir={dir} style={{ direction: dir }}>
+                          {item.label}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
@@ -142,15 +180,19 @@ export function SidebarContent({
       </ScrollArea>
 
       {/* Sidebar Footer */}
-      <div className="border-t border-sidebar-border p-3 flex items-center justify-between">
+      <div
+        dir={dir}
+        style={{ direction: dir }}
+        className="border-t border-sidebar-border p-3 flex items-center justify-between"
+      >
         {!isCollapsed && (
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0" dir={dir} style={{ direction: dir }}>
             <Avatar size="sm">
               <AvatarFallback className="bg-sidebar-accent text-sidebar-accent-foreground text-xs font-medium">
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div className="min-w-0 text-xs">
+            <div className="min-w-0 text-xs text-start" dir={dir} style={{ direction: dir }}>
               <div className="font-medium text-sidebar-foreground truncate">{userName}</div>
               {userEmail && (
                 <div className="text-sidebar-muted truncate">{userEmail}</div>
