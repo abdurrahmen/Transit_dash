@@ -20,3 +20,66 @@ export const COMMON_CONTAINER_TYPES = [
   { value: '40_FR', label: '40′ Flat Rack (40 FR)' },
   { value: 'other', label: 'Autre' },
 ] as const;
+
+export interface ContainerTrackingMetadata {
+  freeTimeDays?: number; // e.g. 15 or 21 days granted by shipping line
+  returnedAt?: string | null; // ISO YYYY-MM-DD empty container returned
+  dailyRate?: number | null; // e.g. 35 (USD/EUR)
+  currency?: string; // 'USD' | 'EUR' | 'DZD'
+  textNotes?: string;
+}
+
+/**
+ * Parses container notes which may either be plain text or a structured metadata string.
+ */
+export function parseContainerNotes(rawNotes: string | null | undefined): ContainerTrackingMetadata {
+  if (!rawNotes) {
+    return { freeTimeDays: 15, returnedAt: null, dailyRate: null, currency: 'USD', textNotes: '' };
+  }
+
+  const trimmed = rawNotes.trim();
+  if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      return {
+        freeTimeDays: typeof parsed.freeTimeDays === 'number' ? parsed.freeTimeDays : 15,
+        returnedAt: typeof parsed.returnedAt === 'string' ? parsed.returnedAt : null,
+        dailyRate: typeof parsed.dailyRate === 'number' ? parsed.dailyRate : null,
+        currency: typeof parsed.currency === 'string' ? parsed.currency : 'USD',
+        textNotes: typeof parsed.textNotes === 'string' ? parsed.textNotes : '',
+      };
+    } catch {
+      // Fallback to plain text if JSON parse fails
+    }
+  }
+
+  return {
+    freeTimeDays: 15,
+    returnedAt: null,
+    dailyRate: null,
+    currency: 'USD',
+    textNotes: rawNotes,
+  };
+}
+
+/**
+ * Serializes container tracking metadata into the notes field safely.
+ */
+export function serializeContainerNotes(meta: ContainerTrackingMetadata): string {
+  const hasTrackingData =
+    Boolean(meta.returnedAt) ||
+    (typeof meta.dailyRate === 'number' && meta.dailyRate > 0) ||
+    (typeof meta.freeTimeDays === 'number' && meta.freeTimeDays !== 15);
+
+  if (!hasTrackingData) {
+    return meta.textNotes?.trim() || '';
+  }
+
+  return JSON.stringify({
+    freeTimeDays: meta.freeTimeDays ?? 15,
+    returnedAt: meta.returnedAt || null,
+    dailyRate: meta.dailyRate || null,
+    currency: meta.currency || 'USD',
+    textNotes: meta.textNotes?.trim() || '',
+  });
+}

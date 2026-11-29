@@ -628,6 +628,8 @@ export function FileDetailView({
                     containers={containers}
                     canWrite={canUpdate}
                     isOpen={isOpen}
+                    arrivedOn={file.arrived_on || file.expected_arrival_on}
+                    shippingLine={file.shipping_line}
                     onAdd={(data) => addContainerAction(file.id, data)}
                     onUpdate={(cid, data) => updateContainerAction(cid, data)}
                     onDelete={(cid) => deleteContainerAction(cid)}

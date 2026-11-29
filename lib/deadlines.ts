@@ -4,7 +4,8 @@ export type DeadlineKind =
   | 'declaration_due'
   | 'storage_ends'
   | 'removal_due'
-  | 'authorisation_expires';
+  | 'authorisation_expires'
+  | 'demurrage_free_time';
 
 export type DeadlineSeverity = 'overdue' | 'soon' | 'ok';
 
@@ -74,7 +75,86 @@ export function getDeadlineLabel(kind: DeadlineKind, locale: 'fr' | 'ar' = 'fr')
       return locale === 'ar' ? 'أجل رفع البضائع' : 'Enlèvement des marchandises';
     case 'authorisation_expires':
       return locale === 'ar' ? 'انتهاء الترخيص' : 'Expiration autorisation';
+    case 'demurrage_free_time':
+      return locale === 'ar' ? 'نهاية فترة السماح (غرامات التأخير)' : 'Fin de franchise (Surestaries)';
   }
+}
+
+export interface DemurrageStatus {
+  freeTimeDays: number;
+  startDate: string;
+  expiryDate: string;
+  returnedAt: string | null;
+  daysRemaining: number;
+  isOverdue: boolean;
+  isExpiringSoon: boolean;
+  isReturned: boolean;
+  severity: DeadlineSeverity;
+  estimatedPenalty: {
+    daysOverdue: number;
+    dailyRate: number;
+    currency: string;
+    totalAmount: number;
+  } | null;
+}
+
+/**
+ * Calculates demurrage / free-time status for shipping containers.
+ * @param startDate Arrival date or container discharge date (YYYY-MM-DD)
+ * @param freeTimeDays Number of free days granted by the shipping line (default: 15)
+ * @param returnedAt Date the empty container was returned to port/depot (if returned)
+ * @param dailyRate Optional daily demurrage rate
+ * @param currency Currency of the rate (EUR, USD, DZD)
+ * @param referenceDate Optional reference date (defaults to today in Algiers)
+ */
+export function calculateDemurrageStatus(
+  startDate?: string | null,
+  freeTimeDays: number = 15,
+  returnedAt?: string | null,
+  dailyRate?: number | null,
+  currency: string = 'USD',
+  referenceDate?: string
+): DemurrageStatus | null {
+  if (!startDate) return null;
+
+  const expiryDate = addDays(startDate, freeTimeDays);
+  const isReturned = Boolean(returnedAt);
+  const effectiveEndDate = returnedAt ?? (referenceDate ?? todayDz());
+  const daysRemaining = daysBetween(effectiveEndDate, expiryDate);
+  const isOverdue = !isReturned && daysRemaining < 0;
+  const isExpiringSoon = !isReturned && daysRemaining >= 0 && daysRemaining <= 3;
+
+  const severity: DeadlineSeverity = isReturned
+    ? 'ok'
+    : isOverdue
+    ? 'overdue'
+    : isExpiringSoon
+    ? 'soon'
+    : 'ok';
+
+  let estimatedPenalty = null;
+  if (isOverdue && dailyRate && dailyRate > 0) {
+    const daysOverdue = Math.abs(daysRemaining);
+    estimatedPenalty = {
+      daysOverdue,
+      dailyRate,
+      currency,
+      totalAmount: daysOverdue * dailyRate,
+    };
+  }
+
+  return {
+    freeTimeDays,
+    startDate,
+    expiryDate,
+    returnedAt: returnedAt || null,
+    daysRemaining,
+    isOverdue,
+    isExpiringSoon,
+    isReturned,
+    severity,
+    estimatedPenalty,
+  };
 }
 
 /**
