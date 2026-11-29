@@ -82,11 +82,15 @@ async function getNavData(context?: AppUserContext | null) {
 export async function Sidebar({ context }: SidebarProps = {}) {
   const { isCollapsed, locale, navigationGroups, firmName, user } = await getNavData(context);
 
+  const dir = locale === 'ar' ? 'rtl' : 'ltr';
+
   return (
     <nav
+      dir={dir}
       className="hidden lg:block shrink-0 bg-sidebar text-sidebar-foreground border-e border-sidebar-border transition-[width] duration-[var(--duration-base)] ease-[var(--ease-in-out)]"
       style={{
         width: isCollapsed ? '64px' : '248px',
+        direction: dir,
       }}
       aria-label="Main navigation"
     >

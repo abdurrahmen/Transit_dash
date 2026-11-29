@@ -22,7 +22,9 @@ export function LanguageSwitch({ currentLocale }: LanguageSwitchProps) {
   const handleToggle = () => {
     // Set locale cookie with 1-year persistence and lax same-site policy
     document.cookie = `locale=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    router.refresh();
+    document.documentElement.dir = nextLocale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = nextLocale;
+    window.location.reload();
   };
 
   return (

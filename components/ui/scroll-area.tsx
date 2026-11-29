@@ -3,20 +3,28 @@
 import * as React from "react"
 import { cn } from "cn"
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui"
+import { useDirection } from "@/components/ui/direction"
 
 function ScrollArea({
   className,
   children,
+  dir,
   ...props
 }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
+  const contextDir = useDirection();
+  const effectiveDir = dir || contextDir;
+
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
+      dir={effectiveDir}
       className={cn("relative", className)}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
+        dir={effectiveDir}
+        style={{ direction: effectiveDir }}
         className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
       >
         {children}

@@ -1,30 +1,30 @@
 'use client';
 
 import * as React from 'react';
+import { Direction } from 'radix-ui';
 
-type Direction = 'ltr' | 'rtl';
+export type DirectionType = 'ltr' | 'rtl';
 
 interface DirectionProviderProps {
   children: React.ReactNode;
-  dir?: Direction;
+  dir?: DirectionType;
 }
 
-const DirectionContext = React.createContext<Direction | undefined>(undefined);
+const DirectionContext = React.createContext<DirectionType | undefined>(undefined);
 
 export function DirectionProvider({ children, dir = 'ltr' }: DirectionProviderProps) {
   return (
-    <DirectionContext.Provider value={dir}>
-      <div dir={dir} style={{ display: 'contents' }}>
-        {children}
-      </div>
-    </DirectionContext.Provider>
+    <Direction.DirectionProvider dir={dir}>
+      <DirectionContext.Provider value={dir}>
+        <div dir={dir} style={{ display: 'contents', direction: dir }}>
+          {children}
+        </div>
+      </DirectionContext.Provider>
+    </Direction.DirectionProvider>
   );
 }
 
-export function useDirection() {
+export function useDirection(): DirectionType {
   const context = React.useContext(DirectionContext);
-  if (context === undefined) {
-    throw new Error('useDirection must be used within a DirectionProvider');
-  }
-  return context;
+  return context || 'ltr';
 }

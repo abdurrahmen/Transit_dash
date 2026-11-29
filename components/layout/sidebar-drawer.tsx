@@ -43,6 +43,8 @@ export function SidebarDrawer({ children }: SidebarDrawerProps) {
       </SheetTrigger>
       <SheetContent
         side={side}
+        dir={direction}
+        style={{ direction }}
         className="w-[248px] p-0"
         showCloseButton={true}
       >
