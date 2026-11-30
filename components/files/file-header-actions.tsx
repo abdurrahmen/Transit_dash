@@ -12,6 +12,7 @@ import {
   History,
   CheckCircle,
   XCircle,
+  MessageSquare,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -66,6 +67,7 @@ interface FileHeaderActionsProps {
   assignees: AssigneeOption[];
   currentAssigneeId?: string | null;
   onChangeStageClick: () => void;
+  onShareWhatsAppClick?: () => void;
   onAssignSubmit: (assigneeId: string) => Promise<{ success: boolean; error?: string }>;
   onCloseSubmit: () => Promise<{ success: boolean; error?: string }>;
   onCancelSubmit: (reason: string) => Promise<{ success: boolean; error?: string }>;
@@ -84,6 +86,7 @@ export function FileHeaderActions({
   assignees,
   currentAssigneeId,
   onChangeStageClick,
+  onShareWhatsAppClick,
   onAssignSubmit,
   onCloseSubmit,
   onCancelSubmit,
@@ -188,6 +191,13 @@ export function FileHeaderActions({
             <DropdownMenuItem onClick={() => setAssignDialogOpen(true)}>
               <UserCheck className="size-4 me-2" />
               <span>{t('reassign')}</span>
+            </DropdownMenuItem>
+          )}
+
+          {onShareWhatsAppClick && (
+            <DropdownMenuItem onClick={onShareWhatsAppClick}>
+              <MessageSquare className="size-4 me-2 text-success" />
+              <span>{t('shareWhatsApp')}</span>
             </DropdownMenuItem>
           )}
 

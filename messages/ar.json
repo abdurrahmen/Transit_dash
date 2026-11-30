@@ -873,6 +873,7 @@
       "reassignTitle": "إعادة تعيين الملف",
       "selectAssignee": "اختيار عضو في الفريق",
       "selectAssigneePlaceholder": "اختيار عضو في الفريق...",
+      "shareWhatsApp": "مشاركة عبر واتساب",
       "title": "إجراءات الملف",
       "viewAudit": "سجل المراقبة",
       "viewAuditLog": "سجل المراقبة والتدقيق"
@@ -1062,6 +1063,7 @@
         "waiting": "في انتظار إصدار إذن التسليم من شركة الملاحة"
       },
       "setToday": "اليوم",
+      "shareWhatsApp": "مشاركة عبر واتساب",
       "shipment": {
         "actualArrival": "الوصول الفعلي",
         "arrivedOn": "تاريخ الوصول الفعلي",
@@ -1413,6 +1415,23 @@
       "stageChanged": "تم تغيير المرحلة",
       "stageChangedTo": "الانتقال إلى مرحلة: {stage}",
       "title": "السجل الزمني للأحداث"
+    },
+    "whatsapp": {
+      "copyBtn": "نسخ الرسالة",
+      "copied": "تم النسخ !",
+      "copyError": "تعذر نسخ الرسالة.",
+      "copySuccess": "تم نسخ الرسالة إلى الحافظة بنجاح !",
+      "dialogDesc": "إرسال تحديث احترافي للعميل {client} حول الملف {number}.",
+      "dialogTitle": "مشاركة حالة الملف مع العميل (واتساب)",
+      "editHint": "يمكنك تعديل وتخصيص نص الرسالة أعلاه بحرية قبل الإرسال.",
+      "formattedNumber": "الرقم المنسق",
+      "messagePreview": "الرسالة المجهزة (قابلة للتعديل)",
+      "phonePlaceholderTip": "رقم جزائري محلي (05/06/07) أو بالصيغة الدولية (+213...)",
+      "recipientPhone": "رقم واتساب المستلم",
+      "resetNotice": "تمت استعادة النموذج الافتراضي للرسالة.",
+      "resetToDefault": "استعادة النص الأصلي",
+      "sendViaWhatsApp": "فتح في واتساب",
+      "templateStage": "نموذج المرحلة"
     }
   },
   "invite": {

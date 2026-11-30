@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Clock,
   User,
+  MessageSquare,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ import { DeadlineChip } from './deadline-chip';
 import { DeliveryOrderDialog } from './delivery-order-dialog';
 import { ChannelDialog } from './channel-dialog';
 import { ChangeStageDialog } from './change-stage-dialog';
+import { WhatsAppShareDialog } from './whatsapp-share-dialog';
 import { ContainersManager, ContainerRow } from './containers-manager';
 import { NotesThread, FileNoteItem } from './notes-thread';
 import { TimelineFeed, TimelineEvent } from './timeline-feed';
@@ -63,6 +65,7 @@ import {
 export type ShippingFileDetail = Database['public']['Tables']['shipping_files']['Row'] & {
   client_name: string;
   client_nif?: string | null;
+  client_phone?: string | null;
   assignee_name?: string | null;
   creator_name?: string | null;
   product_family_name?: string | null;
@@ -78,6 +81,7 @@ interface FileDetailViewProps {
   notes: FileNoteItem[];
   timelineEvents: TimelineEvent[];
   assignees: AssigneeOption[];
+  firmName?: string | null;
   canUpdate: boolean;
   canChangeStage: boolean;
   canAssign: boolean;
@@ -139,6 +143,7 @@ export function FileDetailView({
   warningDays = 15,
   canWriteAuthorisations = false,
   canReadAudit = false,
+  firmName,
 }: FileDetailViewProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -151,6 +156,7 @@ export function FileDetailView({
   const [changeStageOpen, setChangeStageOpen] = React.useState(false);
   const [deliveryOrderOpen, setDeliveryOrderOpen] = React.useState(false);
   const [channelOpen, setChannelOpen] = React.useState(false);
+  const [whatsappOpen, setWhatsappOpen] = React.useState(false);
 
   // Sync tab with URL
   const handleTabChange = (tab: string) => {
@@ -344,23 +350,37 @@ export function FileDetailView({
           </p>
         </div>
 
-        <FileHeaderActions
-          fileId={file.id}
-          isOpen={isOpen}
-          stage={file.stage}
-          canUpdate={canUpdate}
-          canChangeStage={canChangeStage}
-          canAssign={canAssign}
-          canClose={canClose}
-          canCancel={canCancel}
-          canReadAudit={canReadAudit}
-          assignees={assignees}
-          currentAssigneeId={file.assigned_to}
-          onChangeStageClick={() => setChangeStageOpen(true)}
-          onAssignSubmit={handleAssignSubmit}
-          onCloseSubmit={handleCloseSubmit}
-          onCancelSubmit={handleCancelSubmit}
-        />
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setWhatsappOpen(true)}
+            className="gap-1.5 h-8 text-success hover:text-success hover:bg-success-subtle border-border"
+          >
+            <MessageSquare className="size-4" />
+            <span className="hidden sm:inline">{t('shareWhatsApp')}</span>
+          </Button>
+
+          <FileHeaderActions
+            fileId={file.id}
+            isOpen={isOpen}
+            stage={file.stage}
+            canUpdate={canUpdate}
+            canChangeStage={canChangeStage}
+            canAssign={canAssign}
+            canClose={canClose}
+            canCancel={canCancel}
+            canReadAudit={canReadAudit}
+            assignees={assignees}
+            currentAssigneeId={file.assigned_to}
+            onChangeStageClick={() => setChangeStageOpen(true)}
+            onShareWhatsAppClick={() => setWhatsappOpen(true)}
+            onAssignSubmit={handleAssignSubmit}
+            onCloseSubmit={handleCloseSubmit}
+            onCancelSubmit={handleCancelSubmit}
+          />
+        </div>
       </div>
 
       {/* Stage Rail */}
@@ -839,6 +859,15 @@ export function FileDetailView({
         initialChannel={file.customs_channel}
         initialInspectionDate={file.inspection_on}
         onSubmit={handleChannelSubmit}
+      />
+
+      <WhatsAppShareDialog
+        open={whatsappOpen}
+        onOpenChange={setWhatsappOpen}
+        file={file}
+        containers={containers}
+        firmName={firmName}
+        clientPhone={file.client_phone}
       />
     </div>
   );

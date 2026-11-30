@@ -71,7 +71,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       search_text,
       created_at,
       updated_at,
-      clients:client_id (name, nif),
+      clients:client_id (name, nif, phone),
       product_families:product_family_id (name)
     `)
     .eq('id', fileId)
@@ -238,8 +238,9 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
 
   const fileDetail: ShippingFileDetail = {
     ...file,
-    client_name: (file.clients as unknown as { name: string; nif?: string | null } | null)?.name || 'Client',
-    client_nif: (file.clients as unknown as { name: string; nif?: string | null } | null)?.nif || null,
+    client_name: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.name || 'Client',
+    client_nif: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.nif || null,
+    client_phone: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.phone || null,
     assignee_name: file.assigned_to ? userNameMap.get(file.assigned_to) || null : null,
     creator_name: file.created_by ? userNameMap.get(file.created_by) || null : null,
     product_family_name: (file.product_families as unknown as { name: string } | null)?.name || null,
@@ -557,6 +558,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       warningDays={warningDays}
       canWriteAuthorisations={canWriteAuthorisations}
       canReadAudit={can(context, 'audit.read')}
+      firmName={context?.firm?.name}
     />
   );
 }

@@ -873,6 +873,7 @@
       "reassignTitle": "Réassigner le dossier",
       "selectAssignee": "Sélectionner un collaborateur",
       "selectAssigneePlaceholder": "Sélectionner un collaborateur...",
+      "shareWhatsApp": "Partager sur WhatsApp",
       "title": "Actions sur le dossier",
       "viewAudit": "Historique d'audit",
       "viewAuditLog": "Journal d'audit"
@@ -1062,6 +1063,7 @@
         "waiting": "En attente du Bon à délivrer de la compagnie maritime"
       },
       "setToday": "Aujourd'hui",
+      "shareWhatsApp": "Partager WhatsApp",
       "shipment": {
         "actualArrival": "Arrivée effective",
         "arrivedOn": "Date d'arrivée effective",
@@ -1413,6 +1415,23 @@
       "stageChanged": "Étape modifiée",
       "stageChangedTo": "Passage à l'étape : {stage}",
       "title": "Historique chronologique"
+    },
+    "whatsapp": {
+      "copyBtn": "Copier le message",
+      "copied": "Copié !",
+      "copyError": "Impossible de copier le message.",
+      "copySuccess": "Message copié dans le presse-papier !",
+      "dialogDesc": "Envoyez une mise à jour professionnelle au client {client} pour le dossier {number}.",
+      "dialogTitle": "Partage de statut client (WhatsApp)",
+      "editHint": "Vous pouvez modifier et personnaliser le texte ci-dessus avant l'envoi.",
+      "formattedNumber": "Numéro formaté",
+      "messagePreview": "Message pré-rempli (modifiable)",
+      "phonePlaceholderTip": "Numéro algérien (05/06/07) ou format international (+213...)",
+      "recipientPhone": "Numéro WhatsApp du destinataire",
+      "resetNotice": "Le message a été réinitialisé au modèle par défaut.",
+      "resetToDefault": "Rétablir le modèle",
+      "sendViaWhatsApp": "Ouvrir WhatsApp",
+      "templateStage": "Modèle selon l'étape"
     }
   },
   "invite": {
