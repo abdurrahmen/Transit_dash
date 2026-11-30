@@ -10,6 +10,7 @@ import type { FileNoteItem } from '@/components/files/notes-thread';
 import type { ChecklistRowItem, OtherDocumentItem } from '@/components/documents/document-list';
 import type { DocTypeOption } from '@/components/documents/add-document-dialog';
 import type { VersionInfo } from '@/components/documents/versions-popover';
+import type { DeboursItem } from '@/lib/domain/debours';
 
 interface FileDetailPageProps {
   params: Promise<{
@@ -102,6 +103,22 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     .select('id, firm_id, file_id, container_no, container_type, seal_no, weight_kg, notes, created_at, updated_at')
     .eq('file_id', fileId)
     .order('created_at');
+
+  // 3b. Fetch debours
+  let debours: DeboursItem[] = [];
+  try {
+    const { data: deboursData, error: deboursErr } = await supabase
+      .from('file_debours')
+      .select('id, firm_id, file_id, category, description, amount_dzd, receipt_no, paid_by, paid_on, status, notes, created_at, updated_at')
+      .eq('file_id', fileId)
+      .order('paid_on', { ascending: false, nullsFirst: false });
+
+    if (!deboursErr && deboursData) {
+      debours = deboursData as unknown as DeboursItem[];
+    }
+  } catch {
+    debours = [];
+  }
 
   // 4. Fetch notes
   const { data: rawNotes } = await supabase
@@ -529,6 +546,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       file={fileDetail}
       deadlines={(deadlines as DeadlineItem[]) || []}
       containers={(containers as ContainerRow[]) || []}
+      debours={debours}
       notes={notesList}
       timelineEvents={timelineEvents}
       assignees={assignees}

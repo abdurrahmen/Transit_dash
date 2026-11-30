@@ -59,10 +59,15 @@ import {
   addContainerAction,
   updateContainerAction,
   deleteContainerAction,
+  addDeboursAction,
+  updateDeboursAction,
+  deleteDeboursAction,
   addNoteAction,
   updateFileShipmentAction,
   updateFileCustomsAction,
 } from '@/app/(app)/files/actions';
+import { DeboursManager } from './debours-manager';
+import type { DeboursItem } from '@/lib/domain/debours';
 
 export type ShippingFileDetail = Database['public']['Tables']['shipping_files']['Row'] & {
   client_name: string;
@@ -80,6 +85,7 @@ interface FileDetailViewProps {
   file: ShippingFileDetail;
   deadlines: DeadlineItem[];
   containers: ContainerRow[];
+  debours?: DeboursItem[];
   notes: FileNoteItem[];
   timelineEvents: TimelineEvent[];
   assignees: AssigneeOption[];
@@ -116,6 +122,7 @@ export function FileDetailView({
   file,
   deadlines,
   containers,
+  debours = [],
   notes,
   timelineEvents,
   assignees,
@@ -415,6 +422,9 @@ export function FileDetailView({
           <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
             <TabsList className="w-full justify-start overflow-x-auto">
               <TabsTrigger value="overview">{t('tabs.overview')}</TabsTrigger>
+              <TabsTrigger value="debours">
+                {t('tabs.debours')} {debours.length > 0 ? `(${debours.length})` : ''}
+              </TabsTrigger>
               <TabsTrigger value="documents">{t('tabs.documents')}</TabsTrigger>
               <TabsTrigger value="authorisations">{t('tabs.authorisations')}</TabsTrigger>
               <TabsTrigger value="declaration">{t('tabs.declaration')}</TabsTrigger>
@@ -695,6 +705,23 @@ export function FileDetailView({
                   />
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            {/* TAB: DEBOURS */}
+            <TabsContent value="debours">
+              <DeboursManager
+                fileId={file.id}
+                fileNumber={file.number}
+                clientName={file.client_name}
+                goodsDescription={file.goods_description}
+                firmName={firmName}
+                debours={debours}
+                canWrite={isOpen && canUpdate}
+                isOpen={isOpen}
+                onAdd={(data) => addDeboursAction(file.id, data)}
+                onUpdate={(id, data) => updateDeboursAction(id, data)}
+                onDelete={(id) => deleteDeboursAction(id)}
+              />
             </TabsContent>
 
             {/* TAB 2: DOCUMENTS */}

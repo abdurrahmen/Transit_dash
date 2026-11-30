@@ -166,3 +166,16 @@ export const declarationNotesSchema = z.object({
 
 export type DeclarationNotesInput = z.infer<typeof declarationNotesSchema>;
 
+export const deboursSchema = z.object({
+  category: z.string().min(1),
+  description: z.string().trim().min(1).max(255),
+  amountDzd: z.coerce.number().min(0),
+  receiptNo: z.string().trim().max(100).optional().nullable().or(z.literal('')),
+  paidBy: z.enum(['agency', 'client']).default('agency'),
+  paidOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().nullable().or(z.literal('')),
+  status: z.enum(['pending', 'paid', 'reimbursed']).default('paid'),
+  notes: z.string().trim().max(500).optional().nullable().or(z.literal('')),
+});
+
+export type DeboursInput = z.infer<typeof deboursSchema>;
+

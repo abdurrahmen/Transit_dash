@@ -20,6 +20,7 @@ import {
   lodgeDeclarationSchema,
   confirmIncompleteSchema,
   declarationNotesSchema,
+  deboursSchema,
 } from '@/lib/validation/files';
 
 export async function createFileAction(formData: unknown) {
@@ -893,6 +894,117 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
     filename,
     isTruncated,
   };
+}
+
+export async function addDeboursAction(fileId: string, data: unknown) {
+  const t = await getTranslations();
+  const parsed = deboursSchema.safeParse(data);
+
+  if (!parsed.success) {
+    return { success: false, error: t('errors.validation') };
+  }
+
+  const supabase = await createClient();
+  const { data: file, error: fErr } = await supabase
+    .from('shipping_files')
+    .select('firm_id')
+    .eq('id', fileId)
+    .single();
+
+  if (fErr || !file) {
+    return { success: false, error: t('errors.rpc.not_found') };
+  }
+
+  const { error } = await supabase.from('file_debours').insert({
+    firm_id: file.firm_id,
+    file_id: fileId,
+    category: parsed.data.category,
+    description: parsed.data.description,
+    amount_dzd: parsed.data.amountDzd,
+    receipt_no: parsed.data.receiptNo || null,
+    paid_by: parsed.data.paidBy,
+    paid_on: parsed.data.paidOn || null,
+    status: parsed.data.status,
+    notes: parsed.data.notes || null,
+  });
+
+  if (error) {
+    const errorKey = getErrorMessageKey(error);
+    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+  }
+
+  revalidatePath(`/files/${fileId}`);
+  return { success: true };
+}
+
+export async function updateDeboursAction(deboursId: string, data: unknown) {
+  const t = await getTranslations();
+  const parsed = deboursSchema.safeParse(data);
+
+  if (!parsed.success) {
+    return { success: false, error: t('errors.validation') };
+  }
+
+  const supabase = await createClient();
+  const { data: deb, error: fErr } = await supabase
+    .from('file_debours')
+    .select('file_id')
+    .eq('id', deboursId)
+    .single();
+
+  if (fErr || !deb) {
+    return { success: false, error: t('errors.rpc.not_found') };
+  }
+
+  const { error } = await supabase
+    .from('file_debours')
+    .update({
+      category: parsed.data.category,
+      description: parsed.data.description,
+      amount_dzd: parsed.data.amountDzd,
+      receipt_no: parsed.data.receiptNo || null,
+      paid_by: parsed.data.paidBy,
+      paid_on: parsed.data.paidOn || null,
+      status: parsed.data.status,
+      notes: parsed.data.notes || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', deboursId);
+
+  if (error) {
+    const errorKey = getErrorMessageKey(error);
+    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+  }
+
+  revalidatePath(`/files/${deb.file_id}`);
+  return { success: true };
+}
+
+export async function deleteDeboursAction(deboursId: string) {
+  const t = await getTranslations();
+  const supabase = await createClient();
+  const { data: deb, error: fErr } = await supabase
+    .from('file_debours')
+    .select('file_id')
+    .eq('id', deboursId)
+    .single();
+
+  if (fErr || !deb) {
+    return { success: false, error: t('errors.rpc.not_found') };
+  }
+
+  const { error } = await supabase
+    .from('file_debours')
+    .delete()
+    .eq('id', deboursId);
+
+  if (error) {
+    const errorKey = getErrorMessageKey(error);
+    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+  }
+
+  revalidatePath(`/files/${deb.file_id}`);
+  return { success: true };
 }
 
 
