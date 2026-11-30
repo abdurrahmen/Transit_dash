@@ -35,6 +35,7 @@ async function getNavData(context?: AppUserContext | null) {
   if (hasPermission(context, 'clients.read')) {
     workItems.push({ labelKey: 'clients', label: t('clients'), href: '/clients' });
   }
+  workItems.push({ labelKey: 'calculator', label: t('calculator'), href: '/calculator' });
   groups.push({ labelKey: 'groupWork', label: t('groupWork'), items: workItems });
 
   // 2. Group Checks

@@ -14,6 +14,7 @@ import {
   Clock,
   User,
   MessageSquare,
+  Calculator,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,7 @@ import { DeliveryOrderDialog } from './delivery-order-dialog';
 import { ChannelDialog } from './channel-dialog';
 import { ChangeStageDialog } from './change-stage-dialog';
 import { WhatsAppShareDialog } from './whatsapp-share-dialog';
+import { DutyCalculatorDialog } from '@/components/calculator/duty-calculator-dialog';
 import { ContainersManager, ContainerRow } from './containers-manager';
 import { NotesThread, FileNoteItem } from './notes-thread';
 import { TimelineFeed, TimelineEvent } from './timeline-feed';
@@ -157,6 +159,7 @@ export function FileDetailView({
   const [deliveryOrderOpen, setDeliveryOrderOpen] = React.useState(false);
   const [channelOpen, setChannelOpen] = React.useState(false);
   const [whatsappOpen, setWhatsappOpen] = React.useState(false);
+  const [calculatorOpen, setCalculatorOpen] = React.useState(false);
 
   // Sync tab with URL
   const handleTabChange = (tab: string) => {
@@ -355,6 +358,17 @@ export function FileDetailView({
             type="button"
             variant="outline"
             size="sm"
+            onClick={() => setCalculatorOpen(true)}
+            className="gap-1.5 h-8 border-border"
+          >
+            <Calculator className="size-4 text-primary" />
+            <span className="hidden sm:inline">{t('customsCalculator')}</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
             onClick={() => setWhatsappOpen(true)}
             className="gap-1.5 h-8 text-success hover:text-success hover:bg-success-subtle border-border"
           >
@@ -376,6 +390,7 @@ export function FileDetailView({
             currentAssigneeId={file.assigned_to}
             onChangeStageClick={() => setChangeStageOpen(true)}
             onShareWhatsAppClick={() => setWhatsappOpen(true)}
+            onCalculatorClick={() => setCalculatorOpen(true)}
             onAssignSubmit={handleAssignSubmit}
             onCloseSubmit={handleCloseSubmit}
             onCancelSubmit={handleCancelSubmit}
@@ -481,11 +496,23 @@ export function FileDetailView({
                     <Landmark className="size-4 text-primary" />
                     <CardTitle className="text-sm font-semibold">{t('bank.title')}</CardTitle>
                   </div>
-                  {isOpen && canUpdate && (
-                    <Button asChild variant="ghost" size="sm" className="h-7 text-xs">
-                      <Link href={`/files/${file.id}/edit`}>{tCommon('edit')}</Link>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCalculatorOpen(true)}
+                      className="h-7 text-xs flex items-center gap-1.5"
+                    >
+                      <Calculator className="size-3.5 text-primary" />
+                      <span>{t('bank.simulateDuties')}</span>
                     </Button>
-                  )}
+                    {isOpen && canUpdate && (
+                      <Button asChild variant="ghost" size="sm" className="h-7 text-xs">
+                        <Link href={`/files/${file.id}/edit`}>{tCommon('edit')}</Link>
+                      </Button>
+                    )}
+                  </div>
                 </CardHeader>
                 <CardContent className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                   <div>
@@ -868,6 +895,17 @@ export function FileDetailView({
         containers={containers}
         firmName={firmName}
         clientPhone={file.client_phone}
+      />
+
+      <DutyCalculatorDialog
+        open={calculatorOpen}
+        onOpenChange={setCalculatorOpen}
+        initialInvoiceAmount={file.invoice_amount}
+        initialCurrency={file.invoice_currency}
+        fileNumber={file.number}
+        clientName={file.client_name}
+        goodsDescription={file.goods_description}
+        firmName={firmName}
       />
     </div>
   );

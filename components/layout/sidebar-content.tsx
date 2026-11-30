@@ -12,7 +12,8 @@ import {
   UserCog, 
   Settings, 
   ClipboardList,
-  Loader2
+  Loader2,
+  Calculator,
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Logo } from '@/components/ui/logo';
@@ -25,6 +26,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
   files: FolderOpen,
   clients: Users,
+  calculator: Calculator,
   documents: FileText,
   authorisations: FileCheck,
   team: UserCog,
