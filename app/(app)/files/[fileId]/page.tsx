@@ -72,7 +72,21 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       search_text,
       created_at,
       updated_at,
-      clients:client_id (name, nif, phone),
+      clients:client_id (
+        id,
+        name,
+        legal_form,
+        trade_register_no,
+        nif,
+        nis,
+        tax_article,
+        address,
+        city,
+        wilaya,
+        phone,
+        email,
+        bank_name
+      ),
       product_families:product_family_id (name)
     `)
     .eq('id', fileId)
@@ -89,6 +103,13 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     });
     notFound();
   }
+
+  // 1b. Fetch firm details for customs declaration
+  const { data: firmData } = await supabase
+    .from('firms')
+    .select('id, name, address, city, phone, email, licence_reference')
+    .eq('id', file.firm_id)
+    .maybeSingle();
 
   // 2. Fetch deadlines for this file
   const { data: deadlines } = await supabase
@@ -253,15 +274,39 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     ? userNameMap.get(file.declaration_lodged_by) || null
     : null;
 
+  const rawClient = file.clients as unknown as {
+    name: string;
+    nif?: string | null;
+    phone?: string | null;
+    legal_form?: string | null;
+    trade_register_no?: string | null;
+    nis?: string | null;
+    tax_article?: string | null;
+    address?: string | null;
+    city?: string | null;
+    wilaya?: string | null;
+  } | null;
+
   const fileDetail: ShippingFileDetail = {
     ...file,
-    client_name: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.name || 'Client',
-    client_nif: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.nif || null,
-    client_phone: (file.clients as unknown as { name: string; nif?: string | null; phone?: string | null } | null)?.phone || null,
+    client_name: rawClient?.name || 'Client',
+    client_nif: rawClient?.nif || null,
+    client_phone: rawClient?.phone || null,
+    client_legal_form: rawClient?.legal_form || null,
+    client_trade_register_no: rawClient?.trade_register_no || null,
+    client_nis: rawClient?.nis || null,
+    client_tax_article: rawClient?.tax_article || null,
+    client_address: rawClient?.address || null,
+    client_city: rawClient?.city || null,
+    client_wilaya: rawClient?.wilaya || null,
     assignee_name: file.assigned_to ? userNameMap.get(file.assigned_to) || null : null,
     creator_name: file.created_by ? userNameMap.get(file.created_by) || null : null,
     product_family_name: (file.product_families as unknown as { name: string } | null)?.name || null,
     lodged_by_name: lodgedByName,
+    firm_licence_reference: firmData?.licence_reference || null,
+    firm_address: firmData?.address || null,
+    firm_city: firmData?.city || null,
+    firm_phone: firmData?.phone || null,
   };
 
   const canUpdate = can(context, 'files.update');

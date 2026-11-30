@@ -627,6 +627,34 @@
       }
     }
   },
+  "customsExport": {
+    "actions": {
+      "copiedToast": "Fiche technique D10 copiée dans le presse-papier",
+      "copySheet": "Copier la Fiche D10",
+      "downloadCsv": "Télécharger CSV (SIGAD)",
+      "downloadXml": "Télécharger XML (ALCES)"
+    },
+    "card": {
+      "description": "Générez et téléchargez le fichier de déclaration électronique D10 conforme au format douanier algérien (XML ALCES et CSV SIGAD).",
+      "openDialog": "Fiche & Export D10",
+      "statusIncomplete": "Données D10 à compléter",
+      "statusReady": "Prêt pour l'export D10"
+    },
+    "customsOffice": "Bureau de dédouanement",
+    "description": "Exportation et télétransmission des données pour le système douanier algérien ALCES / SIGAD sans ressaisie.",
+    "missingRequiredFields": "Données requises manquantes pour l'enregistrement D10 :",
+    "readyForExport": "Dossier conforme et prêt pour télétransmission ALCES / SIGAD.",
+    "regime": "Régime douanier",
+    "regimeD10": "Régime 10 — Mise à la consommation directe (D10)",
+    "tabs": {
+      "csv": "CSV (SIGAD)",
+      "overview": "Fiche D10",
+      "xml": "XML (ALCES)"
+    },
+    "title": "Export Déclaration D10 (ALCES / SIGAD)",
+    "validationTitle": "Conformité de la Déclaration D10",
+    "warningsTitle": "Avertissements et informations secondaires :"
+  },
   "debours": {
     "addExpense": "Ajouter un débours",
     "addExpenseTitle": "Enregistrer un nouveau débours",
@@ -955,6 +983,7 @@
       "closeTooltip": "Passez d'abord le dossier en Livraison et facturation",
       "closeTooltipNotClosable": "Passez d'abord le dossier en Livraison et facturation",
       "customsCalculator": "Simulateur Droits & Taxes",
+      "exportCustoms": "Exporter Déclaration ALCES / SIGAD",
       "edit": "Modifier les détails",
       "editDetails": "Modifier les détails",
       "openFilesSuffix": "dossier(s)",

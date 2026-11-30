@@ -14,6 +14,7 @@ import {
   XCircle,
   MessageSquare,
   Calculator,
+  ScrollText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -70,6 +71,7 @@ interface FileHeaderActionsProps {
   onChangeStageClick: () => void;
   onShareWhatsAppClick?: () => void;
   onCalculatorClick?: () => void;
+  onExportCustomsClick?: () => void;
   onAssignSubmit: (assigneeId: string) => Promise<{ success: boolean; error?: string }>;
   onCloseSubmit: () => Promise<{ success: boolean; error?: string }>;
   onCancelSubmit: (reason: string) => Promise<{ success: boolean; error?: string }>;
@@ -90,6 +92,7 @@ export function FileHeaderActions({
   onChangeStageClick,
   onShareWhatsAppClick,
   onCalculatorClick,
+  onExportCustomsClick,
   onAssignSubmit,
   onCloseSubmit,
   onCancelSubmit,
@@ -208,6 +211,13 @@ export function FileHeaderActions({
             <DropdownMenuItem onClick={onCalculatorClick}>
               <Calculator className="size-4 me-2 text-primary" />
               <span>{t('customsCalculator')}</span>
+            </DropdownMenuItem>
+          )}
+
+          {onExportCustomsClick && (
+            <DropdownMenuItem onClick={onExportCustomsClick}>
+              <ScrollText className="size-4 me-2 text-primary" />
+              <span>{t('exportCustoms')}</span>
             </DropdownMenuItem>
           )}
 

@@ -31,6 +31,7 @@ import { ChannelDialog } from './channel-dialog';
 import { ChangeStageDialog } from './change-stage-dialog';
 import { WhatsAppShareDialog } from './whatsapp-share-dialog';
 import { DutyCalculatorDialog } from '@/components/calculator/duty-calculator-dialog';
+import { AlcesExportDialog } from './alces-export-dialog';
 import { ContainersManager, ContainerRow } from './containers-manager';
 import { NotesThread, FileNoteItem } from './notes-thread';
 import { TimelineFeed, TimelineEvent } from './timeline-feed';
@@ -73,10 +74,21 @@ export type ShippingFileDetail = Database['public']['Tables']['shipping_files'][
   client_name: string;
   client_nif?: string | null;
   client_phone?: string | null;
+  client_legal_form?: string | null;
+  client_trade_register_no?: string | null;
+  client_nis?: string | null;
+  client_tax_article?: string | null;
+  client_address?: string | null;
+  client_city?: string | null;
+  client_wilaya?: string | null;
   assignee_name?: string | null;
   creator_name?: string | null;
   product_family_name?: string | null;
   lodged_by_name?: string | null;
+  firm_licence_reference?: string | null;
+  firm_address?: string | null;
+  firm_city?: string | null;
+  firm_phone?: string | null;
 };
 
 export type DeadlineItem = Database['public']['Views']['file_deadlines']['Row'];
@@ -167,6 +179,7 @@ export function FileDetailView({
   const [channelOpen, setChannelOpen] = React.useState(false);
   const [whatsappOpen, setWhatsappOpen] = React.useState(false);
   const [calculatorOpen, setCalculatorOpen] = React.useState(false);
+  const [alcesExportOpen, setAlcesExportOpen] = React.useState(false);
 
   // Sync tab with URL
   const handleTabChange = (tab: string) => {
@@ -398,6 +411,7 @@ export function FileDetailView({
             onChangeStageClick={() => setChangeStageOpen(true)}
             onShareWhatsAppClick={() => setWhatsappOpen(true)}
             onCalculatorClick={() => setCalculatorOpen(true)}
+            onExportCustomsClick={() => setAlcesExportOpen(true)}
             onAssignSubmit={handleAssignSubmit}
             onCloseSubmit={handleCloseSubmit}
             onCancelSubmit={handleCancelSubmit}
@@ -776,6 +790,7 @@ export function FileDetailView({
                 onNavigateTab={(tab) => handleTabChange(tab)}
                 onOpenDeliveryOrder={() => setDeliveryOrderOpen(true)}
                 onOpenChannelDialog={() => setChannelOpen(true)}
+                onOpenAlcesExport={() => setAlcesExportOpen(true)}
               />
             </TabsContent>
 
@@ -932,6 +947,14 @@ export function FileDetailView({
         fileNumber={file.number}
         clientName={file.client_name}
         goodsDescription={file.goods_description}
+        firmName={firmName}
+      />
+
+      <AlcesExportDialog
+        open={alcesExportOpen}
+        onOpenChange={setAlcesExportOpen}
+        file={file}
+        containers={containers}
         firmName={firmName}
       />
     </div>

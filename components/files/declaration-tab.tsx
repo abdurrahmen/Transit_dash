@@ -23,6 +23,7 @@ import {
   ShieldAlert,
   ArrowLeft,
   ExternalLink,
+  ScrollText,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { todayDz, formatDateDz } from '@/lib/format';
@@ -62,6 +63,7 @@ interface DeclarationTabProps {
   onNavigateTab: (tab: string) => void;
   onOpenDeliveryOrder: () => void;
   onOpenChannelDialog: () => void;
+  onOpenAlcesExport?: () => void;
 }
 
 export function DeclarationTab({
@@ -78,9 +80,11 @@ export function DeclarationTab({
   onNavigateTab,
   onOpenDeliveryOrder,
   onOpenChannelDialog,
+  onOpenAlcesExport,
 }: DeclarationTabProps) {
   const t = useTranslations('declaration');
   const tCommon = useTranslations('common');
+  const tExport = useTranslations('customsExport');
 
   const isOpen = file.status === 'open';
   const declStatus = file.declaration_status as DeclarationStatus;
@@ -582,6 +586,55 @@ export function DeclarationTab({
           </CardContent>
         </Card>
       )}
+
+      {/* 3b. ALCES / SIGAD Customs Systems (D10) Card */}
+      <Card>
+        <CardHeader className="pb-3 border-b flex flex-row items-center justify-between">
+          <div className="flex items-center gap-2">
+            <ScrollText className="size-4 text-primary" />
+            <CardTitle className="text-sm font-semibold">
+              {tExport('card.title')}
+            </CardTitle>
+          </div>
+          <StatusBadge
+            variant={file.client_nif && file.bill_of_lading_no ? 'success' : 'warning'}
+            dot
+          >
+            {file.client_nif && file.bill_of_lading_no
+              ? tExport('card.statusReady')
+              : tExport('card.statusIncomplete')}
+          </StatusBadge>
+        </CardHeader>
+
+        <CardContent className="pt-4 text-xs space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-muted/20 p-3.5 rounded-lg border">
+            <div className="space-y-1">
+              <p className="font-medium text-foreground">
+                {tExport('card.description')}
+              </p>
+              <p className="text-muted-foreground text-[11px]">
+                {file.declaration_no
+                  ? `N° Déclaration: ${file.declaration_no}`
+                  : 'Fichier prêt pour génération avant ou après attribution du numéro ALCES.'}
+              </p>
+            </div>
+
+            {onOpenAlcesExport && (
+              <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={onOpenAlcesExport}
+                  className="gap-1.5 h-8 text-xs font-medium flex-1 sm:flex-initial"
+                >
+                  <ScrollText className="size-3.5" />
+                  <span>{tExport('card.openDialog')}</span>
+                </Button>
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* 4. Declaration Notes Card */}
       <DeclarationNotesCard

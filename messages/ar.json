@@ -627,6 +627,34 @@
       }
     }
   },
+  "customsExport": {
+    "actions": {
+      "copiedToast": "تم نسخ بطاقة D10 إلى الحافظة بنجاح",
+      "copySheet": "نسخ بطاقة D10",
+      "downloadCsv": "تحميل CSV (SIGAD)",
+      "downloadXml": "تحميل XML (ALCES)"
+    },
+    "card": {
+      "description": "إنشاء وتنزيل ملف التصريح الإلكتروني المفصل D10 المتوافق مع معايير الجمارك الجزائرية (XML ALCES و CSV SIGAD).",
+      "openDialog": "بطاقة وتصدير D10",
+      "statusIncomplete": "بيانات D10 بحاجة لاستكمال",
+      "statusReady": "جاهز للتصدير D10"
+    },
+    "customsOffice": "مكتب الجمارك",
+    "description": "تصدير وتجهيز بيانات التصريح المفصل للنظام الجمركي الجزائري ALCES / SIGAD بدون إعادة إدخال.",
+    "missingRequiredFields": "بيانات إجبارية مفقودة للتصريح الجمركي D10:",
+    "readyForExport": "الملف مطابق وجاهز للإرسال إلى نظام ALCES / SIGAD.",
+    "regime": "النظام الجمركي",
+    "regimeD10": "النظام 10 — وضع للاستهلاك المباشر (D10)",
+    "tabs": {
+      "csv": "CSV (SIGAD)",
+      "overview": "بطاقة D10",
+      "xml": "XML (ALCES)"
+    },
+    "title": "تصدير التصريح الجمركي D10 (ALCES / SIGAD)",
+    "validationTitle": "مطابقة التصريح الجمركي D10",
+    "warningsTitle": "تنبيهات ومعلومات تكميلية:"
+  },
   "debours": {
     "addExpense": "إضافة نفقة / débours",
     "addExpenseTitle": "تسجيل نفقة جديدة لحساب العميل",
@@ -955,6 +983,7 @@
       "closeTooltip": "يجب نقل الملف إلى مرحلة التسليم والفوترة أولاً",
       "closeTooltipNotClosable": "يجب نقل الملف إلى مرحلة التسليم والفوترة أولاً",
       "customsCalculator": "محاكي الرسوم الجمركية",
+      "exportCustoms": "تصدير التصريح الجمركي ALCES / SIGAD",
       "edit": "تعديل البيانات",
       "editDetails": "تعديل البيانات",
       "openFilesSuffix": "ملف(ات)",
