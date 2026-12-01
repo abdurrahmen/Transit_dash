@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('next/headers', () => ({
-  headers: vi.fn().mockResolvedValue(new Headers({ 'x-pathname': '/dashboard' })),
   cookies: vi.fn().mockResolvedValue({
     get: vi.fn().mockReturnValue({ value: 'fr' }),
   }),
