@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Clock } from 'lucide-react';
 import { StatusBadge, StatusVariant } from '@/components/ui/status-badge';
 import {
@@ -10,13 +10,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import {
-  DeadlineKind,
-  DeadlineSeverity,
-  formatDeadlineRelative,
-  getDeadlineLabel,
-  getDeadlineTooltip,
-} from '@/lib/deadlines';
+import { resolveLocale } from '@/lib/i18n/locale';
+import { formatDate } from '@/lib/format';
+import type { DeadlineKind, DeadlineSeverity } from '@/lib/deadlines';
 
 interface DeadlineChipProps {
   kind: DeadlineKind;
@@ -37,7 +33,8 @@ export function DeadlineChip({
   showIcon = true,
   showKindLabel = false,
 }: DeadlineChipProps) {
-  const locale = useLocale() as 'fr' | 'ar';
+  const locale = resolveLocale(useLocale());
+  const t = useTranslations('deadline');
 
   const variantMap: Record<DeadlineSeverity, StatusVariant> = {
     overdue: 'destructive',
@@ -45,9 +42,25 @@ export function DeadlineChip({
     ok: 'neutral',
   };
 
-  const relativeText = formatDeadlineRelative(daysLeft, locale);
-  const kindLabel = getDeadlineLabel(kind, locale);
-  const tooltipText = getDeadlineTooltip(kind, dueOn, daysLeft, locale);
+  let relativeText: string;
+  if (daysLeft === 0) {
+    relativeText = t('today');
+  } else if (daysLeft === 1) {
+    relativeText = t('tomorrow');
+  } else if (daysLeft === -1) {
+    relativeText = t('yesterday');
+  } else if (daysLeft > 1) {
+    relativeText = t('inDays', { count: daysLeft });
+  } else {
+    relativeText = t('lateDays', { count: Math.abs(daysLeft) });
+  }
+
+  const kindLabel = t(kind);
+  const tooltipText = t('tooltip', {
+    label: kindLabel,
+    date: formatDate(dueOn, 'short', locale),
+    relative: relativeText,
+  });
 
   return (
     <TooltipProvider>

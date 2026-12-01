@@ -31,23 +31,23 @@ export interface NotificationRecord {
   created_at: string;
 }
 
-const ROLE_LABELS_FR: Record<string, string> = {
-  owner: 'Propriétaire',
-  chef_declarant: 'Chef déclarant',
-  declarant: 'Déclarant',
-  documentation_clerk: 'Agent de documentation',
-  port_agent: 'Agent de port',
-  accountant: 'Comptable',
-};
+export type NotificationMessageKey =
+  | 'defaultColleague'
+  | 'defaultDocument'
+  | 'defaultMember'
+  | 'documentRejectedClient'
+  | 'documentRejectedClientWithReason'
+  | 'documentRejectedFile'
+  | 'documentRejectedFileWithReason'
+  | 'fallback'
+  | 'fileAssigned'
+  | 'invitationAccepted'
+  | 'rolesChanged';
 
-const ROLE_LABELS_AR: Record<string, string> = {
-  owner: 'المالك',
-  chef_declarant: 'رئيس المصرحين',
-  declarant: 'مصرح جمركي',
-  documentation_clerk: 'عون التوثيق',
-  port_agent: 'عون الميناء',
-  accountant: 'محاسب',
-};
+export type NotificationTranslator = (
+  key: NotificationMessageKey,
+  values?: Record<string, string>,
+) => string;
 
 /**
  * Resolves the destination URL for a notification.
@@ -80,48 +80,41 @@ export function getNotificationUrl(notification: NotificationRecord): string {
 }
 
 /**
- * Formats the notification text.
+ * Formats a notification using next-intl message translators (`notifications.messages` and `team.roles`).
  */
 export function formatNotificationMessage(
   notification: NotificationRecord,
-  locale: 'fr' | 'ar' = 'fr'
+  tMessages: NotificationTranslator,
+  translateRole: (roleKey: string) => string,
+  locale: 'fr' | 'ar' = 'fr',
 ): string {
   const { type, payload } = notification;
 
   switch (type) {
     case 'file_assigned': {
-      const assignedBy = payload.assigned_by_name || (locale === 'ar' ? 'أحد الزملاء' : 'Un collaborateur');
+      const assignedBy = payload.assigned_by_name || tMessages('defaultColleague');
       const number = payload.number || '';
-      if (locale === 'ar') {
-        return `${assignedBy} عيّن لك الملف ${number}`;
-      }
-      return `${assignedBy} vous a assigné le dossier ${number}`;
+      return tMessages('fileAssigned', { assignedBy, number });
     }
 
     case 'document_rejected': {
-      const docType = payload.document_type_name || (locale === 'ar' ? 'المستند' : 'Le document');
-      const reason = payload.reason ? ` : ${payload.reason}` : '';
+      const docType = payload.document_type_name || tMessages('defaultDocument');
+      const reason = payload.reason || '';
       if (payload.scope === 'client' || (!payload.number && payload.client_name)) {
         const clientName = payload.client_name || '';
-        if (locale === 'ar') {
-          return `تم رفض ${docType} للعميل ${clientName}${reason}`;
-        }
-        return `${docType} a été rejeté pour ${clientName}${reason}`;
-      } else {
-        const number = payload.number || '';
-        if (locale === 'ar') {
-          return `تم رفض ${docType} في الملف ${number}${reason}`;
-        }
-        return `${docType} a été rejeté sur le dossier ${number}${reason}`;
+        return reason
+          ? tMessages('documentRejectedClientWithReason', { docType, clientName, reason })
+          : tMessages('documentRejectedClient', { docType, clientName });
       }
+      const number = payload.number || '';
+      return reason
+        ? tMessages('documentRejectedFileWithReason', { docType, number, reason })
+        : tMessages('documentRejectedFile', { docType, number });
     }
 
     case 'invitation_accepted': {
-      const memberName = payload.member_name || payload.email || (locale === 'ar' ? 'عضو جديد' : 'Un nouveau membre');
-      if (locale === 'ar') {
-        return `${memberName} انضم إلى المؤسسة`;
-      }
-      return `${memberName} a rejoint l'équipe`;
+      const memberName = payload.member_name || payload.email || tMessages('defaultMember');
+      return tMessages('invitationAccepted', { memberName });
     }
 
     case 'roles_changed': {
@@ -131,22 +124,23 @@ export function formatNotificationMessage(
         ? payload.roles
         : [];
 
-      const roleMap = locale === 'ar' ? ROLE_LABELS_AR : ROLE_LABELS_FR;
-      const roleLabels = roleKeys.map((k) => roleMap[k] || k);
+      const roleLabels = roleKeys.map((k) => translateRole(k));
       let joinedRoles = roleLabels.join(', ');
 
       try {
-        const formatter = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+        const formatter = new Intl.ListFormat(locale, {
+          style: 'long',
+          type: 'conjunction',
+        });
         joinedRoles = formatter.format(roleLabels);
-      } catch {}
-
-      if (locale === 'ar') {
-        return `أدوارك أصبحت الآن: ${joinedRoles}`;
+      } catch {
+        // Fallback to comma-separated list
       }
-      return `Vos rôles sont désormais : ${joinedRoles}`;
+
+      return tMessages('rolesChanged', { roles: joinedRoles });
     }
 
     default:
-      return locale === 'ar' ? 'إشعار جديد' : 'Nouvelle notification';
+      return tMessages('fallback');
   }
 }

@@ -38,6 +38,8 @@ export function NotificationsView({
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations('notifications');
+  const tMessages = useTranslations('notifications.messages');
+  const tRoles = useTranslations('team.roles');
   const [unreadCount, setUnreadCount] = React.useState(propUnreadCount);
   const [items, setItems] = React.useState(initialNotifications);
 
@@ -155,7 +157,15 @@ export function NotificationsView({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <p className={`text-sm ${isUnread ? 'font-semibold text-foreground' : 'text-foreground/80'}`}>
-                      {formatNotificationMessage(n, locale)}
+                      {formatNotificationMessage(
+                        n,
+                        (key, values) => tMessages(key, values),
+                        (roleKey) =>
+                          tRoles.has(roleKey as Parameters<typeof tRoles.has>[0])
+                            ? tRoles(roleKey as Parameters<typeof tRoles>[0])
+                            : roleKey,
+                        locale,
+                      )}
                     </p>
                     {isUnread && (
                       <span className="size-2 rounded-full bg-primary shrink-0" />

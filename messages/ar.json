@@ -416,7 +416,7 @@
       "name": "اسم العائلة",
       "namePlaceholder": "مثال: عتاد إعلام آلي",
       "noteNotice": "تعديلات الوثائق تسري فورياً على جميع الملفات الجارية التابعة لهذه العائلة.",
-      "requiredCount": "{count, plural, =0 {0 وثيقة مطلوبة} one {وثيقة واحدة مطلوبة} other {# وثائق مطلوبة}}",
+      "requiredCount": "{count, plural, =0 {0 وثيقة مطلوبة} one {وثيقة واحدة مطلوبة} two {وثيقتان مطلوبتان} few {# وثائق مطلوبة} many {# وثيقة مطلوبة} other {# وثيقة مطلوبة}}",
       "requirementColumn": "الإلزامية",
       "restoreAction": "استعادة العائلة",
       "restoreConfirmDesc": "ستتاح هذه العائلة مجدداً عند إنشاء ملفات جديدة.",
@@ -690,6 +690,19 @@
       }
     }
   },
+  "deadline": {
+    "authorisation_expires": "انتهاء الترخيص",
+    "declaration_due": "أجل التصريح المفصل",
+    "demurrage_free_time": "نهاية فترة السماح (غرامات التأخير)",
+    "inDays": "{count, plural, one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يوماً} other {خلال # يوم}}",
+    "lateDays": "{count, plural, one {متأخر بيوم واحد} two {متأخر بيومين} few {متأخر بـ # أيام} many {متأخر بـ # يوماً} other {متأخر بـ # يوم}}",
+    "removal_due": "أجل رفع البضائع",
+    "storage_ends": "نهاية الإيداع المؤقت",
+    "today": "اليوم",
+    "tomorrow": "غداً",
+    "tooltip": "{label} في {date} ({relative})",
+    "yesterday": "أمس"
+  },
   "debours": {
     "addExpense": "إضافة نفقة / débours",
     "addExpenseTitle": "تسجيل نفقة جديدة لحساب العميل",
@@ -781,7 +794,7 @@
       "reasonMinLength": "يجب ألا يقل المبرر عن 10 أحرف.",
       "reasonPlaceholder": "بيّن الأسباب التي تتيح إتمام التصريح رغم هذه الوثائق...",
       "title": "بعض الوثائق المطلوبة لم يتم التحقق منها",
-      "unverifiedListTitle": "{count, plural, =1 {وثيقة واحدة غير مدققة} other {# وثائق غير مدققة}}"
+      "unverifiedListTitle": "{count, plural, one {وثيقة واحدة غير مدققة} two {وثيقتان غير مدققتين} few {# وثائق غير مدققة} many {# وثيقة غير مدققة} other {# وثيقة غير مدققة}}"
     },
     "lodgeDialog": {
       "badRequiredAlert": "يجب تسجيل إذن التسليم قبل الإيداع. تعليمة الجمارك المؤرخة في {date} تلزم بذلك.",
@@ -966,7 +979,7 @@
       "download": "تنزيل",
       "noVersions": "لا توجد نسخ محفوظة.",
       "title": "سجل النسخ",
-      "totalVersions": "{count, plural, =0 {لا توجد نسخ} =1 {نسخة واحدة} =2 {نسختان} few {# نسخ} many {# نسخة} other {# نسخة}}",
+      "totalVersions": "{count, plural, zero {لا توجد نسخ} one {نسخة واحدة} two {نسختان} few {# نسخ} many {# نسخة} other {# نسخة}}",
       "unknownUploader": "مستخدم غير معروف"
     }
   },
@@ -1397,7 +1410,7 @@
       "productFamily": "فئة البضاعة",
       "searchPlaceholder": "بحث بالرقم، العميل، بوليصة الشحن، الفاتورة...",
       "selectAllAria": "تحديد كل الملفات",
-      "selectedCount": "{count, plural, =1 {ملف واحد محدد} other {# ملفات محددة}}",
+      "selectedCount": "{count, plural, one {ملف واحد محدد} two {ملفان محددان} few {# ملفات محددة} many {# ملفاً محدداً} other {# ملف محدد}}",
       "showingCount": "عرض من {from} إلى {to} من أصل {total} ملف",
       "stage": "المرحلة",
       "status": "الحالة",
@@ -1642,6 +1655,19 @@
     "emptyTitle": "لا توجد إشعارات",
     "emptyUnreadDesc": "تمت قراءة جميع إشعاراتك.",
     "markAllAsRead": "تحديد الكل كمقروء",
+    "messages": {
+      "defaultColleague": "أحد الزملاء",
+      "defaultDocument": "المستند",
+      "defaultMember": "عضو جديد",
+      "documentRejectedClient": "تم رفض {docType} للعميل {clientName}",
+      "documentRejectedClientWithReason": "تم رفض {docType} للعميل {clientName} : {reason}",
+      "documentRejectedFile": "تم رفض {docType} في الملف {number}",
+      "documentRejectedFileWithReason": "تم رفض {docType} في الملف {number} : {reason}",
+      "fallback": "إشعار جديد",
+      "fileAssigned": "{assignedBy} عيّن لك الملف {number}",
+      "invitationAccepted": "{memberName} انضم إلى المؤسسة",
+      "rolesChanged": "أدوارك أصبحت الآن: {roles}"
+    },
     "next": "التالي",
     "pageDescription": "سجل التنبيهات، تعيينات الملفات وتحديثات المستندات.",
     "pageTitle": "مركز الإشعارات",

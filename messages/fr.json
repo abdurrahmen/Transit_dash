@@ -690,6 +690,19 @@
       }
     }
   },
+  "deadline": {
+    "authorisation_expires": "Expiration autorisation",
+    "declaration_due": "Déclaration due",
+    "demurrage_free_time": "Fin de franchise (Surestaries)",
+    "inDays": "{count, plural, one {Dans # jour} other {Dans # jours}}",
+    "lateDays": "{count, plural, one {En retard de # jour} other {En retard de # jours}}",
+    "removal_due": "Enlèvement des marchandises",
+    "storage_ends": "Fin séjour temporaire",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "tooltip": "{label} le {date} ({relative})",
+    "yesterday": "Hier"
+  },
   "debours": {
     "addExpense": "Ajouter un débours",
     "addExpenseTitle": "Enregistrer un nouveau débours",
@@ -1642,6 +1655,19 @@
     "emptyTitle": "Aucune notification",
     "emptyUnreadDesc": "Toutes vos notifications ont été lues.",
     "markAllAsRead": "Tout marquer comme lu",
+    "messages": {
+      "defaultColleague": "Un collaborateur",
+      "defaultDocument": "Le document",
+      "defaultMember": "Un nouveau membre",
+      "documentRejectedClient": "{docType} a été rejeté pour {clientName}",
+      "documentRejectedClientWithReason": "{docType} a été rejeté pour {clientName} : {reason}",
+      "documentRejectedFile": "{docType} a été rejeté sur le dossier {number}",
+      "documentRejectedFileWithReason": "{docType} a été rejeté sur le dossier {number} : {reason}",
+      "fallback": "Nouvelle notification",
+      "fileAssigned": "{assignedBy} vous a assigné le dossier {number}",
+      "invitationAccepted": "{memberName} a rejoint l'équipe",
+      "rolesChanged": "Vos rôles sont désormais : {roles}"
+    },
     "next": "Suivant",
     "pageDescription": "Historique des alertes, assignations de dossiers et mises à jour de documents.",
     "pageTitle": "Centre de notifications",
