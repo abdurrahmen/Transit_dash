@@ -37,8 +37,6 @@ import {
   ScrollText,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { formatMoney } from '@/lib/format/money';
-import { formatDate } from '@/lib/format/dates';
 import { formatNumber } from '@/lib/format/numbers';
 import {
   CUSTOMS_OFFICES,
@@ -88,13 +86,15 @@ export function AlcesExportDialog({
     [file.discharge_port]
   );
 
-  const [selectedOfficeCode, setSelectedOfficeCode] = React.useState<string>(defaultOffice.code);
+  const [officeOverride, setOfficeOverride] = React.useState<{
+    port: string | null | undefined;
+    code: string;
+  } | null>(null);
+  const selectedOfficeCode =
+    officeOverride && officeOverride.port === file.discharge_port
+      ? officeOverride.code
+      : defaultOffice.code;
   const [copied, setCopied] = React.useState<boolean>(false);
-
-  // Sync default office if discharge port changes
-  React.useEffect(() => {
-    setSelectedOfficeCode(defaultOffice.code);
-  }, [defaultOffice]);
 
   // Construct declaration model
   const declarationData: CustomsDeclarationData = React.useMemo(() => {
@@ -241,7 +241,12 @@ export function AlcesExportDialog({
               <Label htmlFor="customs-office-select" className="text-xs font-medium mb-1.5 block">
                 {t('customsOffice')}
               </Label>
-              <Select value={selectedOfficeCode} onValueChange={setSelectedOfficeCode}>
+              <Select
+                value={selectedOfficeCode}
+                onValueChange={(code) =>
+                  setOfficeOverride({ port: file.discharge_port, code })
+                }
+              >
                 <SelectTrigger id="customs-office-select" className="text-xs h-8">
                   <SelectValue />
                 </SelectTrigger>

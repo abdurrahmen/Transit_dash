@@ -67,11 +67,12 @@ export function SidebarContent({
 }: SidebarContentProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setPendingHref(null);
-  }, [pathname]);
+  const [pendingNav, setPendingNav] = React.useState<{
+    href: string;
+    fromPathname: string;
+  } | null>(null);
+  const pendingHref =
+    pendingNav && pendingNav.fromPathname === pathname ? pendingNav.href : null;
 
   const userName = user?.name || 'User';
   const userEmail = user?.email || '';
@@ -145,7 +146,9 @@ export function SidebarContent({
                       onMouseEnter={() => router.prefetch(item.href)}
                       onTouchStart={() => router.prefetch(item.href)}
                       onClick={() => {
-                        if (!isActive) setPendingHref(item.href);
+                        if (!isActive) {
+                          setPendingNav({ href: item.href, fromPathname: pathname });
+                        }
                       }}
                       dir={dir}
                       style={{ direction: dir }}

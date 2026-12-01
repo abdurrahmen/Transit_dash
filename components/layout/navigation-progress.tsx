@@ -8,30 +8,37 @@ function NavigationProgressBar() {
   const tA11y = useTranslations('a11y');
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [isNavigating, setIsNavigating] = React.useState(false);
-  const [progress, setProgress] = React.useState(0);
-  const [visible, setVisible] = React.useState(false);
+  const currentUrl =
+    pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
 
-  const timerRef = React.useRef<NodeJS.Timeout | null>(null);
-  const safetyTimerRef = React.useRef<NodeJS.Timeout | null>(null);
+  const [navState, setNavState] = React.useState<{
+    startedFromUrl: string | null;
+    progress: number;
+  }>({ startedFromUrl: null, progress: 0 });
 
-  // When pathname or searchParams change, mark navigation complete
-  const prevUrlRef = React.useRef(pathname);
+  const timerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+  const safetyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const currentUrlRef = React.useRef(currentUrl);
+
   React.useEffect(() => {
-    const currentUrl = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-    if (prevUrlRef.current !== currentUrl) {
-      prevUrlRef.current = currentUrl;
-      if (isNavigating) {
-        setProgress(100);
-        const hideTimer = setTimeout(() => {
-          setVisible(false);
-          setIsNavigating(false);
-          setProgress(0);
-        }, 200);
-        return () => clearTimeout(hideTimer);
-      }
-    }
-  }, [pathname, searchParams, isNavigating]);
+    currentUrlRef.current = currentUrl;
+  }, [currentUrl]);
+
+  const isFinished =
+    navState.startedFromUrl !== null && navState.startedFromUrl !== currentUrl;
+  const visible = navState.startedFromUrl !== null;
+  const displayedProgress = isFinished ? 100 : navState.progress;
+
+  // When navigation reaches the new URL, complete and hide after the transition
+  React.useEffect(() => {
+    if (!isFinished) return;
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+    const hideTimer = setTimeout(() => {
+      setNavState({ startedFromUrl: null, progress: 0 });
+    }, 200);
+    return () => clearTimeout(hideTimer);
+  }, [isFinished]);
 
   // Global click interception on internal links
   React.useEffect(() => {
@@ -42,7 +49,6 @@ function NavigationProgressBar() {
       const href = target.getAttribute('href');
       if (!href) return;
 
-      // Ignore external or non-navigational links
       if (
         href.startsWith('http') ||
         href.startsWith('mailto:') ||
@@ -61,30 +67,28 @@ function NavigationProgressBar() {
 
       try {
         const targetUrl = new URL(href, window.location.href);
-        const currentUrl = new URL(window.location.href);
+        const locationUrl = new URL(window.location.href);
 
         if (
-          targetUrl.origin === currentUrl.origin &&
-          (targetUrl.pathname !== currentUrl.pathname || targetUrl.search !== currentUrl.search)
+          targetUrl.origin === locationUrl.origin &&
+          (targetUrl.pathname !== locationUrl.pathname ||
+            targetUrl.search !== locationUrl.search)
         ) {
-          setIsNavigating(true);
-          setVisible(true);
-          setProgress(25);
+          const originUrl = currentUrlRef.current;
+          setNavState({ startedFromUrl: originUrl, progress: 25 });
 
           if (timerRef.current) clearInterval(timerRef.current);
           timerRef.current = setInterval(() => {
-            setProgress((prev) => {
-              if (prev >= 90) return prev;
-              const step = Math.max(1, (90 - prev) * 0.18);
-              return Math.min(90, prev + step);
+            setNavState((prev) => {
+              if (prev.startedFromUrl === null || prev.progress >= 90) return prev;
+              const step = Math.max(1, (90 - prev.progress) * 0.18);
+              return { ...prev, progress: Math.min(90, prev.progress + step) };
             });
           }, 120);
 
           if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
           safetyTimerRef.current = setTimeout(() => {
-            setVisible(false);
-            setIsNavigating(false);
-            setProgress(0);
+            setNavState({ startedFromUrl: null, progress: 0 });
             if (timerRef.current) clearInterval(timerRef.current);
           }, 8000);
         }
@@ -108,14 +112,14 @@ function NavigationProgressBar() {
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={progress}
+      aria-valuenow={displayedProgress}
       aria-label={tA11y('loadingPage')}
       className="fixed inset-x-0 top-0 z-[9999] h-[3px] pointer-events-none bg-transparent"
     >
       <div
         className="absolute start-0 top-0 h-full bg-teal transition-all duration-200 ease-out shadow-[0_0_8px_var(--teal)]"
         style={{
-          width: `${progress}%`,
+          width: `${displayedProgress}%`,
         }}
       />
     </div>

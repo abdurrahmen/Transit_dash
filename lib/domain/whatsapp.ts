@@ -215,11 +215,15 @@ export function buildWhatsAppMessage(opts: WhatsAppMessageOptions): string {
         meta.currency
       );
 
+      if (!status) return;
+
       if (status.severity === 'overdue') {
+        const daysOverdue =
+          status.estimatedPenalty?.daysOverdue ?? Math.abs(status.daysRemaining);
         if (isAr) {
-          alerts.push(`• ${c.container_no}: في فترة غرامات التأخير (+${status.daysOverdue} يوم)`);
+          alerts.push(`• ${c.container_no}: في فترة غرامات التأخير (+${daysOverdue} يوم)`);
         } else {
-          alerts.push(`• ${c.container_no}: en surestaries (+${status.daysOverdue}j)`);
+          alerts.push(`• ${c.container_no}: en surestaries (+${daysOverdue}j)`);
         }
       } else if (status.severity === 'soon') {
         if (isAr) {

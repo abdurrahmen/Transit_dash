@@ -536,7 +536,7 @@ export function formatD10TechnicalSheet(data: CustomsDeclarationData, locale: 'f
         lines.push(`  - القيمة بالفاتورة: ${formatNumber(item.invoiceAmount, 'ar')} ${item.invoiceCurrency || 'EUR'}`);
       }
       if (item.cafDzd) {
-        lines.push(`  - القيمة الجمركية المقدرة (CAF): ${formatMoney(item.cafDzd)}`);
+        lines.push(`  - القيمة الجمركية المقدرة (CAF): ${formatMoney(item.cafDzd, 'ar')}`);
       }
     });
     lines.push('====================================================');
@@ -595,7 +595,7 @@ export function formatD10TechnicalSheet(data: CustomsDeclarationData, locale: 'f
       lines.push(`  - Valeur Facture : ${formatNumber(item.invoiceAmount, 'fr')} ${item.invoiceCurrency || 'EUR'}`);
     }
     if (item.cafDzd) {
-      lines.push(`  - Valeur CAF estimée : ${formatMoney(item.cafDzd)}`);
+      lines.push(`  - Valeur CAF estimée : ${formatMoney(item.cafDzd, 'fr')}`);
     }
   });
   lines.push('====================================================');

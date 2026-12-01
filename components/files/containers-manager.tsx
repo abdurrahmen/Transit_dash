@@ -59,7 +59,6 @@ export function ContainersManager({
   canWrite,
   isOpen,
   arrivedOn,
-  shippingLine,
   onAdd,
   onUpdate,
   onDelete,

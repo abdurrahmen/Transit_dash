@@ -59,17 +59,20 @@ export function WhatsAppShareDialog({
   const appLocale = useLocale() as 'fr' | 'ar';
 
   const [targetLocale, setTargetLocale] = React.useState<'fr' | 'ar'>(appLocale);
-  const [recipientPhone, setRecipientPhone] = React.useState(clientPhone || '');
+  const [phoneOverride, setPhoneOverride] = React.useState<{
+    prop: string | null | undefined;
+    value: string;
+  } | null>(null);
+  const recipientPhone =
+    phoneOverride && phoneOverride.prop === clientPhone
+      ? phoneOverride.value
+      : clientPhone || '';
   const [selectedStage, setSelectedStage] = React.useState<string>(file.stage);
-  const [messageText, setMessageText] = React.useState('');
+  const [messageOverride, setMessageOverride] = React.useState<{
+    key: string;
+    value: string;
+  } | null>(null);
   const [copied, setCopied] = React.useState(false);
-
-  // Synchronize initial client phone when prop changes
-  React.useEffect(() => {
-    if (clientPhone) {
-      setRecipientPhone(clientPhone);
-    }
-  }, [clientPhone]);
 
   // Generate template message
   const generateMessage = React.useCallback(
@@ -95,16 +98,26 @@ export function WhatsAppShareDialog({
     [file, firmName, containers]
   );
 
-  // Regenerate message when language or stage changes or on open
-  React.useEffect(() => {
-    if (open) {
-      setMessageText(generateMessage(targetLocale, selectedStage));
+  const templateKey = `${open ? '1' : '0'}:${targetLocale}:${selectedStage}`;
+  const defaultMessage = React.useMemo(
+    () => generateMessage(targetLocale, selectedStage),
+    [generateMessage, targetLocale, selectedStage]
+  );
+  const messageText =
+    messageOverride && messageOverride.key === templateKey
+      ? messageOverride.value
+      : defaultMessage;
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
       setCopied(false);
+      setMessageOverride(null);
     }
-  }, [open, targetLocale, selectedStage, generateMessage]);
+    onOpenChange(nextOpen);
+  };
 
   const handleResetToTemplate = () => {
-    setMessageText(generateMessage(targetLocale, selectedStage));
+    setMessageOverride(null);
     toast.info(t('resetNotice'));
   };
 
@@ -130,7 +143,7 @@ export function WhatsAppShareDialog({
   const isRtlMessage = targetLocale === 'ar';
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col">
         <DialogHeader>
           <div className="flex items-center gap-2">
@@ -159,7 +172,9 @@ export function WhatsAppShareDialog({
                 id="whatsapp-phone"
                 type="tel"
                 value={recipientPhone}
-                onChange={(e) => setRecipientPhone(e.target.value)}
+                onChange={(e) =>
+                  setPhoneOverride({ prop: clientPhone, value: e.target.value })
+                }
                 placeholder="0550 12 34 56 / +213..."
                 dir="ltr"
                 className="h-9 text-xs font-mono"
@@ -234,7 +249,9 @@ export function WhatsAppShareDialog({
             <Textarea
               id="whatsapp-message"
               value={messageText}
-              onChange={(e) => setMessageText(e.target.value)}
+              onChange={(e) =>
+                setMessageOverride({ key: templateKey, value: e.target.value })
+              }
               rows={9}
               dir={isRtlMessage ? 'rtl' : 'ltr'}
               className="font-sans text-xs leading-relaxed resize-y"

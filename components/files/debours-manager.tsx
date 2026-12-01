@@ -12,12 +12,9 @@ import {
   Check,
   ExternalLink,
   Wallet,
-  Coins,
   FileCheck2,
   ArrowUpRight,
   ArrowDownLeft,
-  DollarSign,
-  AlertCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -54,7 +51,6 @@ import {
   calculateBillingSummary,
   formatBillingStatementText,
   type DeboursItem,
-  type DeboursCategoryKey,
 } from '@/lib/domain/debours';
 import { buildWhatsAppLink } from '@/lib/domain/whatsapp';
 import type { ActionResult } from '@/lib/errors';
@@ -97,7 +93,6 @@ export interface DeboursManagerProps {
 }
 
 export function DeboursManager({
-  fileId,
   fileNumber,
   clientName,
   goodsDescription,
@@ -736,9 +731,10 @@ export function DeboursManager({
         title={t('deleteTitle')}
         description={t('deleteDesc')}
         confirmLabel={t('deleteConfirm')}
-        variant="destructive"
+        cancelLabel={t('cancel')}
+        destructive
         onConfirm={handleDeleteConfirm}
-        isLoading={loading}
+        loading={loading}
       />
     </div>
   );
