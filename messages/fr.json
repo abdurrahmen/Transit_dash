@@ -941,6 +941,7 @@
     }
   },
   "errors": {
+    "accessLogUnavailable": "Téléchargement temporairement indisponible : impossible d'enregistrer l'accès.",
     "generic": "Une erreur inattendue est survenue. Veuillez réessayer.",
     "rpc": {
       "already_member": "Cet utilisateur appartient déjà à un cabinet de transit.",
