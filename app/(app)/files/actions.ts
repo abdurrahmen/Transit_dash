@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { getErrorMessageKey } from '@/lib/errors';
 import { todayDz } from '@/lib/format';
+import { buildSearchPattern } from '@/lib/search';
 import type { Database } from '@/types/database';
 import {
   createFileSchema,
@@ -751,8 +752,9 @@ export async function exportFilesCsvAction(
       query = query.eq('status', 'open');
     }
 
-    if (filters.q?.trim()) {
-      query = query.ilike('search_text', `%${filters.q.trim()}%`);
+    const searchPattern = buildSearchPattern(filters.q);
+    if (searchPattern) {
+      query = query.ilike('search_text', searchPattern);
     }
 
     if (filters.stage && filters.stage !== 'all') {

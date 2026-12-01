@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { getContext, can } from '@/lib/auth/context';
 import { createClient } from '@/lib/supabase/server';
+import { buildSearchPattern } from '@/lib/search';
 import { NoPermission } from '@/components/ui/no-permission';
 import { PageHeader } from '@/components/ui/page-header';
 import { Button } from '@/components/ui/button';
@@ -55,9 +56,10 @@ export default async function ClientsPage(props: PageProps) {
     query = query.is('archived_at', null);
   }
 
-  if (q) {
-    // Trigram or unaccent search against search_text
-    query = query.ilike('search_text', `%${q}%`);
+  const searchPattern = buildSearchPattern(q);
+  if (searchPattern) {
+    // Normalized, escaped search against search_text
+    query = query.ilike('search_text', searchPattern);
   }
 
   const { data: clients, error } = await query;

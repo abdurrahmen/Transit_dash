@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Plus } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { getContext, can } from '@/lib/auth/context';
+import { buildSearchPattern } from '@/lib/search';
 import type { Database } from '@/types/database';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
@@ -82,8 +83,9 @@ export default async function FilesPage({ searchParams }: FilesPageProps) {
   }
 
   // Apply Search
-  if (params.q?.trim()) {
-    query = query.ilike('search_text', `%${params.q.trim()}%`);
+  const searchPattern = buildSearchPattern(params.q);
+  if (searchPattern) {
+    query = query.ilike('search_text', searchPattern);
   }
 
   // Apply Filter: Stage
