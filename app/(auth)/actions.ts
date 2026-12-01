@@ -2,7 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, registerSchema, forgotPasswordSchema, resetPasswordSchema } from '@/lib/validation/auth';
-import { safeNextUrl } from '@/lib/validation/url';
+import { safeNextPath } from '@/lib/validation/url';
 import { getErrorMessageKey } from '@/lib/errors';
 import { redirect } from 'next/navigation';
 
@@ -30,7 +30,7 @@ export async function signInAction(formData: FormData): Promise<ActionState<{ ne
     return { ok: false, error: getErrorMessageKey(error) };
   }
 
-  const destination = safeNextUrl(next, '/dashboard');
+  const destination = safeNextPath(next);
   return { ok: true, data: { nextUrl: destination } };
 }
 

@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { safeNextPath } from '@/lib/validation/url';
 import type { Database } from '@/types/database';
 
 /**
@@ -85,7 +86,7 @@ export async function updateSession(request: NextRequest) {
   // Redirect signed-in users away from auth pages to /dashboard
   if (user && (pathname === '/login' || pathname === '/register')) {
     const nextParam = request.nextUrl.searchParams.get('next');
-    const destination = nextParam && /^\/[^/\\]/.test(nextParam) ? nextParam : '/dashboard';
+    const destination = safeNextPath(nextParam);
     return NextResponse.redirect(new URL(destination, request.url));
   }
 
