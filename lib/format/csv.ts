@@ -5,7 +5,7 @@ import { formatDate } from './dates';
  * - UTF-8 Byte-Order Mark (\uFEFF)
  * - Semicolon (;) separator
  * - CRLF (\r\n) line endings
- * - Formula injection guard (=, +, -, @) prefixed with '
+ * - Formula injection guard (=, +, -, @, tab, CR) prefixed with '
  * - Dates as dd/MM/yyyy
  * - Decimal numbers with comma and no thousands separator
  */
@@ -30,8 +30,16 @@ export function sanitizeCsvCell(val: unknown): string {
 
   let str = String(val);
 
-  // Formula injection guard: if string starts with =, +, -, @, prepend with '
-  if (/^[=+\-@]/.test(str)) {
+  // Formula injection guard: if string starts with =, +, -, @, tab, or CR, prepend with '
+  const firstChar = str[0];
+  if (
+    firstChar === '=' ||
+    firstChar === '+' ||
+    firstChar === '-' ||
+    firstChar === '@' ||
+    firstChar === '\t' ||
+    firstChar === '\r'
+  ) {
     str = `'${str}`;
   }
 

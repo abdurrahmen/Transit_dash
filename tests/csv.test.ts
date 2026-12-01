@@ -14,11 +14,15 @@ describe('CSV Formatting Utilities', () => {
       expect(sanitizeCsvCell(100)).toBe('100');
     });
 
-    it('guards against formula injection with =, +, -, @', () => {
+    it('guards against formula injection with =, +, -, @, tab, and carriage return', () => {
       expect(sanitizeCsvCell('=1+1')).toBe('"\'=1+1"');
-      expect(sanitizeCsvCell('+cmd|')).toBe('"\' +cmd|"'.replace(' ', ''));
-      expect(sanitizeCsvCell('-calc')).toBe('"\' -calc"'.replace(' ', ''));
+      expect(sanitizeCsvCell('+cmd|')).toBe('"\'+cmd|"');
+      expect(sanitizeCsvCell('-calc')).toBe('"\'-calc"');
       expect(sanitizeCsvCell('@SUM(A1:A5)')).toBe('"\'@SUM(A1:A5)"');
+      expect(sanitizeCsvCell('\t=1+1')).toBe('"\'\t=1+1"');
+      expect(sanitizeCsvCell('\tplain')).toBe('"\'\tplain"');
+      expect(sanitizeCsvCell('\r=1+1')).toBe('"\'\r=1+1"');
+      expect(sanitizeCsvCell('\rplain')).toBe('"\'\rplain"');
     });
 
     it('escapes cells containing semicolons', () => {

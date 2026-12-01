@@ -72,22 +72,24 @@ export function FileListToolbar({
       };
 
       const res = await exportFilesCsvAction(filters);
-      if (!res.success || !res.csv) {
+      if (!res.ok) {
         toast.error(res.error || t('exportError'));
         return;
       }
 
-      if (res.isTruncated) {
-        toast.warning(t('exportTruncated'));
+      const { csv, filename, exported, total, truncated } = res.data;
+
+      if (truncated) {
+        toast.warning(t('exportTruncated', { exported, total }));
       } else {
         toast.success(t('exportSuccess'));
       }
 
-      const blob = new Blob([res.csv], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', res.filename);
+      link.setAttribute('download', filename);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

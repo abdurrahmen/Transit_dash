@@ -1377,7 +1377,7 @@
       "export": "تصدير (Excel)",
       "exportError": "حدث خطأ أثناء التصدير.",
       "exportSuccess": "تم التصدير بنجاح.",
-      "exportTruncated": "اقتصر التصدير على أول 5000 ملف.",
+      "exportTruncated": "تم تصدير {exported} من أصل {total}",
       "exportUnexpectedError": "حدث خطأ غير متوقع أثناء التصدير.",
       "filterAssignee": "المكلف بالملف",
       "filterButton": "تصفية",

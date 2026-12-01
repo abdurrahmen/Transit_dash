@@ -695,13 +695,32 @@ export interface FileFilters {
   deadline?: string;
 }
 
-export async function exportFilesCsvAction(filters: FileFilters = {}) {
+export type ExportFilesCsvResult =
+  | {
+      ok: true;
+      data: {
+        csv: string;
+        filename: string;
+        exported: number;
+        total: number;
+        truncated: boolean;
+      };
+    }
+  | { ok: false; error: string };
+
+const CSV_EXPORT_PAGE_SIZE = 1000;
+const CSV_EXPORT_MAX_ROWS = 5000;
+const CSV_DETAILS_CHUNK_SIZE = 200;
+
+export async function exportFilesCsvAction(
+  filters: FileFilters = {},
+): Promise<ExportFilesCsvResult> {
   const { getContext, can } = await import('@/lib/auth/context');
   const context = await getContext();
 
   if (!can(context, 'files.read_all')) {
     const tErrors = await getTranslations('errors');
-    return { success: false, error: tErrors('unauthorized') };
+    return { ok: false, error: tErrors('unauthorized') };
   }
 
   const supabase = await createClient();
@@ -712,68 +731,103 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
   const tDecl = await getTranslations('files.declarationStatus');
   const tChannel = await getTranslations('files.channel');
 
-  // Build query over file_list
-  let query = supabase.from('file_list').select(
-    'id, firm_id, number, stage, status, client_id, client_name, assigned_to, assignee_name, goods_description, arrived_on, declaration_status, customs_channel, next_deadline_on, next_deadline_kind, missing_count, updated_at, created_at, search_text',
-    { count: 'exact' }
-  );
-
   const currentView = filters.view || 'open';
-  if (currentView === 'mine') {
-    if (context?.user?.id) {
-      query = query.eq('assigned_to', context.user.id).eq('status', 'open');
-    }
-  } else if (currentView === 'attention') {
-    query = query.eq('status', 'open').in('next_deadline_severity', ['overdue', 'soon']);
-  } else if (currentView === 'closed') {
-    query = query.in('status', ['closed', 'cancelled']);
-  } else {
-    query = query.eq('status', 'open');
-  }
 
-  if (filters.q?.trim()) {
-    query = query.ilike('search_text', `%${filters.q.trim()}%`);
-  }
+  const buildFilteredPageQuery = (includeCount: boolean) => {
+    let query = supabase.from('file_list').select(
+      'id, firm_id, number, stage, status, client_id, client_name, assigned_to, assignee_name, goods_description, arrived_on, declaration_status, customs_channel, next_deadline_on, next_deadline_kind, missing_count, updated_at, created_at, search_text',
+      includeCount ? { count: 'exact' } : undefined,
+    );
 
-  if (filters.stage && filters.stage !== 'all') {
-    query = query.eq('stage', filters.stage as Database['public']['Enums']['stage_key']);
-  }
-
-  if (filters.assignee && filters.assignee !== 'all') {
-    if (filters.assignee === 'me') {
-      if (context?.user?.id) query = query.eq('assigned_to', context.user.id);
-    } else if (filters.assignee === 'none') {
-      query = query.is('assigned_to', null);
+    if (currentView === 'mine') {
+      if (context?.user?.id) {
+        query = query.eq('assigned_to', context.user.id).eq('status', 'open');
+      }
+    } else if (currentView === 'attention') {
+      query = query.eq('status', 'open').in('next_deadline_severity', ['overdue', 'soon']);
+    } else if (currentView === 'closed') {
+      query = query.in('status', ['closed', 'cancelled']);
     } else {
-      query = query.eq('assigned_to', filters.assignee);
+      query = query.eq('status', 'open');
+    }
+
+    if (filters.q?.trim()) {
+      query = query.ilike('search_text', `%${filters.q.trim()}%`);
+    }
+
+    if (filters.stage && filters.stage !== 'all') {
+      query = query.eq('stage', filters.stage as Database['public']['Enums']['stage_key']);
+    }
+
+    if (filters.assignee && filters.assignee !== 'all') {
+      if (filters.assignee === 'me') {
+        if (context?.user?.id) query = query.eq('assigned_to', context.user.id);
+      } else if (filters.assignee === 'none') {
+        query = query.is('assigned_to', null);
+      } else {
+        query = query.eq('assigned_to', filters.assignee);
+      }
+    }
+
+    if (filters.client && filters.client !== 'all') {
+      query = query.eq('client_id', filters.client);
+    }
+
+    if (filters.channel && filters.channel !== 'all') {
+      if (filters.channel === 'none') {
+        query = query.is('customs_channel', null);
+      } else {
+        query = query.eq('customs_channel', filters.channel as Database['public']['Enums']['customs_channel']);
+      }
+    }
+
+    if (filters.deadline && filters.deadline !== 'all') {
+      if (filters.deadline === 'none') {
+        query = query.is('next_deadline_on', null);
+      } else {
+        query = query.eq('next_deadline_severity', filters.deadline as 'overdue' | 'soon' | 'ok');
+      }
+    }
+
+    return query
+      .order('updated_at', { ascending: false })
+      .order('id', { ascending: true });
+  };
+
+  type FileListExportRow = Database['public']['Views']['file_list']['Row'];
+  const fileListRows: FileListExportRow[] = [];
+  let totalCount: number | null = null;
+
+  for (let offset = 0; offset < CSV_EXPORT_MAX_ROWS; offset += CSV_EXPORT_PAGE_SIZE) {
+    const to = Math.min(offset + CSV_EXPORT_PAGE_SIZE, CSV_EXPORT_MAX_ROWS) - 1;
+    const { data: pageRows, count, error } = await buildFilteredPageQuery(offset === 0).range(
+      offset,
+      to,
+    );
+
+    if (error) {
+      const errorKey = getErrorMessageKey(error);
+      return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    }
+
+    if (offset === 0 && typeof count === 'number') {
+      totalCount = count;
+    }
+
+    const batch = (pageRows ?? []) as FileListExportRow[];
+    fileListRows.push(...batch);
+
+    if (batch.length < CSV_EXPORT_PAGE_SIZE) {
+      break;
     }
   }
 
-  if (filters.client && filters.client !== 'all') {
-    query = query.eq('client_id', filters.client);
-  }
-
-  if (filters.channel && filters.channel !== 'all') {
-    if (filters.channel === 'none') {
-      query = query.is('customs_channel', null);
-    } else {
-      query = query.eq('customs_channel', filters.channel as Database['public']['Enums']['customs_channel']);
-    }
-  }
-
-  query = query.order('updated_at', { ascending: false }).limit(5000);
-
-  const { data: fileListRows, count, error } = await query;
-
-  if (error || !fileListRows) {
-    const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
-  }
-
-  const isTruncated = (count || 0) > 5000;
+  const exported = fileListRows.length;
+  const total = totalCount ?? exported;
+  const truncated = total > exported;
   const fileIds = fileListRows.map((f) => f.id);
 
-  // Fetch extra fields from shipping_files and product_families
+  // Fetch extra fields from shipping_files in small chunks to stay well under URL limits and row caps
   const detailsMap = new Map<string, {
     bill_of_lading_no: string | null;
     delivery_order_no: string | null;
@@ -782,29 +836,33 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
     product_family_name: string | null;
   }>();
 
-  if (fileIds.length > 0) {
-    const { data: details } = await supabase
+  for (let i = 0; i < fileIds.length; i += CSV_DETAILS_CHUNK_SIZE) {
+    const chunkIds = fileIds.slice(i, i + CSV_DETAILS_CHUNK_SIZE);
+    const { data: details, error: detailsError } = await supabase
       .from('shipping_files')
       .select('id, bill_of_lading_no, delivery_order_no, delivery_order_received_on, declaration_no, product_families:product_family_id(name)')
-      .in('id', fileIds);
+      .in('id', chunkIds);
 
-    if (details) {
-      for (const d of (details ?? []) as unknown as Array<{
-        id: string;
-        bill_of_lading_no: string | null;
-        delivery_order_no: string | null;
-        delivery_order_received_on: string | null;
-        declaration_no: string | null;
-        product_families: { name: string } | null;
-      }>) {
-        detailsMap.set(d.id, {
-          bill_of_lading_no: d.bill_of_lading_no || null,
-          delivery_order_no: d.delivery_order_no || null,
-          delivery_order_received_on: d.delivery_order_received_on || null,
-          declaration_no: d.declaration_no || null,
-          product_family_name: d.product_families?.name || null,
-        });
-      }
+    if (detailsError) {
+      const errorKey = getErrorMessageKey(detailsError);
+      return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    }
+
+    for (const d of (details ?? []) as unknown as Array<{
+      id: string;
+      bill_of_lading_no: string | null;
+      delivery_order_no: string | null;
+      delivery_order_received_on: string | null;
+      declaration_no: string | null;
+      product_families: { name: string } | null;
+    }>) {
+      detailsMap.set(d.id, {
+        bill_of_lading_no: d.bill_of_lading_no || null,
+        delivery_order_no: d.delivery_order_no || null,
+        delivery_order_received_on: d.delivery_order_received_on || null,
+        declaration_no: d.declaration_no || null,
+        product_family_name: d.product_families?.name || null,
+      });
     }
   }
 
@@ -887,10 +945,14 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
   const filename = `files-${todayDz()}.csv`;
 
   return {
-    success: true,
-    csv: csvContent,
-    filename,
-    isTruncated,
+    ok: true,
+    data: {
+      csv: csvContent,
+      filename,
+      exported,
+      total,
+      truncated,
+    },
   };
 }
 

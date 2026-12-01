@@ -1377,7 +1377,7 @@
       "export": "Exporter (Excel)",
       "exportError": "Erreur lors de l’export.",
       "exportSuccess": "Export terminé avec succès.",
-      "exportTruncated": "Export limité aux 5 000 premiers dossiers.",
+      "exportTruncated": "Exporté {exported} sur {total}",
       "exportUnexpectedError": "Erreur inattendue lors de l’export.",
       "filterAssignee": "Assigné à",
       "filterButton": "Filtres",
