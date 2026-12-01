@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { resolveLocale } from '@/lib/i18n/locale';
 import { getContext, can } from '@/lib/auth/context';
-import { formatDate } from '@/lib/format/dates';
+import { formatDate, todayDz } from '@/lib/format/dates';
 import { Button } from '@/components/ui/button';
 import { FilePlus, UserPlus, Users } from 'lucide-react';
 import { DASHBOARD_WIDGETS } from '@/lib/domain/dashboard';
@@ -42,7 +42,7 @@ export default async function DashboardPage() {
 
   const t = await getTranslations('dashboard');
   const firstName = context?.profile?.full_name?.split(' ')[0] || 'User';
-  const todayFormatted = formatDate(new Date(), 'long', locale);
+  const todayFormatted = formatDate(todayDz(), 'long', locale);
 
   // Filter widgets by permissions (never by role name)
   const visibleWidgets = DASHBOARD_WIDGETS.filter((w) => {

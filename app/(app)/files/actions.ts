@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { getErrorMessageKey } from '@/lib/errors';
+import { todayDz } from '@/lib/format';
 import type { Database } from '@/types/database';
 import {
   createFileSchema,
@@ -882,11 +883,7 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
 
   const csvContent = buildFilesCsv(headers, exportRows);
 
-  const now = new Date();
-  const yyyy = now.getFullYear();
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const dd = String(now.getDate()).padStart(2, '0');
-  const filename = `files-${yyyy}-${mm}-${dd}.csv`;
+  const filename = `files-${todayDz()}.csv`;
 
   return {
     success: true,

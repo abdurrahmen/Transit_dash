@@ -20,6 +20,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { UserCheck } from 'lucide-react';
 import { upsertDelegateAction } from './actions';
 import { useErrorMessage } from '@/lib/use-error-message';
+import { todayDz } from '@/lib/format';
 
 interface MemberOption {
   id: string;
@@ -202,7 +203,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
                 name="declared_on"
                 type="date"
                 required
-                defaultValue={delegateToEdit?.declared_on || new Date().toISOString().split('T')[0]}
+                defaultValue={delegateToEdit?.declared_on || todayDz()}
                 disabled={isPending}
               />
             </div>

@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { revokeInviteAction, cancelDelegateAction, upsertDelegateAction } from './actions';
 import { Trash2, XCircle, CheckCircle2 } from 'lucide-react';
 import { useErrorMessage } from '@/lib/use-error-message';
+import { todayDz } from '@/lib/format';
 
 export function RevokeInviteButton({ id }: { id: string }) {
   const t = useTranslations('team');
@@ -125,7 +126,7 @@ export function MarkNotifiedButton({
     formData.set('customs_reference', delegate.customs_reference);
     formData.set('declared_on', delegate.declared_on);
     if (delegate.notes) formData.set('notes', delegate.notes);
-    formData.set('customs_notified_on', new Date().toISOString().split('T')[0]);
+    formData.set('customs_notified_on', todayDz());
 
     startTransition(async () => {
       const res = await upsertDelegateAction(formData);

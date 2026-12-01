@@ -48,7 +48,7 @@ import {
 } from '@/components/ui/select';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { formatMoney } from '@/lib/format/money';
-import { formatDate } from '@/lib/format/dates';
+import { formatDate, todayDz } from '@/lib/format/dates';
 import {
   DEBOURS_CATEGORIES,
   calculateBillingSummary,
@@ -153,7 +153,7 @@ export function DeboursManager({
     setAmountDzd('');
     setReceiptNo('');
     setPaidBy('agency');
-    setPaidOn(new Date().toISOString().split('T')[0]);
+    setPaidOn(todayDz());
     setStatus('paid');
     setNotes('');
     setDialogOpen(true);

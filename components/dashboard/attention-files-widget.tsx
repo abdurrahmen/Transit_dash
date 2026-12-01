@@ -4,16 +4,15 @@ import { getTranslations } from 'next-intl/server';
 import { AlertTriangle, ShieldAlert, ArrowRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { STUCK_AFTER_DAYS } from '@/lib/domain/dashboard';
-import { formatRelativeTime } from '@/lib/format';
+import { addDays, formatRelativeTime, todayDz } from '@/lib/format';
 import { WidgetCard } from './widget-card';
 
 export async function AttentionFilesWidget() {
   const t = await getTranslations('dashboard.widgets.attention_files');
   const supabase = await createClient();
 
-  const stuckCutoffDate = new Date();
-  stuckCutoffDate.setDate(stuckCutoffDate.getDate() - STUCK_AFTER_DAYS);
-  const cutoffIso = stuckCutoffDate.toISOString();
+  const cutoffDate = addDays(todayDz(), -STUCK_AFTER_DAYS);
+  const cutoffIso = `${cutoffDate}T00:00:00+01:00`;
 
   // 1. Files without progress (> 7 days without update)
   const { data: stuckFilesData } = await supabase
