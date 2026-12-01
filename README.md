@@ -128,3 +128,29 @@ L'application intègre en production les en-têtes HTTP de sécurité stricts co
 - `X-Frame-Options: DENY`
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 - Stockage Supabase privé : fichiers téléchargeables uniquement via des URLs signées temporaires après vérification des permissions RLS.
+
+---
+
+## Supabase Auth setup
+
+Configurez **Authentication → URL Configuration** et **Authentication → Email Templates** dans votre tableau de bord Supabase afin que les liens de confirmation et de réinitialisation passent par `/auth/confirm` :
+
+### URL Configuration
+
+- **Site URL** : votre domaine de production (ex. `https://app.votre-domaine.dz`).
+- **Redirect URLs** (liste blanche) :
+  - `http://localhost:3000/**`
+  - `https://app.votre-domaine.dz/**`
+
+### Email Templates
+
+Utilisez la forme `token_hash` dans les modèles d'e-mails Supabase :
+
+- **Confirm signup** :
+  ```text
+  {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/dashboard
+  ```
+- **Reset password** :
+  ```text
+  {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password
+  ```

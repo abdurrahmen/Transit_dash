@@ -220,6 +220,7 @@
   },
   "auth": {
     "checkEmail": "Vérifiez votre boîte e-mail pour confirmer votre compte, puis connectez-vous.",
+    "confirmationFailed": "Ce lien de confirmation ou de réinitialisation est invalide ou a expiré. Veuillez demander un nouveau lien.",
     "confirmPassword": "Confirmer le mot de passe",
     "createAccountToAccept": "Créer un compte pour accepter",
     "email": "Adresse e-mail",

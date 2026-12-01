@@ -19,13 +19,22 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get('next');
+  const errorParam = searchParams.get('error');
 
-  const [error, setError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [dismissedUrlError, setDismissedUrlError] = useState(false);
   const [isPending, startTransition] = useTransition();
+
+  const urlError =
+    !dismissedUrlError && errorParam === 'auth_confirmation_failed'
+      ? t('confirmationFailed')
+      : null;
+  const error = submitError ?? urlError;
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
+    setSubmitError(null);
+    setDismissedUrlError(true);
     const formData = new FormData(e.currentTarget);
     if (next) formData.set('next', next);
 
@@ -33,7 +42,7 @@ export default function LoginPage() {
       const res = await signInAction(formData);
       if (!res.ok) {
         const msg = getErrorMessage(res.error);
-        setError(msg);
+        setSubmitError(msg);
         toast.error(msg);
       } else {
         toast.success(t('signIn'));
