@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const loginSchema = z.object({
   email: z.string().trim().email('validation.email_invalid'),
-  password: z.string().min(6, 'validation.password_min'),
+  password: z.string().min(10, 'validation.password_min'),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
@@ -10,7 +10,7 @@ export type LoginInput = z.infer<typeof loginSchema>;
 export const registerSchema = z.object({
   full_name: z.string().trim().min(2, 'validation.name_required'),
   email: z.string().trim().email('validation.email_invalid'),
-  password: z.string().min(6, 'validation.password_min'),
+  password: z.string().min(10, 'validation.password_min'),
   phone: z.string().trim().optional(),
   locale: z.enum(['fr', 'ar']).default('fr'),
 });
@@ -25,8 +25,8 @@ export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 
 export const resetPasswordSchema = z
   .object({
-    password: z.string().min(6, 'validation.password_min'),
-    confirm_password: z.string().min(6, 'validation.password_min'),
+    password: z.string().min(10, 'validation.password_min'),
+    confirm_password: z.string().min(10, 'validation.password_min'),
   })
   .refine((data) => data.password === data.confirm_password, {
     message: 'validation.passwords_must_match',
@@ -45,8 +45,8 @@ export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
 export const changePasswordSchema = z
   .object({
-    password: z.string().min(6, 'validation.password_min'),
-    confirm_password: z.string().min(6, 'validation.password_min'),
+    password: z.string().min(10, 'validation.password_min'),
+    confirm_password: z.string().min(10, 'validation.password_min'),
   })
   .refine((data) => data.password === data.confirm_password, {
     message: 'validation.passwords_must_match',

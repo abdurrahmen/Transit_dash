@@ -1878,7 +1878,7 @@
     "email_invalid": "Adresse e-mail invalide",
     "firm_name_required": "La raison sociale du cabinet est obligatoire",
     "name_required": "Le nom doit comporter au moins 2 caractères",
-    "password_min": "Le mot de passe doit comporter au moins 6 caractères",
+    "password_min": "Le mot de passe doit comporter au moins 10 caractères",
     "passwords_must_match": "Les mots de passe ne correspondent pas",
     "prefix_format": "Le préfixe doit comporter entre 2 et 5 lettres majuscules (A-Z)",
     "roles_required": "Veuillez sélectionner au moins un rôle",

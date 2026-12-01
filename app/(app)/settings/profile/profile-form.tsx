@@ -201,7 +201,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
+              minLength={10}
               required
             />
           </div>
@@ -213,7 +213,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              minLength={6}
+              minLength={10}
               required
             />
           </div>
