@@ -278,27 +278,29 @@ export function ContainersManager({
                       {meta.textNotes || '—'}
                     </td>
                     {canWrite && isOpen && (
-                      <td className="py-2 px-3 text-end space-x-1 rtl:space-x-reverse">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          className="size-6 text-muted-foreground hover:text-foreground"
-                          onClick={() => openEdit(c)}
-                          title={tCommon('edit')}
-                        >
-                          <Edit2 className="size-3" />
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          className="size-6 text-muted-foreground hover:text-destructive"
-                          onClick={() => setDeletingId(c.id)}
-                          title={tCommon('delete')}
-                        >
-                          <Trash2 className="size-3" />
-                        </Button>
+                      <td className="py-2 px-3">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-6 text-muted-foreground hover:text-foreground"
+                            onClick={() => openEdit(c)}
+                            title={tCommon('edit')}
+                          >
+                            <Edit2 className="size-3" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-6 text-muted-foreground hover:text-destructive"
+                            onClick={() => setDeletingId(c.id)}
+                            title={tCommon('delete')}
+                          >
+                            <Trash2 className="size-3" />
+                          </Button>
+                        </div>
                       </td>
                     )}
                   </tr>

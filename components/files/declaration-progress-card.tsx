@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, Check, CircleDot } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +56,7 @@ export function DeclarationProgressCard({
   onOpenLodge,
 }: DeclarationProgressCardProps) {
   const t = useTranslations('declaration');
+  const lodgeDisabledReasonId = React.useId();
   const currentStepIdx = DECLARATION_STEPS.indexOf(declStatus);
 
   return (
@@ -178,29 +180,35 @@ export function DeclarationProgressCard({
             )}
 
             {declStatus === 'ready_to_lodge' && maySeeLodge && (
-              <>
-                <div title={!canSign ? t('tooltips.cannotSign') : undefined}>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-3">
                   <Button
                     type="button"
                     disabled={actionLoading || !canLodge}
+                    aria-describedby={!canSign ? lodgeDisabledReasonId : undefined}
                     onClick={onOpenLodge}
                     className="font-medium"
                   >
                     {t('actions.markLodged')}
                   </Button>
-                </div>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={actionLoading || !canStartOrPrepare}
-                  onClick={onStartDeclaration}
-                  className="text-xs gap-1.5"
-                >
-                  <ArrowLeft className="size-3.5" />
-                  {actionLoading ? '...' : t('actions.backToPreparation')}
-                </Button>
-              </>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={actionLoading || !canStartOrPrepare}
+                    onClick={onStartDeclaration}
+                    className="text-xs gap-1.5"
+                  >
+                    <ArrowLeft className="size-3.5" />
+                    {actionLoading ? '...' : t('actions.backToPreparation')}
+                  </Button>
+                </div>
+                {!canSign && (
+                  <p id={lodgeDisabledReasonId} className="text-xs text-muted-foreground">
+                    {t('tooltips.cannotSign')}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         )}

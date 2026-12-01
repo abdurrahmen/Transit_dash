@@ -13,11 +13,9 @@ export function useErrorMessage() {
     if (!errorKey) return t('errors.generic');
 
     try {
-      // Check if key exists in translations
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      if (t.has(errorKey as any)) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return t(errorKey as any);
+      const key = errorKey as Parameters<typeof t.has>[0];
+      if (t.has(key)) {
+        return t(key);
       }
     } catch {
       // Fall through to fallback

@@ -73,7 +73,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <NextIntlClientProvider messages={messages} locale={locale}>
               <NavigationProgress />
               {children}
-              <Toaster position="top-center" richColors />
+              <Toaster
+                position={locale === 'ar' ? 'bottom-left' : 'bottom-right'}
+                visibleToasts={3}
+                richColors
+              />
             </NextIntlClientProvider>
           </DirectionProvider>
         </ThemeProvider>
