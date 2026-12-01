@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { AlertTriangle, ChevronRight } from 'lucide-react';
 import { getContext, can } from '@/lib/auth/context';
 import { createClient } from '@/lib/supabase/server';
@@ -49,7 +50,7 @@ export default async function TeamPage({ searchParams }: TeamPageProps) {
   }
 
   const cookieStore = await cookies();
-  const locale = (cookieStore.get('locale')?.value === 'ar' ? 'ar' : 'fr') as 'fr' | 'ar';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
 
   const t = await getTranslations('team');
   const supabase = await createClient();

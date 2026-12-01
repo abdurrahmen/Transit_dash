@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { ChevronRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { can } from '@/lib/auth/context';
+import { resolveLocale, type Locale } from '@/lib/i18n/locale';
 import { LanguageSwitch } from './language-switch';
 import { ThemeMenu } from './theme-menu';
 import { UserMenu } from './user-menu';
@@ -60,10 +61,10 @@ export async function Topbar({ mobileMenu, context }: TopbarProps = {}) {
     pathname = '/dashboard';
   }
 
-  let locale = 'fr' as 'fr' | 'ar';
+  let locale: Locale = 'fr';
   try {
     const cookieStore = await cookies();
-    locale = (cookieStore.get('locale')?.value || 'fr') as 'fr' | 'ar';
+    locale = resolveLocale(cookieStore.get('locale')?.value);
   } catch {
     locale = 'fr';
   }

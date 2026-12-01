@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { getContext } from '@/lib/auth/context';
@@ -27,7 +28,7 @@ export default async function NotificationsPage(props: NotificationsPageProps) {
   }
 
   const cookieStore = await cookies();
-  const locale = (cookieStore.get('locale')?.value || 'fr') as 'fr' | 'ar';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
 
   const params = await props.searchParams;
   const activeTab = params.tab === 'unread' ? 'unread' : 'all';

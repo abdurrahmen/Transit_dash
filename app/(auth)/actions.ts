@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, registerSchema, forgotPasswordSchema, resetPasswordSchema } from '@/lib/validation/auth';
 import { safeNextPath } from '@/lib/validation/url';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { getErrorMessageKey } from '@/lib/errors';
 import { redirect } from 'next/navigation';
 
@@ -39,7 +40,7 @@ export async function signUpAction(formData: FormData): Promise<ActionState<{ em
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
   const phone = formData.get('phone') as string;
-  const locale = (formData.get('locale') as 'fr' | 'ar') || 'fr';
+  const locale = resolveLocale(formData.get('locale'));
 
   const parsed = registerSchema.safeParse({ full_name, email, password, phone, locale });
   if (!parsed.success) {

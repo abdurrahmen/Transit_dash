@@ -3,6 +3,7 @@ import { Logo } from '@/components/ui/logo';
 import { LanguageSwitch } from '@/components/layout/language-switch';
 import { ThemeMenu } from '@/components/layout/theme-menu';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 
 export default async function AuthLayout({
   children,
@@ -10,7 +11,7 @@ export default async function AuthLayout({
   children: React.ReactNode;
 }) {
   const cookieStore = await cookies();
-  const locale = cookieStore.get('locale')?.value || 'fr';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-muted/40 p-4 sm:p-6 lg:p-8">

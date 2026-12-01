@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { SidebarContent, type NavGroup } from './sidebar-content';
 import { SidebarDrawer } from './sidebar-drawer';
 import type { AppUserContext } from '@/lib/auth/types';
@@ -20,7 +21,7 @@ function hasPermission(context: AppUserContext | null | undefined, perm: Permiss
 async function getNavData(context?: AppUserContext | null) {
   const cookieStore = await cookies();
   const isCollapsed = cookieStore.get('sidebar-collapsed')?.value === 'true';
-  const locale = cookieStore.get('locale')?.value || 'fr';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
   const t = await getTranslations('nav');
 
   const groups: NavGroup[] = [];
