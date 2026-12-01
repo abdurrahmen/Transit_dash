@@ -17,7 +17,7 @@ import {
 import { ClientCombobox, ClientOption } from '@/components/ui/client-combobox';
 import { ALL_STAGES, StageKey } from './stage-rail';
 import type { AssigneeOption } from './file-header-actions';
-import { createFileAction, createClientInlineAction } from '@/app/(app)/files/actions';
+import { createFileAction, createClientInlineAction } from '@/app/(app)/files/actions/crud';
 
 interface ProductFamilyOption {
   id: string;

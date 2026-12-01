@@ -5,7 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Search, Filter, UserCheck, X, Download, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { exportFilesCsvAction } from '@/app/(app)/files/actions';
+import { exportFilesCsvAction } from '@/app/(app)/files/actions/export';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {

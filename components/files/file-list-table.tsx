@@ -15,7 +15,7 @@ import { calculateDaysLeft } from '@/lib/deadlines';
 import { cn } from '@/lib/utils';
 import type { Database } from '@/types/database';
 import type { AssigneeOption } from './file-header-actions';
-import { assignFilesAction } from '@/app/(app)/files/actions';
+import { assignFilesAction } from '@/app/(app)/files/actions/stage';
 
 export type FileListItem = Database['public']['Views']['file_list']['Row'];
 

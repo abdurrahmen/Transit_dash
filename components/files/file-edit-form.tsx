@@ -15,7 +15,7 @@ import {
   updateFileShipmentAction,
   updateFileBankAction,
   updateFileCustomsAction,
-} from '@/app/(app)/files/actions';
+} from '@/app/(app)/files/actions/crud';
 
 interface FileEditFormProps {
   file: ShippingFileDetail;
