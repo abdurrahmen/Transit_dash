@@ -157,7 +157,7 @@ export function LodgeDeclarationDialog({
                 if (error) setError(null);
               }}
               required
-              placeholder="Ex. 10203040/2026"
+              placeholder={t('declarationNoPlaceholder')}
               className="font-mono text-sm"
               autoFocus
             />

@@ -70,8 +70,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange={false}
         >
           <DirectionProvider dir={dir}>
-            <NavigationProgress />
             <NextIntlClientProvider messages={messages} locale={locale}>
+              <NavigationProgress />
               {children}
               <Toaster position="top-center" richColors />
             </NextIntlClientProvider>

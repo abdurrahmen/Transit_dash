@@ -73,14 +73,14 @@ export function FileListToolbar({
 
       const res = await exportFilesCsvAction(filters);
       if (!res.success || !res.csv) {
-        toast.error(res.error || 'Erreur lors de l’export');
+        toast.error(res.error || t('exportError'));
         return;
       }
 
       if (res.isTruncated) {
-        toast.warning('Export limité aux 5 000 premiers dossiers.');
+        toast.warning(t('exportTruncated'));
       } else {
-        toast.success('Export terminé avec succès.');
+        toast.success(t('exportSuccess'));
       }
 
       const blob = new Blob([res.csv], { type: 'text/csv;charset=utf-8;' });
@@ -93,7 +93,7 @@ export function FileListToolbar({
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch {
-      toast.error('Erreur inattendue lors de l’export');
+      toast.error(t('exportUnexpectedError'));
     } finally {
       setExporting(false);
     }

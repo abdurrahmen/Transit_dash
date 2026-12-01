@@ -700,7 +700,8 @@ export async function exportFilesCsvAction(filters: FileFilters = {}) {
   const context = await getContext();
 
   if (!can(context, 'files.read_all')) {
-    return { success: false, error: 'Accès refusé' };
+    const tErrors = await getTranslations('errors');
+    return { success: false, error: tErrors('unauthorized') };
   }
 
   const supabase = await createClient();

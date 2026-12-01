@@ -190,7 +190,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
                 type="text"
                 required
                 defaultValue={delegateToEdit?.customs_reference || ''}
-                placeholder="Ex: DGD-2026-42"
+                placeholder={t('referencePlaceholder')}
                 disabled={isPending}
               />
             </div>
@@ -211,7 +211,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
 
           <div className="space-y-2">
             <Label htmlFor="notes" className="text-xs font-semibold">
-              Observations (facultatif)
+              {t('notesLabel')}
             </Label>
             <Input
               id="notes"

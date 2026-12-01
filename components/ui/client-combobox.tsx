@@ -227,7 +227,7 @@ export function ClientCombobox({
                   value={newClientName}
                   onChange={(e) => setNewClientName(e.target.value)}
                   required
-                  placeholder="SARL Importation..."
+                  placeholder={t('clientNamePlaceholder')}
                   autoFocus
                 />
               </div>

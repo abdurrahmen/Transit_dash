@@ -50,6 +50,7 @@ export function ContactsManager({
   canWrite,
 }: ContactsManagerProps) {
   const t = useTranslations('clients.contacts');
+  const tCommon = useTranslations('common');
   const tErr = useErrorMessage();
   const [isPending, startTransition] = useTransition();
 
@@ -151,7 +152,7 @@ export function ContactsManager({
                 <TableHead>{t('phone')}</TableHead>
                 <TableHead>{t('email')}</TableHead>
                 <TableHead>{t('notes')}</TableHead>
-                {canWrite && <TableHead className="text-end">Actions</TableHead>}
+                {canWrite && <TableHead className="text-end">{tCommon('actionsColumn')}</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -231,7 +232,7 @@ export function ContactsManager({
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Ex: Karim Benali"
+                  placeholder={t('namePlaceholder')}
                 />
               </div>
 
@@ -241,7 +242,7 @@ export function ContactsManager({
                   id="contact-job"
                   value={jobTitle}
                   onChange={(e) => setJobTitle(e.target.value)}
-                  placeholder="Ex: Responsable Import / DG"
+                  placeholder={t('rolePlaceholder')}
                 />
               </div>
 
@@ -261,7 +262,7 @@ export function ContactsManager({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="k.benali@client.dz"
+                  placeholder={t('emailPlaceholder')}
                 />
               </div>
 
@@ -282,7 +283,7 @@ export function ContactsManager({
                   id="contact-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ligne directe, disponibilité..."
+                  placeholder={t('notesPlaceholder')}
                 />
               </div>
             </div>

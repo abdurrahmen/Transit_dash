@@ -323,7 +323,7 @@ export function DutyCalculator({
                   </Label>
                   <Select value={currency} onValueChange={handleCurrencyChange}>
                     <SelectTrigger id="currency" className="text-xs font-mono">
-                      <SelectValue placeholder="EUR" />
+                      <SelectValue placeholder={t('currencyPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
                       {CUSTOMS_CURRENCIES.map((c) => (

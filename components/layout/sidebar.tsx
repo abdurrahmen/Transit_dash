@@ -83,6 +83,7 @@ async function getNavData(context?: AppUserContext | null) {
  */
 export async function Sidebar({ context }: SidebarProps = {}) {
   const { isCollapsed, locale, navigationGroups, firmName, user } = await getNavData(context);
+  const tA11y = await getTranslations('a11y');
 
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
@@ -94,7 +95,7 @@ export async function Sidebar({ context }: SidebarProps = {}) {
         width: isCollapsed ? '64px' : '248px',
         direction: dir,
       }}
-      aria-label="Main navigation"
+      aria-label={tA11y('mainNav')}
     >
       <SidebarContent
         isCollapsed={isCollapsed}

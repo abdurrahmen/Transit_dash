@@ -69,6 +69,7 @@ export function FamiliesEditor({
   const t = useTranslations('checklists.families');
   const tDocTypes = useTranslations('checklists.documentTypes');
   const tChecklists = useTranslations('checklists');
+  const tCommon = useTranslations('common');
   const tErr = useErrorMessage();
   const [isPending, startTransition] = useTransition();
 
@@ -290,7 +291,7 @@ export function FamiliesEditor({
                       id="family-desc"
                       value={editDesc}
                       onChange={(e) => setEditDesc(e.target.value)}
-                      placeholder="Usage ou spécificités..."
+                      placeholder={t('descriptionPlaceholder')}
                     />
                   </div>
                 </div>
@@ -319,7 +320,7 @@ export function FamiliesEditor({
                       <TableHeader>
                         <TableRow>
                           <TableHead>{tDocTypes('name')}</TableHead>
-                          <TableHead className="text-end">Exigence</TableHead>
+                          <TableHead className="text-end">{t('requirementColumn')}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -398,7 +399,7 @@ export function FamiliesEditor({
                       <TableHeader>
                         <TableRow>
                           <TableHead>{tDocTypes('name')}</TableHead>
-                          <TableHead className="text-end">Exigence</TableHead>
+                          <TableHead className="text-end">{t('requirementColumn')}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -500,7 +501,7 @@ export function FamiliesEditor({
                   required
                   value={newFamilyName}
                   onChange={(e) => setNewFamilyName(e.target.value)}
-                  placeholder="Ex: Matériel informatique"
+                  placeholder={t('namePlaceholder')}
                 />
               </div>
 
@@ -510,7 +511,7 @@ export function FamiliesEditor({
                   id="new-family-desc"
                   value={newFamilyDesc}
                   onChange={(e) => setNewFamilyDesc(e.target.value)}
-                  placeholder="Optionnel"
+                  placeholder={tCommon('optional')}
                 />
               </div>
             </div>

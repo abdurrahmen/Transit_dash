@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
                 type="email"
                 required
                 dir="ltr"
-                placeholder="declarant@transit.dz"
+                placeholder={t('emailPlaceholder')}
                 disabled={isPending}
               />
             </div>

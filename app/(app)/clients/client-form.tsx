@@ -167,7 +167,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ex: SARL Maghreb Import"
+              placeholder={t('namePlaceholder')}
             />
           </div>
 
@@ -193,7 +193,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-rc"
               value={tradeRegisterNo}
               onChange={(e) => setTradeRegisterNo(e.target.value)}
-              placeholder="Ex: 16/00-1234567B20"
+              placeholder={t('rcPlaceholder')}
             />
           </div>
 
@@ -203,7 +203,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-nif"
               value={nif}
               onChange={(e) => setNif(e.target.value.replace(/\D/g, ''))}
-              placeholder="15 chiffres"
+              placeholder={t('nifPlaceholder')}
               inputMode="numeric"
             />
           </div>
@@ -214,7 +214,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-nis"
               value={nis}
               onChange={(e) => setNis(e.target.value.replace(/\D/g, ''))}
-              placeholder="Chiffres uniquement"
+              placeholder={t('nisPlaceholder')}
               inputMode="numeric"
             />
           </div>
@@ -225,7 +225,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-tax-article"
               value={taxArticle}
               onChange={(e) => setTaxArticle(e.target.value)}
-              placeholder="Ex: 16012345678"
+              placeholder={t('artPlaceholder')}
             />
           </div>
         </CardContent>
@@ -243,7 +243,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-address"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              placeholder="Rue, zone industrielle..."
+              placeholder={t('addressPlaceholder')}
             />
           </div>
 
@@ -253,7 +253,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-city"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="Ex: Alger"
+              placeholder={t('cityPlaceholder')}
             />
           </div>
 
@@ -263,7 +263,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-wilaya"
               value={wilaya}
               onChange={(e) => setWilaya(e.target.value)}
-              placeholder="Ex: 16 - Alger"
+              placeholder={t('wilayaPlaceholder')}
             />
           </div>
         </CardContent>
@@ -291,7 +291,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="contact@client.dz"
+              placeholder={t('emailPlaceholder')}
             />
           </div>
 
@@ -301,7 +301,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               id="client-bank"
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
-              placeholder="Ex: BNA, BEA, CPA..."
+              placeholder={t('bankPlaceholder')}
             />
           </div>
         </CardContent>
@@ -321,7 +321,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
               className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Instructions particulières, contact transitaire habituel..."
+              placeholder={t('notesPlaceholder')}
             />
           </div>
         </CardContent>

@@ -638,7 +638,7 @@ export function DeboursManager({
                   value={receiptNo}
                   onChange={(e) => setReceiptNo(e.target.value)}
                   className="font-mono text-xs"
-                  placeholder="QUIT-..."
+                  placeholder={t('receiptNoPlaceholder')}
                 />
               </div>
             </div>

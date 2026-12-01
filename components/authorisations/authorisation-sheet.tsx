@@ -474,7 +474,7 @@ function AuthorisationSheetForm({
                 id="auth-ref"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
-                placeholder="Ex. MIN-2026/042"
+                placeholder={t('sheet.referencePlaceholder')}
                 className="h-9 text-xs font-mono"
                 disabled={!canWrite}
               />
@@ -488,7 +488,7 @@ function AuthorisationSheetForm({
                 id="auth-body"
                 value={issuingBody}
                 onChange={(e) => setIssuingBody(e.target.value)}
-                placeholder="Ex. Ministère du Commerce"
+                placeholder={t('sheet.authorityPlaceholder')}
                 className="h-9 text-xs"
                 disabled={!canWrite}
               />

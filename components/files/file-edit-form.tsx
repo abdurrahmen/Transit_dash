@@ -228,7 +228,7 @@ export function FileEditForm({ file }: FileEditFormProps) {
               id="incoterm"
               value={incoterm}
               onChange={(e) => setIncoterm(e.target.value.toUpperCase())}
-              placeholder="FOB, CIF..."
+              placeholder={t('incotermPlaceholder')}
               className="font-mono text-sm uppercase"
             />
           </div>
@@ -307,7 +307,7 @@ export function FileEditForm({ file }: FileEditFormProps) {
               value={invoiceCurrency}
               onChange={(e) => setInvoiceCurrency(e.target.value.toUpperCase())}
               maxLength={3}
-              placeholder="DZD, EUR, USD"
+              placeholder={t('currencyPlaceholder')}
               className="font-mono text-sm uppercase"
             />
           </div>

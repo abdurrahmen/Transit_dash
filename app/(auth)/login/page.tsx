@@ -75,7 +75,7 @@ export default function LoginPage() {
               autoComplete="email"
               required
               dir="ltr"
-              placeholder="declarant@transit.dz"
+              placeholder={t('emailPlaceholder')}
               disabled={isPending}
             />
           </div>

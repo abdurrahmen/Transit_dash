@@ -16,6 +16,7 @@ const forbidden: [string, RegExp][] = [
   ['role name in code', /['"](?:owner|chef_declarant|declarant|documentation_clerk|port_agent|accountant)['"]/],
   ['service-role key or getSession', /service_role|SERVICE_ROLE|auth\.getSession\(/],
   ['select star', /\.select\(\s*['"]\*['"]/],
+  ['hard-coded JSX prop text', /\b(?:placeholder|aria-label|title|alt)=(?:"[^"]*\p{L}[^"]*"|'[^']*\p{L}[^']*')/u],
 ];
 
 function getAllFiles(dir: string, fileList: string[] = []): string[] {

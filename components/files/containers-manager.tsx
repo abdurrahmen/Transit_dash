@@ -332,7 +332,7 @@ export function ContainersManager({
                 value={containerNo}
                 onChange={(e) => setContainerNo(e.target.value.toUpperCase())}
                 required
-                placeholder="MSCU1234567"
+                placeholder={t('containerNoPlaceholder')}
                 className="font-mono text-sm uppercase"
                 autoFocus
               />
@@ -367,7 +367,7 @@ export function ContainersManager({
                   id="seal-no"
                   value={sealNo}
                   onChange={(e) => setSealNo(e.target.value)}
-                  placeholder="SL-9988..."
+                  placeholder={t('sealNoPlaceholder')}
                   className="font-mono text-sm"
                 />
               </div>

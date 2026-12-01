@@ -80,7 +80,7 @@ export default function RegisterPage() {
               name="full_name"
               type="text"
               required
-              placeholder="Karim Benali"
+              placeholder={t('fullNamePlaceholder')}
               disabled={isPending}
             />
           </div>
@@ -93,7 +93,7 @@ export default function RegisterPage() {
               type="email"
               required
               dir="ltr"
-              placeholder="karim@transit.dz"
+              placeholder={t('emailPlaceholder')}
               disabled={isPending}
             />
           </div>

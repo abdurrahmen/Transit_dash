@@ -222,7 +222,7 @@ export function FileCreateForm({
             id="client-ref"
             value={clientReference}
             onChange={(e) => setClientReference(e.target.value)}
-            placeholder="REF-CLIENT-..."
+            placeholder={t('clientReferencePlaceholder')}
             className="text-sm font-mono"
           />
         </div>

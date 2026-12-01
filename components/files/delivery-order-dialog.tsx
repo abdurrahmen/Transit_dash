@@ -94,7 +94,7 @@ export function DeliveryOrderDialog({
               value={number}
               onChange={(e) => setNumber(e.target.value)}
               required
-              placeholder="BAD-2026-..."
+              placeholder={t('numberPlaceholder')}
               className="font-mono text-sm"
               autoFocus
             />

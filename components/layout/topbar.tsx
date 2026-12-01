@@ -27,6 +27,7 @@ export async function Topbar({ mobileMenu, context }: TopbarProps = {}) {
   }
 
   const tSearch = await getTranslations('search');
+  const tA11y = await getTranslations('a11y');
 
   const user = context?.profile
     ? {
@@ -75,7 +76,7 @@ export async function Topbar({ mobileMenu, context }: TopbarProps = {}) {
   return (
     <header
       className="flex h-14 items-center justify-between border-b border-border bg-card px-4"
-      aria-label="Application topbar"
+      aria-label={tA11y('topbar')}
     >
       {/* Start: Mobile drawer trigger + Breadcrumb Navigation */}
       <div className="flex items-center gap-2">

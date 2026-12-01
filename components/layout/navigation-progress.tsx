@@ -2,8 +2,10 @@
 
 import * as React from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 function NavigationProgressBar() {
+  const tA11y = useTranslations('a11y');
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isNavigating, setIsNavigating] = React.useState(false);
@@ -107,7 +109,7 @@ function NavigationProgressBar() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}
-      aria-label="Loading page"
+      aria-label={tA11y('loadingPage')}
       className="fixed inset-x-0 top-0 z-[9999] h-[3px] pointer-events-none bg-transparent"
     >
       <div

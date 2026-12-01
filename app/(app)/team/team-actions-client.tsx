@@ -113,6 +113,7 @@ export function MarkNotifiedButton({
     notes?: string | null;
   };
 }) {
+  const t = useTranslations('team');
   const tCommon = useTranslations('common');
   const getErrorMessage = useErrorMessage();
   const [isPending, startTransition] = useTransition();
@@ -147,7 +148,7 @@ export function MarkNotifiedButton({
       className="text-xs flex items-center gap-1.5"
     >
       <CheckCircle2 className="size-3.5 text-success" />
-      <span>Douane notifiée</span>
+      <span>{t('markNotified')}</span>
     </Button>
   );
 }

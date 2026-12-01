@@ -35,11 +35,12 @@ export function StageRail({
   canChangeStage = false,
 }: StageRailProps) {
   const t = useTranslations('files.stages');
+  const tA11y = useTranslations('a11y');
 
   const currentIndex = ALL_STAGES.indexOf(currentStage);
 
   return (
-    <nav aria-label="Progression du dossier" className="w-full overflow-x-auto py-2">
+    <nav aria-label={tA11y('fileProgress')} className="w-full overflow-x-auto py-2">
       <ol className="flex items-center min-w-[760px] justify-between relative gap-1 px-2">
         {ALL_STAGES.map((stage, idx) => {
           const isCompleted = idx < currentIndex;

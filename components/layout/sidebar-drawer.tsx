@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useTranslations } from 'next-intl';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -23,6 +24,7 @@ interface SidebarDrawerProps {
 }
 
 export function SidebarDrawer({ children }: SidebarDrawerProps) {
+  const tA11y = useTranslations('a11y');
   const [open, setOpen] = React.useState(false);
   const direction = useDirection();
   
@@ -36,7 +38,7 @@ export function SidebarDrawer({ children }: SidebarDrawerProps) {
           variant="ghost"
           size="icon"
           className="lg:hidden"
-          aria-label="Open navigation menu"
+          aria-label={tA11y('openMenu')}
         >
           <Menu className="size-5" />
         </Button>
