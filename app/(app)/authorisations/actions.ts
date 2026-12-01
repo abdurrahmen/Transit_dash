@@ -4,28 +4,26 @@ import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { getContext, can } from '@/lib/auth/context';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import {
   authorisationFormSchema,
   AuthorisationFormInput,
 } from '@/lib/validation/authorisations';
 import { todayDz } from '@/lib/format';
 
-export async function createAuthorisationAction(input: AuthorisationFormInput) {
+export async function createAuthorisationAction(
+  input: AuthorisationFormInput,
+): Promise<ActionResult<{ id: string }>> {
   const t = await getTranslations();
   const context = await getContext();
 
   if (!context || !can(context, 'authorisations.write') || !context.firm?.id) {
-    return { success: false, error: t('errors.unauthorized') };
+    return { ok: false, error: t('errors.unauthorized') };
   }
 
   const parsed = authorisationFormSchema.safeParse(input);
   if (!parsed.success) {
-    return {
-      success: false,
-      error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -50,7 +48,7 @@ export async function createAuthorisationAction(input: AuthorisationFormInput) {
     .single();
 
   if (error) {
-    return { success: false, error: t(getErrorMessageKey(error)) };
+    return { ok: false, error: t(getErrorMessageKey(error)) };
   }
 
   revalidatePath('/authorisations');
@@ -59,28 +57,24 @@ export async function createAuthorisationAction(input: AuthorisationFormInput) {
   }
   revalidatePath(`/clients/${parsed.data.clientId}`);
 
-  return { success: true, data: { id: data.id } };
+  return { ok: true, data: { id: data.id } };
 }
 
 export async function updateAuthorisationAction(
   id: string,
   input: AuthorisationFormInput,
-  contextPath?: string
-) {
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const context = await getContext();
 
   if (!context || !can(context, 'authorisations.write') || !context.firm?.id) {
-    return { success: false, error: t('errors.unauthorized') };
+    return { ok: false, error: t('errors.unauthorized') };
   }
 
   const parsed = authorisationFormSchema.safeParse(input);
   if (!parsed.success) {
-    return {
-      success: false,
-      error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -104,7 +98,7 @@ export async function updateAuthorisationAction(
     .eq('firm_id', context.firm.id);
 
   if (error) {
-    return { success: false, error: t(getErrorMessageKey(error)) };
+    return { ok: false, error: t(getErrorMessageKey(error)) };
   }
 
   revalidatePath('/authorisations');
@@ -116,15 +110,18 @@ export async function updateAuthorisationAction(
     revalidatePath(contextPath);
   }
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function deleteAuthorisationAction(id: string, contextPath?: string) {
+export async function deleteAuthorisationAction(
+  id: string,
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const context = await getContext();
 
   if (!context || !can(context, 'authorisations.write') || !context.firm?.id) {
-    return { success: false, error: t('errors.unauthorized') };
+    return { ok: false, error: t('errors.unauthorized') };
   }
 
   const supabase = await createClient();
@@ -135,7 +132,7 @@ export async function deleteAuthorisationAction(id: string, contextPath?: string
     .eq('firm_id', context.firm.id);
 
   if (error) {
-    return { success: false, error: t(getErrorMessageKey(error)) };
+    return { ok: false, error: t(getErrorMessageKey(error)) };
   }
 
   revalidatePath('/authorisations');
@@ -143,15 +140,18 @@ export async function deleteAuthorisationAction(id: string, contextPath?: string
     revalidatePath(contextPath);
   }
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function markAuthorisationRequestedAction(id: string, contextPath?: string) {
+export async function markAuthorisationRequestedAction(
+  id: string,
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const context = await getContext();
 
   if (!context || !can(context, 'authorisations.write') || !context.firm?.id) {
-    return { success: false, error: t('errors.unauthorized') };
+    return { ok: false, error: t('errors.unauthorized') };
   }
 
   const today = todayDz();
@@ -167,7 +167,7 @@ export async function markAuthorisationRequestedAction(id: string, contextPath?:
     .eq('firm_id', context.firm.id);
 
   if (error) {
-    return { success: false, error: t(getErrorMessageKey(error)) };
+    return { ok: false, error: t(getErrorMessageKey(error)) };
   }
 
   revalidatePath('/authorisations');
@@ -175,15 +175,18 @@ export async function markAuthorisationRequestedAction(id: string, contextPath?:
     revalidatePath(contextPath);
   }
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function markAuthorisationSingleWindowAction(id: string, contextPath?: string) {
+export async function markAuthorisationSingleWindowAction(
+  id: string,
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const context = await getContext();
 
   if (!context || !can(context, 'authorisations.write') || !context.firm?.id) {
-    return { success: false, error: t('errors.unauthorized') };
+    return { ok: false, error: t('errors.unauthorized') };
   }
 
   const today = todayDz();
@@ -198,7 +201,7 @@ export async function markAuthorisationSingleWindowAction(id: string, contextPat
     .eq('firm_id', context.firm.id);
 
   if (error) {
-    return { success: false, error: t(getErrorMessageKey(error)) };
+    return { ok: false, error: t(getErrorMessageKey(error)) };
   }
 
   revalidatePath('/authorisations');
@@ -206,5 +209,5 @@ export async function markAuthorisationSingleWindowAction(id: string, contextPat
     revalidatePath(contextPath);
   }
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }

@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { ActionResult } from '@/lib/errors';
 import { StatusBadge, type StatusVariant } from '@/components/ui/status-badge';
 import { AlertCircle } from 'lucide-react';
 
@@ -26,7 +27,7 @@ interface ConfirmIncompleteDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   unverifiedItems: UnverifiedItem[];
-  onConfirm: (reason: string) => Promise<{ success: boolean; error?: string }>;
+  onConfirm: (reason: string) => Promise<ActionResult>;
 }
 
 export function ConfirmIncompleteDialog({
@@ -69,9 +70,9 @@ export function ConfirmIncompleteDialog({
     setError(null);
     try {
       const res = await onConfirm(cleanReason);
-      if (res.success) {
+      if (res.ok) {
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

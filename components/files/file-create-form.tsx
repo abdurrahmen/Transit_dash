@@ -62,13 +62,12 @@ export function FileCreateForm({
   const [error, setError] = React.useState<string | null>(null);
 
   const handleCreateClient = async (name: string, nif?: string) => {
-    const created = await createClientInlineAction(name, nif);
-    if (created) {
-      setClientList((prev) => [created, ...prev]);
-      setClientId(created.id);
-      return created;
+    const res = await createClientInlineAction(name, nif);
+    if (res.ok) {
+      setClientList((prev) => [res.data, ...prev]);
+      setClientId(res.data.id);
     }
-    return null;
+    return res;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -98,13 +97,13 @@ export function FileCreateForm({
         clientReference: clientReference.trim() || null,
       });
 
-      if (res.success && res.file) {
-        router.push(`/files/${res.file.id}`);
-      } else if (res.error) {
+      if (res.ok) {
+        router.push(`/files/${res.data.id}`);
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de la création');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }

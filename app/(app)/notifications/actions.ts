@@ -3,13 +3,15 @@
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { getTranslations } from 'next-intl/server';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 
 /**
  * Server action to mark notifications as read.
  * If id is omitted or null, marks all caller's notifications as read.
  */
-export async function markNotificationsReadAction(id?: string | null) {
+export async function markNotificationsReadAction(
+  id?: string | null,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
 
@@ -19,10 +21,10 @@ export async function markNotificationsReadAction(id?: string | null) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath('/notifications');
   revalidatePath('/dashboard');
-  return { success: true };
+  return { ok: true, data: undefined };
 }

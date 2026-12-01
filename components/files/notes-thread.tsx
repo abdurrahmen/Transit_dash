@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { formatRelativeTime } from '@/lib/format';
+import type { ActionResult } from '@/lib/errors';
 
 export interface FileNoteItem {
   id: string;
@@ -20,7 +21,7 @@ interface NotesThreadProps {
   notes: FileNoteItem[];
   canWrite: boolean;
   isOpen: boolean;
-  onAddNote: (body: string) => Promise<{ success: boolean; error?: string }>;
+  onAddNote: (body: string) => Promise<ActionResult>;
 }
 
 export function NotesThread({
@@ -45,9 +46,9 @@ export function NotesThread({
     setError(null);
     try {
       const res = await onAddNote(body.trim());
-      if (res.success) {
+      if (res.ok) {
         setBody('');
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

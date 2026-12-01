@@ -2,11 +2,10 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { inviteMemberSchema, updateRolesSchema, upsertDelegateSchema } from '@/lib/validation/team';
-import { getErrorMessageKey } from '@/lib/errors';
-import type { ActionState } from '@/app/(auth)/actions';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
-export async function createInviteAction(formData: FormData): Promise<ActionState<{ id: string; token: string }>> {
+export async function createInviteAction(formData: FormData): Promise<ActionResult<{ id: string; token: string }>> {
   const role_keys = formData.getAll('role_keys') as string[];
   const email = formData.get('email') as string;
   const expires_in_days = parseInt(formData.get('expires_in_days') as string, 10) || 7;
@@ -31,7 +30,7 @@ export async function createInviteAction(formData: FormData): Promise<ActionStat
   return { ok: true, data: data as unknown as { id: string; token: string } };
 }
 
-export async function revokeInviteAction(invitationId: string): Promise<ActionState<void>> {
+export async function revokeInviteAction(invitationId: string): Promise<ActionResult<void>> {
   const supabase = await createClient();
   const { error } = await supabase.rpc('revoke_invitation', { p_invitation_id: invitationId });
 
@@ -46,7 +45,7 @@ export async function revokeInviteAction(invitationId: string): Promise<ActionSt
 export async function setMemberRolesAction(
   membershipId: string,
   roleKeys: string[]
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const parsed = updateRolesSchema.safeParse({ role_keys: roleKeys });
   if (!parsed.success) {
     return { ok: false, error: parsed.error.issues[0]?.message || 'validation.roles_required' };
@@ -67,7 +66,7 @@ export async function setMemberRolesAction(
   return { ok: true, data: undefined };
 }
 
-export async function deactivateMemberAction(membershipId: string): Promise<ActionState<void>> {
+export async function deactivateMemberAction(membershipId: string): Promise<ActionResult<void>> {
   const supabase = await createClient();
   const { error } = await supabase.rpc('deactivate_member', { p_membership_id: membershipId });
 
@@ -80,7 +79,7 @@ export async function deactivateMemberAction(membershipId: string): Promise<Acti
   return { ok: true, data: undefined };
 }
 
-export async function reactivateMemberAction(membershipId: string): Promise<ActionState<void>> {
+export async function reactivateMemberAction(membershipId: string): Promise<ActionResult<void>> {
   const supabase = await createClient();
   const { error } = await supabase.rpc('reactivate_member', { p_membership_id: membershipId });
 
@@ -93,7 +92,7 @@ export async function reactivateMemberAction(membershipId: string): Promise<Acti
   return { ok: true, data: undefined };
 }
 
-export async function upsertDelegateAction(formData: FormData): Promise<ActionState<{ id: string }>> {
+export async function upsertDelegateAction(formData: FormData): Promise<ActionResult<{ id: string }>> {
   const membership_id = formData.get('membership_id') as string;
   const kind = formData.get('kind') as 'licence_holder' | 'delegate';
   const tasks = formData.getAll('tasks') as ('sign_declarations' | 'present_goods' | 'other_formalities')[];
@@ -141,7 +140,7 @@ export async function upsertDelegateAction(formData: FormData): Promise<ActionSt
 export async function cancelDelegateAction(
   delegateId: string,
   cancelledOn?: string
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const supabase = await createClient();
   const { error } = await supabase.rpc('cancel_delegate', {
     p_delegate_id: delegateId,

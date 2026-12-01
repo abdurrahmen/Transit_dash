@@ -84,6 +84,7 @@ export function DeclarationTab({
 }: DeclarationTabProps) {
   const t = useTranslations('declaration');
   const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
   const tExport = useTranslations('customsExport');
 
   const isOpen = file.status === 'open';
@@ -133,7 +134,7 @@ export function DeclarationTab({
     setActionLoading(true);
     try {
       const res = await startDeclarationAction(file.id);
-      if (!res.success && res.error) {
+      if (!res.ok) {
         toast.error(res.error);
       }
     } catch (err: unknown) {
@@ -149,10 +150,10 @@ export function DeclarationTab({
     setActionLoading(true);
     try {
       const res = await markReadyToLodgeAction(file.id, false);
-      if (!res.success) {
-        if (res.code === 'checklist_incomplete') {
+      if (!res.ok) {
+        if (res.error === tErrors('rpc.checklist_incomplete')) {
           setIncompleteOpen(true);
-        } else if (res.error) {
+        } else {
           toast.error(res.error);
         }
       } else {
@@ -168,7 +169,7 @@ export function DeclarationTab({
   // Step 2b: Confirm incomplete checklist and mark ready anyway
   const handleConfirmIncomplete = async (reason: string) => {
     const res = await markReadyToLodgeAction(file.id, true, reason);
-    if (res.success) {
+    if (res.ok) {
       toast.success(t('toasts.readyToLodgeSuccess'));
     }
     return res;
@@ -691,9 +692,9 @@ function DeclarationNotesCard({
     setNotesLoading(true);
     try {
       const res = await updateDeclarationNotesAction(fileId, { notes });
-      if (res.success) {
+      if (res.ok) {
         toast.success(tCommon('success'));
-      } else if (res.error) {
+      } else {
         toast.error(res.error);
       }
     } catch (err: unknown) {

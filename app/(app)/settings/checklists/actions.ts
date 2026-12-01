@@ -12,13 +12,12 @@ import {
   type UpdateDocumentTypeInput,
   type SetRequirementInput,
 } from '@/lib/validation/checklists';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
-import type { ActionState } from '@/app/(auth)/actions';
 
 export async function createProductFamilyAction(
   input: ProductFamilyInput,
-): Promise<ActionState<{ id: string }>> {
+): Promise<ActionResult<{ id: string }>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -56,7 +55,7 @@ export async function createProductFamilyAction(
 export async function updateProductFamilyAction(
   id: string,
   input: ProductFamilyInput,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -92,7 +91,7 @@ export async function updateProductFamilyAction(
 
 export async function archiveProductFamilyAction(
   id: string,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -117,7 +116,7 @@ export async function archiveProductFamilyAction(
 
 export async function restoreProductFamilyAction(
   id: string,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -142,7 +141,7 @@ export async function restoreProductFamilyAction(
 
 export async function setRequirementAction(
   input: SetRequirementInput,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -187,7 +186,7 @@ export async function setRequirementAction(
 
 export async function createDocumentTypeAction(
   input: DocumentTypeInput,
-): Promise<ActionState<{ id: string }>> {
+): Promise<ActionResult<{ id: string }>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -236,7 +235,7 @@ export async function createDocumentTypeAction(
 
 export async function updateDocumentTypeAction(
   input: UpdateDocumentTypeInput,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -269,7 +268,7 @@ export async function updateDocumentTypeAction(
 
 export async function archiveDocumentTypeAction(
   id: string,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -294,7 +293,7 @@ export async function archiveDocumentTypeAction(
 
 export async function restoreDocumentTypeAction(
   id: string,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -320,7 +319,7 @@ export async function restoreDocumentTypeAction(
 export async function reorderDocumentTypeAction(
   id: string,
   direction: 'up' | 'down',
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'checklists.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };

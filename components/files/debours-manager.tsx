@@ -57,6 +57,7 @@ import {
   type DeboursCategoryKey,
 } from '@/lib/domain/debours';
 import { buildWhatsAppLink } from '@/lib/domain/whatsapp';
+import type { ActionResult } from '@/lib/errors';
 
 export interface DeboursManagerProps {
   fileId: string;
@@ -78,7 +79,7 @@ export interface DeboursManagerProps {
     paidOn?: string;
     status: 'pending' | 'paid' | 'reimbursed';
     notes?: string;
-  }) => Promise<{ success: boolean; error?: string }>;
+  }) => Promise<ActionResult>;
   onUpdate: (
     id: string,
     data: {
@@ -91,8 +92,8 @@ export interface DeboursManagerProps {
       status: 'pending' | 'paid' | 'reimbursed';
       notes?: string;
     }
-  ) => Promise<{ success: boolean; error?: string }>;
-  onDelete: (id: string) => Promise<{ success: boolean; error?: string }>;
+  ) => Promise<ActionResult>;
+  onDelete: (id: string) => Promise<ActionResult>;
 }
 
 export function DeboursManager({
@@ -199,7 +200,7 @@ export function DeboursManager({
 
       if (editingItem) {
         const res = await onUpdate(editingItem.id, payload);
-        if (res.success) {
+        if (res.ok) {
           toast.success(t('updateSuccess'));
           setDialogOpen(false);
         } else {
@@ -207,7 +208,7 @@ export function DeboursManager({
         }
       } else {
         const res = await onAdd(payload);
-        if (res.success) {
+        if (res.ok) {
           toast.success(t('addSuccess'));
           setDialogOpen(false);
         } else {
@@ -224,7 +225,7 @@ export function DeboursManager({
     setLoading(true);
     try {
       const res = await onDelete(deleteId);
-      if (res.success) {
+      if (res.ok) {
         toast.success(t('deleteSuccess'));
       } else {
         toast.error(res.error || t('errorOccurred'));

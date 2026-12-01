@@ -3,22 +3,29 @@
 import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import {
   rejectDocumentSchema,
   uploadDocumentSchema,
   UploadDocumentInput,
 } from '@/lib/validation/documents';
 
-export async function registerDocumentVersionAction(input: UploadDocumentInput) {
+export async function registerDocumentVersionAction(
+  input: UploadDocumentInput,
+): Promise<
+  ActionResult<{
+    document_id: string;
+    version_id: string;
+    version_no: number;
+  }>
+> {
   const t = await getTranslations();
   const parsed = uploadDocumentSchema.safeParse(input);
 
   if (!parsed.success) {
     return {
-      success: false,
+      ok: false,
       error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
 
@@ -50,7 +57,7 @@ export async function registerDocumentVersionAction(input: UploadDocumentInput) 
 
   if (error) {
     return {
-      success: false,
+      ok: false,
       error: t(getErrorMessageKey(error)),
     };
   }
@@ -64,7 +71,7 @@ export async function registerDocumentVersionAction(input: UploadDocumentInput) 
   revalidatePath('/documents');
 
   return {
-    success: true,
+    ok: true,
     data: data as {
       document_id: string;
       version_id: string;
@@ -73,7 +80,10 @@ export async function registerDocumentVersionAction(input: UploadDocumentInput) 
   };
 }
 
-export async function verifyDocumentAction(versionId: string, contextPath?: string) {
+export async function verifyDocumentAction(
+  versionId: string,
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
 
@@ -83,7 +93,7 @@ export async function verifyDocumentAction(versionId: string, contextPath?: stri
 
   if (error) {
     return {
-      success: false,
+      ok: false,
       error: t(getErrorMessageKey(error)),
     };
   }
@@ -94,22 +104,21 @@ export async function verifyDocumentAction(versionId: string, contextPath?: stri
   revalidatePath('/documents');
   revalidatePath('/files');
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 export async function rejectDocumentAction(
   versionId: string,
   reason: string,
-  contextPath?: string
-) {
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = rejectDocumentSchema.safeParse({ versionId, reason });
 
   if (!parsed.success) {
     return {
-      success: false,
+      ok: false,
       error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
 
@@ -122,7 +131,7 @@ export async function rejectDocumentAction(
 
   if (error) {
     return {
-      success: false,
+      ok: false,
       error: t(getErrorMessageKey(error)),
     };
   }
@@ -133,10 +142,13 @@ export async function rejectDocumentAction(
   revalidatePath('/documents');
   revalidatePath('/files');
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function deleteDocumentAction(documentId: string, contextPath?: string) {
+export async function deleteDocumentAction(
+  documentId: string,
+  contextPath?: string,
+): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
 
@@ -146,7 +158,7 @@ export async function deleteDocumentAction(documentId: string, contextPath?: str
 
   if (error) {
     return {
-      success: false,
+      ok: false,
       error: t(getErrorMessageKey(error)),
     };
   }
@@ -157,5 +169,5 @@ export async function deleteDocumentAction(documentId: string, contextPath?: str
   revalidatePath('/documents');
   revalidatePath('/files');
 
-  return { success: true };
+  return { ok: true, data: undefined };
 }

@@ -113,8 +113,13 @@ export function CommandPalette({
     const timer = setTimeout(async () => {
       try {
         const res = await searchGlobalAction(query);
-        setFiles(res.files);
-        setClients(res.clients);
+        if (res.ok) {
+          setFiles(res.data.files);
+          setClients(res.data.clients);
+        } else {
+          setFiles([]);
+          setClients([]);
+        }
       } catch {
         setFiles([]);
         setClients([]);

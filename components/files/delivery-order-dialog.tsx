@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import type { ActionResult } from '@/lib/errors';
 import { todayDz } from '@/lib/format';
 
 interface DeliveryOrderDialogProps {
@@ -21,7 +22,7 @@ interface DeliveryOrderDialogProps {
   fileId: string;
   initialNumber?: string | null;
   initialDate?: string | null;
-  onSubmit: (number: string, receivedOn: string) => Promise<{ success: boolean; error?: string }>;
+  onSubmit: (number: string, receivedOn: string) => Promise<ActionResult>;
 }
 
 export function DeliveryOrderDialog({
@@ -58,9 +59,9 @@ export function DeliveryOrderDialog({
     setError(null);
     try {
       const res = await onSubmit(number.trim(), receivedOn);
-      if (res.success) {
+      if (res.ok) {
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

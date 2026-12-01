@@ -66,7 +66,7 @@ export function FileListTable({
 
   const handleBulkAssign = async (assigneeId: string) => {
     const res = await assignFilesAction(selectedIds, assigneeId);
-    if (res.success) {
+    if (res.ok) {
       setSelectedIds([]);
     }
     return res;

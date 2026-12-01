@@ -23,6 +23,7 @@ import {
 import { calculateDemurrageStatus } from '@/lib/deadlines';
 import { formatNumber, formatDate } from '@/lib/format';
 import type { Database } from '@/types/database';
+import type { ActionResult } from '@/lib/errors';
 
 export type ContainerRow = Database['public']['Tables']['file_containers']['Row'];
 
@@ -39,7 +40,7 @@ interface ContainersManagerProps {
     sealNo?: string;
     weightKg?: number;
     notes?: string;
-  }) => Promise<{ success: boolean; error?: string }>;
+  }) => Promise<ActionResult>;
   onUpdate: (
     id: string,
     data: {
@@ -49,8 +50,8 @@ interface ContainersManagerProps {
       weightKg?: number;
       notes?: string;
     }
-  ) => Promise<{ success: boolean; error?: string }>;
-  onDelete: (id: string) => Promise<{ success: boolean; error?: string }>;
+  ) => Promise<ActionResult>;
+  onDelete: (id: string) => Promise<ActionResult>;
 }
 
 export function ContainersManager({
@@ -149,9 +150,9 @@ export function ContainersManager({
         ? await onUpdate(editingContainer.id, payload)
         : await onAdd(payload);
 
-      if (res.success) {
+      if (res.ok) {
         setDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { ActionResult } from '@/lib/errors';
 import {
   Select,
   SelectContent,
@@ -72,9 +73,9 @@ interface FileHeaderActionsProps {
   onShareWhatsAppClick?: () => void;
   onCalculatorClick?: () => void;
   onExportCustomsClick?: () => void;
-  onAssignSubmit: (assigneeId: string) => Promise<{ success: boolean; error?: string }>;
-  onCloseSubmit: () => Promise<{ success: boolean; error?: string }>;
-  onCancelSubmit: (reason: string) => Promise<{ success: boolean; error?: string }>;
+  onAssignSubmit: (assigneeId: string) => Promise<ActionResult>;
+  onCloseSubmit: () => Promise<ActionResult>;
+  onCancelSubmit: (reason: string) => Promise<ActionResult>;
 }
 
 export function FileHeaderActions({
@@ -123,13 +124,13 @@ export function FileHeaderActions({
     setError(null);
     try {
       const res = await onAssignSubmit(selectedAssignee);
-      if (res.success) {
+      if (res.ok) {
         setAssignDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de la réattribution');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }
@@ -139,7 +140,7 @@ export function FileHeaderActions({
     setLoading(true);
     try {
       const res = await onCloseSubmit();
-      if (res.success) {
+      if (res.ok) {
         setCloseDialogOpen(false);
       }
     } finally {
@@ -155,13 +156,13 @@ export function FileHeaderActions({
     setError(null);
     try {
       const res = await onCancelSubmit(cancelReason.trim());
-      if (res.success) {
+      if (res.ok) {
         setCancelDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de l’annulation');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }

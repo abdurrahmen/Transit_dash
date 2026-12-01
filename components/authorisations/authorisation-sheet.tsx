@@ -285,11 +285,8 @@ function AuthorisationSheetForm({
 
     setSaving(false);
 
-    if (!res.success) {
+    if (!res.ok) {
       setError(res.error || tCommon('error'));
-      if ('fieldErrors' in res && res.fieldErrors) {
-        setFieldErrors(res.fieldErrors as Record<string, string[]>);
-      }
       return;
     }
 

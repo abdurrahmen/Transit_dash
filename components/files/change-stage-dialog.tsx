@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { ActionResult } from '@/lib/errors';
 import {
   Select,
   SelectContent,
@@ -30,7 +31,7 @@ interface ChangeStageDialogProps {
   onOpenChange: (open: boolean) => void;
   currentStage: StageKey;
   declarationStatus: Database['public']['Enums']['declaration_status'];
-  onSubmit: (toStage: StageKey, note?: string) => Promise<{ success: boolean; error?: string }>;
+  onSubmit: (toStage: StageKey, note?: string) => Promise<ActionResult>;
 }
 
 export function ChangeStageDialog({
@@ -92,9 +93,9 @@ export function ChangeStageDialog({
     setError(null);
     try {
       const res = await onSubmit(toStage, note.trim() || undefined);
-      if (res.success) {
+      if (res.ok) {
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

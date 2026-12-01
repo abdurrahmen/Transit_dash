@@ -131,7 +131,7 @@ export function FileDropzone({
         documentId: documentId || null,
       });
 
-      if (!res.success || !res.data) {
+      if (!res.ok) {
         setStagedFiles((prev) =>
           prev.map((it) =>
             it.id === item.id

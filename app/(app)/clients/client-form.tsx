@@ -20,7 +20,7 @@ import {
 import {
   createClientAction,
   updateClientAction,
-  type ClientActionState,
+  type ClientActionResult,
 } from './actions';
 import { LEGAL_FORMS, type LegalForm } from '@/lib/validation/client';
 import { useErrorMessage } from '@/lib/use-error-message';
@@ -79,7 +79,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
     setDuplicateId(null);
 
     startTransition(async () => {
-      let res: ClientActionState<unknown>;
+      let res: ClientActionResult<unknown>;
       if (initialData) {
         res = await updateClientAction({
           id: initialData.id,
@@ -118,7 +118,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
 
       if (!res.ok) {
         setFormError(res.error);
-        if (res.duplicateClientId) {
+        if ('duplicateClientId' in res && res.duplicateClientId) {
           setDuplicateId(res.duplicateClientId);
         }
       } else {

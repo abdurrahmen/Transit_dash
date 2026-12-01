@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { todayDz } from '@/lib/format';
 import { buildSearchPattern } from '@/lib/search';
 import type { Database } from '@/types/database';
@@ -25,16 +25,12 @@ import {
   deboursSchema,
 } from '@/lib/validation/files';
 
-export async function createFileAction(formData: unknown) {
+export async function createFileAction(formData: unknown): Promise<ActionResult<{ id: string; number: string }>> {
   const t = await getTranslations();
   const parsed = createFileSchema.safeParse(formData);
 
   if (!parsed.success) {
-    return {
-      success: false,
-      error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -49,23 +45,23 @@ export async function createFileAction(formData: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath('/files');
-  return { success: true, file: data as { id: string; number: string } };
+  return { ok: true, data: data as { id: string; number: string } };
 }
 
 export async function updateFileShipmentAction(
   fileId: string,
   currentUpdatedAt: string,
   data: unknown
-) {
+): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = updateFileShipmentSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -78,15 +74,11 @@ export async function updateFileShipmentAction(
     .single();
 
   if (fetchErr || !existing) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   if (existing.updated_at !== currentUpdatedAt) {
-    return {
-      success: false,
-      conflict: true,
-      error: t('files.errors.conflict'),
-    };
+    return { ok: false, error: t('files.errors.conflict') };
   }
 
   const { error } = await supabase
@@ -107,24 +99,24 @@ export async function updateFileShipmentAction(
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 export async function updateFileBankAction(
   fileId: string,
   currentUpdatedAt: string,
   data: unknown
-) {
+): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = updateFileBankSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -136,15 +128,11 @@ export async function updateFileBankAction(
     .single();
 
   if (fetchErr || !existing) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   if (existing.updated_at !== currentUpdatedAt) {
-    return {
-      success: false,
-      conflict: true,
-      error: t('files.errors.conflict'),
-    };
+    return { ok: false, error: t('files.errors.conflict') };
   }
 
   const { error } = await supabase
@@ -161,24 +149,24 @@ export async function updateFileBankAction(
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 export async function updateFileCustomsAction(
   fileId: string,
   currentUpdatedAt: string,
   data: unknown
-) {
+): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = updateFileCustomsSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -190,15 +178,11 @@ export async function updateFileCustomsAction(
     .single();
 
   if (fetchErr || !existing) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   if (existing.updated_at !== currentUpdatedAt) {
-    return {
-      success: false,
-      conflict: true,
-      error: t('files.errors.conflict'),
-    };
+    return { ok: false, error: t('files.errors.conflict') };
   }
 
   const { error } = await supabase
@@ -216,20 +200,20 @@ export async function updateFileCustomsAction(
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function changeStageAction(fileId: string, data: unknown) {
+export async function changeStageAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = changeStageSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -241,20 +225,20 @@ export async function changeStageAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function assignFilesAction(fileIds: string[], assigneeId?: string | null) {
+export async function assignFilesAction(fileIds: string[], assigneeId?: string | null): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = assignFilesSchema.safeParse({ fileIds, assignee: assigneeId });
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -265,22 +249,22 @@ export async function assignFilesAction(fileIds: string[], assigneeId?: string |
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   for (const id of fileIds) {
     revalidatePath(`/files/${id}`);
   }
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function recordDeliveryOrderAction(fileId: string, data: unknown) {
+export async function recordDeliveryOrderAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = deliveryOrderSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -292,20 +276,20 @@ export async function recordDeliveryOrderAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function recordChannelResultAction(fileId: string, data: unknown) {
+export async function recordChannelResultAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = channelSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -317,15 +301,15 @@ export async function recordChannelResultAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function closeFileAction(fileId: string) {
+export async function closeFileAction(fileId: string): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
   const { error } = await supabase.rpc('close_file', {
@@ -334,20 +318,20 @@ export async function closeFileAction(fileId: string) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function cancelFileAction(fileId: string, data: unknown) {
+export async function cancelFileAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = cancelFileSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -358,20 +342,20 @@ export async function cancelFileAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function addContainerAction(fileId: string, data: unknown) {
+export async function addContainerAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = containerSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -383,7 +367,7 @@ export async function addContainerAction(fileId: string, data: unknown) {
     .single();
 
   if (fErr || !file) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase.from('file_containers').insert({
@@ -398,19 +382,19 @@ export async function addContainerAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function updateContainerAction(containerId: string, data: unknown) {
+export async function updateContainerAction(containerId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = containerSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -421,7 +405,7 @@ export async function updateContainerAction(containerId: string, data: unknown) 
     .single();
 
   if (fErr || !cont) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase
@@ -438,14 +422,14 @@ export async function updateContainerAction(containerId: string, data: unknown) 
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${cont.file_id}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function deleteContainerAction(containerId: string) {
+export async function deleteContainerAction(containerId: string): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
   const { data: cont, error: fErr } = await supabase
@@ -455,7 +439,7 @@ export async function deleteContainerAction(containerId: string) {
     .single();
 
   if (fErr || !cont) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase
@@ -465,19 +449,19 @@ export async function deleteContainerAction(containerId: string) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${cont.file_id}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function addNoteAction(fileId: string, data: unknown) {
+export async function addNoteAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = fileNoteSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -486,7 +470,7 @@ export async function addNoteAction(fileId: string, data: unknown) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return { success: false, error: t('errors.rpc.forbidden') };
+    return { ok: false, error: t('errors.rpc.forbidden') };
   }
 
   const { data: file, error: fErr } = await supabase
@@ -496,7 +480,7 @@ export async function addNoteAction(fileId: string, data: unknown) {
     .single();
 
   if (fErr || !file) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase.from('file_notes').insert({
@@ -508,21 +492,26 @@ export async function addNoteAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function createClientInlineAction(name: string, nif?: string) {
+export async function createClientInlineAction(
+  name: string,
+  nif?: string,
+): Promise<ActionResult<{ id: string; name: string; nif: string | null }>> {
   const t = await getTranslations();
   const supabase = await createClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return null;
+  if (!user) {
+    return { ok: false, error: t('errors.unauthorized') };
+  }
 
   // Get caller's firm_id
   const { data: membership } = await supabase
@@ -532,7 +521,9 @@ export async function createClientInlineAction(name: string, nif?: string) {
     .eq('status', 'active')
     .single();
 
-  if (!membership) return null;
+  if (!membership) {
+    return { ok: false, error: t('errors.unauthorized') };
+  }
 
   const { data, error } = await supabase
     .from('clients')
@@ -545,14 +536,14 @@ export async function createClientInlineAction(name: string, nif?: string) {
     .single();
 
   if (error || !data) {
-    throw new Error(t(getErrorMessageKey(error) as Parameters<typeof t>[0]));
+    return { ok: false, error: t(getErrorMessageKey(error) as Parameters<typeof t>[0]) };
   }
 
   revalidatePath('/clients');
-  return data;
+  return { ok: true, data };
 }
 
-export async function startDeclarationAction(fileId: string) {
+export async function startDeclarationAction(fileId: string): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
 
@@ -562,29 +553,25 @@ export async function startDeclarationAction(fileId: string) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 export async function markReadyToLodgeAction(
   fileId: string,
   confirmIncomplete: boolean = false,
   reason?: string
-) {
+): Promise<ActionResult> {
   const t = await getTranslations();
 
   if (confirmIncomplete) {
     const parsed = confirmIncompleteSchema.safeParse({ reason });
     if (!parsed.success) {
-      return {
-        success: false,
-        error: t('errors.validation'),
-        fieldErrors: parsed.error.flatten().fieldErrors,
-      };
+      return { ok: false, error: t('errors.validation') };
     }
   }
 
@@ -598,30 +585,22 @@ export async function markReadyToLodgeAction(
   if (error) {
     const errorKey = getErrorMessageKey(error);
     if (error.message?.includes('checklist_incomplete')) {
-      return {
-        success: false,
-        code: 'checklist_incomplete',
-        error: t('errors.rpc.checklist_incomplete'),
-      };
+      return { ok: false, error: t('errors.rpc.checklist_incomplete') };
     }
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function markDeclarationLodgedAction(fileId: string, data: unknown) {
+export async function markDeclarationLodgedAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = lodgeDeclarationSchema.safeParse(data);
 
   if (!parsed.success) {
-    return {
-      success: false,
-      error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -633,24 +612,20 @@ export async function markDeclarationLodgedAction(fileId: string, data: unknown)
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
   revalidatePath('/files');
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function updateDeclarationNotesAction(fileId: string, data: unknown) {
+export async function updateDeclarationNotesAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = declarationNotesSchema.safeParse(data);
 
   if (!parsed.success) {
-    return {
-      success: false,
-      error: t('errors.validation'),
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -662,11 +637,11 @@ export async function updateDeclarationNotesAction(fileId: string, data: unknown
     .single();
 
   if (fErr || !file) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   if (file.status !== 'open') {
-    return { success: false, error: t('errors.rpc.file_not_open') };
+    return { ok: false, error: t('errors.rpc.file_not_open') };
   }
 
   const { error } = await supabase
@@ -679,11 +654,11 @@ export async function updateDeclarationNotesAction(fileId: string, data: unknown
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 export interface FileFilters {
@@ -696,18 +671,13 @@ export interface FileFilters {
   deadline?: string;
 }
 
-export type ExportFilesCsvResult =
-  | {
-      ok: true;
-      data: {
-        csv: string;
-        filename: string;
-        exported: number;
-        total: number;
-        truncated: boolean;
-      };
-    }
-  | { ok: false; error: string };
+export type ExportFilesCsvResult = ActionResult<{
+  csv: string;
+  filename: string;
+  exported: number;
+  total: number;
+  truncated: boolean;
+}>;
 
 const CSV_EXPORT_PAGE_SIZE = 1000;
 const CSV_EXPORT_MAX_ROWS = 5000;
@@ -958,12 +928,12 @@ export async function exportFilesCsvAction(
   };
 }
 
-export async function addDeboursAction(fileId: string, data: unknown) {
+export async function addDeboursAction(fileId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = deboursSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -974,7 +944,7 @@ export async function addDeboursAction(fileId: string, data: unknown) {
     .single();
 
   if (fErr || !file) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase.from('file_debours').insert({
@@ -992,19 +962,19 @@ export async function addDeboursAction(fileId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${fileId}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function updateDeboursAction(deboursId: string, data: unknown) {
+export async function updateDeboursAction(deboursId: string, data: unknown): Promise<ActionResult> {
   const t = await getTranslations();
   const parsed = deboursSchema.safeParse(data);
 
   if (!parsed.success) {
-    return { success: false, error: t('errors.validation') };
+    return { ok: false, error: t('errors.validation') };
   }
 
   const supabase = await createClient();
@@ -1015,7 +985,7 @@ export async function updateDeboursAction(deboursId: string, data: unknown) {
     .single();
 
   if (fErr || !deb) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase
@@ -1035,14 +1005,14 @@ export async function updateDeboursAction(deboursId: string, data: unknown) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${deb.file_id}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
-export async function deleteDeboursAction(deboursId: string) {
+export async function deleteDeboursAction(deboursId: string): Promise<ActionResult> {
   const t = await getTranslations();
   const supabase = await createClient();
   const { data: deb, error: fErr } = await supabase
@@ -1052,7 +1022,7 @@ export async function deleteDeboursAction(deboursId: string) {
     .single();
 
   if (fErr || !deb) {
-    return { success: false, error: t('errors.rpc.not_found') };
+    return { ok: false, error: t('errors.rpc.not_found') };
   }
 
   const { error } = await supabase
@@ -1062,11 +1032,11 @@ export async function deleteDeboursAction(deboursId: string) {
 
   if (error) {
     const errorKey = getErrorMessageKey(error);
-    return { success: false, error: t(errorKey as Parameters<typeof t>[0]) };
+    return { ok: false, error: t(errorKey as Parameters<typeof t>[0]) };
   }
 
   revalidatePath(`/files/${deb.file_id}`);
-  return { success: true };
+  return { ok: true, data: undefined };
 }
 
 

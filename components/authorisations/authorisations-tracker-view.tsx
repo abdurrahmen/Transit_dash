@@ -179,7 +179,7 @@ export function AuthorisationsTrackerView({
 
   const handleMarkRequested = async (id: string, kindLabel: string) => {
     const res = await markAuthorisationRequestedAction(id, pathname);
-    if (res.success) {
+    if (res.ok) {
       toast.success(t('toasts.markedRequested', { kind: kindLabel }));
       router.refresh();
     } else {
@@ -189,7 +189,7 @@ export function AuthorisationsTrackerView({
 
   const handleMarkSingleWindow = async (id: string, kindLabel: string) => {
     const res = await markAuthorisationSingleWindowAction(id, pathname);
-    if (res.success) {
+    if (res.ok) {
       toast.success(t('toasts.markedSingleWindow', { kind: kindLabel }));
       router.refresh();
     } else {
@@ -203,7 +203,7 @@ export function AuthorisationsTrackerView({
     const res = await deleteAuthorisationAction(deleteModal.id, pathname);
     setDeleteLoading(false);
     setDeleteModal({ open: false, id: null, kind: '' });
-    if (res.success) {
+    if (res.ok) {
       toast.success(t('toasts.deleted'));
       router.refresh();
     } else {

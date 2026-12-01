@@ -6,13 +6,12 @@ import {
   businessRulesSchema,
   type BusinessRulesInput,
 } from '@/lib/validation/rules';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
-import type { ActionState } from '@/app/(auth)/actions';
 
 export async function updateBusinessRulesAction(
   input: BusinessRulesInput,
-): Promise<ActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'rules.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
