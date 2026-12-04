@@ -3,12 +3,12 @@ import { getTranslations } from 'next-intl/server';
 import { Clock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { DeadlineChip } from '@/components/files/deadline-chip';
-import { getDeadlineLabel } from '@/lib/deadlines';
 import { todayDz, daysBetween } from '@/lib/format';
 import { WidgetCard } from './widget-card';
 
 export async function DeadlinesAtRiskWidget() {
   const t = await getTranslations('dashboard.widgets.deadlines_at_risk');
+  const tDeadline = await getTranslations('deadline');
   const supabase = await createClient();
 
   // Fetch up to 8 deadlines at risk (overdue or soon) with file & client info
@@ -75,7 +75,7 @@ export async function DeadlinesAtRiskWidget() {
                     )}
                   </div>
                   <p className="text-[11px] text-muted-foreground truncate">
-                    {getDeadlineLabel(dl.kind, 'fr')}
+                    {tDeadline(dl.kind)}
                   </p>
                 </div>
 

@@ -906,6 +906,69 @@ export type Database = {
           },
         ];
       };
+      file_debours: {
+        Row: {
+          id: string;
+          firm_id: string;
+          file_id: string;
+          category: string;
+          description: string;
+          amount_dzd: number;
+          receipt_no: string | null;
+          paid_by: string;
+          paid_on: string | null;
+          status: string;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          firm_id: string;
+          file_id: string;
+          category: string;
+          description: string;
+          amount_dzd: number;
+          receipt_no?: string | null;
+          paid_by?: string;
+          paid_on?: string | null;
+          status?: string;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          firm_id?: string;
+          file_id?: string;
+          category?: string;
+          description?: string;
+          amount_dzd?: number;
+          receipt_no?: string | null;
+          paid_by?: string;
+          paid_on?: string | null;
+          status?: string;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'file_debours_file_id_fkey';
+            columns: ['file_id'];
+            isOneToOne: false;
+            referencedRelation: 'shipping_files';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'file_debours_firm_id_fkey';
+            columns: ['firm_id'];
+            isOneToOne: false;
+            referencedRelation: 'firms';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       file_stage_history: {
         Row: {
           id: string;

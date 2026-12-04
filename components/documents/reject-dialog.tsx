@@ -64,7 +64,7 @@ export function RejectDialog({
     const res = await rejectDocumentAction(versionId, trimmed, contextPath);
     setLoading(false);
 
-    if (!res.success) {
+    if (!res.ok) {
       setError(res.error || tCommon('error'));
       return;
     }

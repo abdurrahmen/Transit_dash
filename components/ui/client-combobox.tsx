@@ -19,6 +19,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import type { ActionResult } from '@/lib/errors';
 
 export interface ClientOption {
   id: string;
@@ -34,7 +35,7 @@ interface ClientComboboxProps {
   onSelect: (clientId: string) => void;
   disabled?: boolean;
   canCreateClient?: boolean;
-  onCreateClient?: (name: string, nif?: string) => Promise<ClientOption | null>;
+  onCreateClient?: (name: string, nif?: string) => Promise<ActionResult<ClientOption>>;
   placeholder?: string;
 }
 
@@ -85,16 +86,18 @@ export function ClientCombobox({
     setIsCreating(true);
     setCreateError(null);
     try {
-      const created = await onCreateClient(newClientName.trim(), newClientNif.trim() || undefined);
-      if (created) {
-        onSelect(created.id);
+      const res = await onCreateClient(newClientName.trim(), newClientNif.trim() || undefined);
+      if (res.ok) {
+        onSelect(res.data.id);
         setCreateDialogOpen(false);
         setNewClientName('');
         setNewClientNif('');
         setOpen(false);
+      } else {
+        setCreateError(res.error);
       }
     } catch (err: unknown) {
-      setCreateError(err instanceof Error ? err.message : 'Erreur lors de la création');
+      setCreateError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setIsCreating(false);
     }
@@ -227,7 +230,7 @@ export function ClientCombobox({
                   value={newClientName}
                   onChange={(e) => setNewClientName(e.target.value)}
                   required
-                  placeholder="SARL Importation..."
+                  placeholder={t('clientNamePlaceholder')}
                   autoFocus
                 />
               </div>

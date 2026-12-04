@@ -3,16 +3,28 @@ import { createClient } from '@/lib/supabase/server';
 import type { AppUserContext } from './types';
 import type { PermissionKey } from '@/lib/domain/permissions';
 
-export const getContext = cache(async (): Promise<AppUserContext | null> => {
+async function fetchContext(): Promise<AppUserContext | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('get_my_context');
 
-  if (error || !data) {
+  if (error) {
+    throw new Error(`Failed to load user context: ${error.message}`);
+  }
+
+  if (!data) {
     return null;
   }
 
-  return data as unknown as AppUserContext;
-});
+  const context = data as unknown as AppUserContext;
+
+  if (!context.deactivated && context.membership?.status !== 'active') {
+    return null;
+  }
+
+  return context;
+}
+
+export const getContext = cache(fetchContext);
 
 export function can(ctx: AppUserContext | null, permission: PermissionKey): boolean {
   if (!ctx || !ctx.permissions) return false;

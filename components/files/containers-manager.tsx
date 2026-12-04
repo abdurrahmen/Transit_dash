@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { Plus, Edit2, Trash2, AlertTriangle, Box } from 'lucide-react';
+import { Plus, Edit2, Trash2, AlertTriangle, Box, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -14,9 +14,16 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { isStandardContainerNumber, COMMON_CONTAINER_TYPES } from '@/lib/domain/container';
-import { formatNumber } from '@/lib/format';
+import {
+  isStandardContainerNumber,
+  COMMON_CONTAINER_TYPES,
+  parseContainerNotes,
+  serializeContainerNotes,
+} from '@/lib/domain/container';
+import { calculateDemurrageStatus } from '@/lib/deadlines';
+import { formatNumber, formatDate } from '@/lib/format';
 import type { Database } from '@/types/database';
+import type { ActionResult } from '@/lib/errors';
 
 export type ContainerRow = Database['public']['Tables']['file_containers']['Row'];
 
@@ -25,13 +32,15 @@ interface ContainersManagerProps {
   containers: ContainerRow[];
   canWrite: boolean;
   isOpen: boolean;
+  arrivedOn?: string | null;
+  shippingLine?: string | null;
   onAdd: (data: {
     containerNo: string;
     containerType?: string;
     sealNo?: string;
     weightKg?: number;
     notes?: string;
-  }) => Promise<{ success: boolean; error?: string }>;
+  }) => Promise<ActionResult>;
   onUpdate: (
     id: string,
     data: {
@@ -41,14 +50,15 @@ interface ContainersManagerProps {
       weightKg?: number;
       notes?: string;
     }
-  ) => Promise<{ success: boolean; error?: string }>;
-  onDelete: (id: string) => Promise<{ success: boolean; error?: string }>;
+  ) => Promise<ActionResult>;
+  onDelete: (id: string) => Promise<ActionResult>;
 }
 
 export function ContainersManager({
   containers,
   canWrite,
   isOpen,
+  arrivedOn,
   onAdd,
   onUpdate,
   onDelete,
@@ -66,6 +76,10 @@ export function ContainersManager({
   const [sealNo, setSealNo] = React.useState('');
   const [weightKg, setWeightKg] = React.useState('');
   const [notes, setNotes] = React.useState('');
+  const [freeTimeDays, setFreeTimeDays] = React.useState('15');
+  const [returnedAt, setReturnedAt] = React.useState('');
+  const [dailyRate, setDailyRate] = React.useState('');
+  const [currency, setCurrency] = React.useState('USD');
 
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -82,6 +96,10 @@ export function ContainersManager({
     setSealNo('');
     setWeightKg('');
     setNotes('');
+    setFreeTimeDays('15');
+    setReturnedAt('');
+    setDailyRate('');
+    setCurrency('USD');
     setError(null);
     setDialogOpen(true);
   };
@@ -92,7 +110,14 @@ export function ContainersManager({
     setContainerType(c.container_type || '');
     setSealNo(c.seal_no || '');
     setWeightKg(c.weight_kg ? String(c.weight_kg) : '');
-    setNotes(c.notes || '');
+
+    const meta = parseContainerNotes(c.notes);
+    setFreeTimeDays(String(meta.freeTimeDays ?? 15));
+    setReturnedAt(meta.returnedAt || '');
+    setDailyRate(meta.dailyRate ? String(meta.dailyRate) : '');
+    setCurrency(meta.currency || 'USD');
+    setNotes(meta.textNotes || '');
+
     setError(null);
     setDialogOpen(true);
   };
@@ -104,21 +129,29 @@ export function ContainersManager({
     setLoading(true);
     setError(null);
     try {
+      const serializedNotes = serializeContainerNotes({
+        freeTimeDays: parseInt(freeTimeDays, 10) || 15,
+        returnedAt: returnedAt.trim() || null,
+        dailyRate: dailyRate ? parseFloat(dailyRate) : null,
+        currency,
+        textNotes: notes.trim() || undefined,
+      });
+
       const payload = {
         containerNo: containerNo.trim().toUpperCase(),
         containerType: containerType || undefined,
         sealNo: sealNo.trim() || undefined,
         weightKg: weightKg ? parseFloat(weightKg) : undefined,
-        notes: notes.trim() || undefined,
+        notes: serializedNotes || undefined,
       };
 
       const res = editingContainer
         ? await onUpdate(editingContainer.id, payload)
         : await onAdd(payload);
 
-      if (res.success) {
+      if (res.ok) {
         setDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
@@ -175,6 +208,7 @@ export function ContainersManager({
                 <th className="py-2 px-3 text-start">{t('tableType')}</th>
                 <th className="py-2 px-3 text-start">{t('tableSeal')}</th>
                 <th className="py-2 px-3 text-end">{t('tableWeight')}</th>
+                <th className="py-2 px-3 text-start">{t('tableDemurrage')}</th>
                 <th className="py-2 px-3 text-start">{t('tableNotes')}</th>
                 {canWrite && isOpen && (
                   <th className="py-2 px-3 text-end w-20">{t('tableActions')}</th>
@@ -182,45 +216,96 @@ export function ContainersManager({
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {containers.map((c) => (
-                <tr key={c.id} className="hover:bg-muted/20 transition-colors">
-                  <td className="py-2 px-3 font-mono font-semibold text-foreground">
-                    {c.container_no}
-                  </td>
-                  <td className="py-2 px-3 text-muted-foreground">{c.container_type || '—'}</td>
-                  <td className="py-2 px-3 font-mono text-muted-foreground">{c.seal_no || '—'}</td>
-                  <td className="py-2 px-3 text-end font-mono">
-                    {c.weight_kg ? `${formatNumber(c.weight_kg, locale)} kg` : '—'}
-                  </td>
-                  <td className="py-2 px-3 text-muted-foreground truncate max-w-[180px]">
-                    {c.notes || '—'}
-                  </td>
-                  {canWrite && isOpen && (
-                    <td className="py-2 px-3 text-end space-x-1 rtl:space-x-reverse">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="size-6 text-muted-foreground hover:text-foreground"
-                        onClick={() => openEdit(c)}
-                        title={tCommon('edit')}
-                      >
-                        <Edit2 className="size-3" />
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="size-6 text-muted-foreground hover:text-destructive"
-                        onClick={() => setDeletingId(c.id)}
-                        title={tCommon('delete')}
-                      >
-                        <Trash2 className="size-3" />
-                      </Button>
+              {containers.map((c) => {
+                const meta = parseContainerNotes(c.notes);
+                const demurrage = calculateDemurrageStatus(
+                  arrivedOn,
+                  meta.freeTimeDays ?? 15,
+                  meta.returnedAt,
+                  meta.dailyRate,
+                  meta.currency
+                );
+
+                return (
+                  <tr key={c.id} className="hover:bg-muted/20 transition-colors">
+                    <td className="py-2 px-3 font-mono font-semibold text-foreground">
+                      {c.container_no}
                     </td>
-                  )}
-                </tr>
-              ))}
+                    <td className="py-2 px-3 text-muted-foreground">{c.container_type || '—'}</td>
+                    <td className="py-2 px-3 font-mono text-muted-foreground">{c.seal_no || '—'}</td>
+                    <td className="py-2 px-3 text-end font-mono">
+                      {c.weight_kg ? `${formatNumber(c.weight_kg, locale)} kg` : '—'}
+                    </td>
+                    <td className="py-2 px-3 text-start whitespace-nowrap">
+                      {!arrivedOn ? (
+                        <span className="text-muted-foreground italic text-[11px]">{t('statusAwaitingArrival')}</span>
+                      ) : demurrage?.isReturned ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-muted text-muted-foreground border border-border">
+                          <CheckCircle2 className="size-3 text-muted-foreground" />
+                          <span>{t('statusReturned')}</span>
+                          {demurrage.returnedAt && (
+                            <span className="opacity-70">({formatDate(demurrage.returnedAt, 'short', locale)})</span>
+                          )}
+                        </span>
+                      ) : demurrage?.isOverdue ? (
+                        <div className="flex flex-col gap-0.5">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-destructive-subtle text-destructive-subtle-foreground border border-destructive/20">
+                            <AlertCircle className="size-3" />
+                            <span>{t('statusOverdue', { days: Math.abs(demurrage.daysRemaining) })}</span>
+                          </span>
+                          {demurrage.estimatedPenalty && (
+                            <span className="text-[10px] text-destructive-subtle-foreground/80 font-mono">
+                              {t('estimatedPenalty', {
+                                amount: formatNumber(demurrage.estimatedPenalty.totalAmount, locale),
+                                currency: demurrage.estimatedPenalty.currency,
+                              })}
+                            </span>
+                          )}
+                        </div>
+                      ) : demurrage?.isExpiringSoon ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-warning-subtle text-warning-subtle-foreground border border-warning/20">
+                          <Clock className="size-3" />
+                          <span>{t('statusExpiringSoon', { days: demurrage.daysRemaining })}</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-subtle text-success-subtle-foreground border border-success/20">
+                          <CheckCircle2 className="size-3" />
+                          <span>{t('statusDaysLeft', { days: demurrage?.daysRemaining ?? meta.freeTimeDays ?? 15 })}</span>
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 px-3 text-muted-foreground truncate max-w-[160px]">
+                      {meta.textNotes || '—'}
+                    </td>
+                    {canWrite && isOpen && (
+                      <td className="py-2 px-3">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-6 text-muted-foreground hover:text-foreground"
+                            onClick={() => openEdit(c)}
+                            title={tCommon('edit')}
+                          >
+                            <Edit2 className="size-3" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-6 text-muted-foreground hover:text-destructive"
+                            onClick={() => setDeletingId(c.id)}
+                            title={tCommon('delete')}
+                          >
+                            <Trash2 className="size-3" />
+                          </Button>
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -228,7 +313,7 @@ export function ContainersManager({
 
       {/* Add / Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[480px]">
           <DialogHeader>
             <DialogTitle>
               {editingContainer ? t('editDialogTitle') : t('addDialogTitle')}
@@ -249,7 +334,7 @@ export function ContainersManager({
                 value={containerNo}
                 onChange={(e) => setContainerNo(e.target.value.toUpperCase())}
                 required
-                placeholder="MSCU1234567"
+                placeholder={t('containerNoPlaceholder')}
                 className="font-mono text-sm uppercase"
                 autoFocus
               />
@@ -284,7 +369,7 @@ export function ContainersManager({
                   id="seal-no"
                   value={sealNo}
                   onChange={(e) => setSealNo(e.target.value)}
-                  placeholder="SL-9988..."
+                  placeholder={t('sealNoPlaceholder')}
                   className="font-mono text-sm"
                 />
               </div>
@@ -302,6 +387,70 @@ export function ContainersManager({
                 placeholder="24500"
                 className="font-mono text-sm"
               />
+            </div>
+
+            {/* Demurrage & Free-Time Settings */}
+            <div className="rounded-lg border border-border p-3 space-y-2.5 bg-muted/20">
+              <div className="text-xs font-semibold text-foreground flex items-center justify-between">
+                <span>{t('tableDemurrage')}</span>
+                <span className="text-[10px] font-normal text-muted-foreground">{t('freeTimeHelp')}</span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="space-y-1">
+                  <Label htmlFor="free-time" className="text-xs">{t('freeTimeLabel')}</Label>
+                  <Input
+                    id="free-time"
+                    type="number"
+                    min="1"
+                    max="90"
+                    value={freeTimeDays}
+                    onChange={(e) => setFreeTimeDays(e.target.value)}
+                    className="font-mono text-xs h-8"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="returned-at" className="text-xs">{t('returnedAtLabel')}</Label>
+                  <Input
+                    id="returned-at"
+                    type="date"
+                    value={returnedAt}
+                    onChange={(e) => setReturnedAt(e.target.value)}
+                    className="text-xs h-8"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2 space-y-1">
+                  <Label htmlFor="daily-rate" className="text-xs">{t('dailyRateLabel')}</Label>
+                  <Input
+                    id="daily-rate"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={dailyRate}
+                    onChange={(e) => setDailyRate(e.target.value)}
+                    placeholder="35"
+                    className="font-mono text-xs h-8"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="rate-currency" className="text-xs">{t('currencyLabel')}</Label>
+                  <select
+                    id="rate-currency"
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value)}
+                    className="w-full h-8 rounded-md border border-input bg-background px-2 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  >
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="DZD">DZD (DA)</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div className="space-y-1.5">

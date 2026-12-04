@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { loginSchema, registerSchema, resetPasswordSchema } from '@/lib/validation/auth';
+import {
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+  changePasswordSchema,
+} from '@/lib/validation/auth';
 import { createFirmSchema } from '@/lib/validation/firm';
 import { inviteMemberSchema, upsertDelegateSchema } from '@/lib/validation/team';
 import { createClientSchema } from '@/lib/validation/client';
@@ -16,6 +21,7 @@ import {
 describe('Validation Schemas', () => {
   it('validates login input', () => {
     expect(loginSchema.safeParse({ email: 'broker@transit.dz', password: 'secretpassword' }).success).toBe(true);
+    expect(loginSchema.safeParse({ email: 'broker@transit.dz', password: '123456789' }).success).toBe(false);
     expect(loginSchema.safeParse({ email: 'bad-email', password: '123' }).success).toBe(false);
   });
 
@@ -27,11 +33,22 @@ describe('Validation Schemas', () => {
       locale: 'fr',
     });
     expect(valid.success).toBe(true);
+    expect(
+      registerSchema.safeParse({
+        full_name: 'Karim Benali',
+        email: 'karim@transit.dz',
+        password: 'shortpass',
+        locale: 'fr',
+      }).success,
+    ).toBe(false);
   });
 
-  it('requires matching passwords for reset password', () => {
-    expect(resetPasswordSchema.safeParse({ password: 'secret', confirm_password: 'secret' }).success).toBe(true);
-    expect(resetPasswordSchema.safeParse({ password: 'secret', confirm_password: 'different' }).success).toBe(false);
+  it('requires at least 10 characters and matching passwords for reset and change password', () => {
+    expect(resetPasswordSchema.safeParse({ password: 'secretpass', confirm_password: 'secretpass' }).success).toBe(true);
+    expect(resetPasswordSchema.safeParse({ password: 'secret123', confirm_password: 'secret123' }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ password: 'secretpass', confirm_password: 'different1' }).success).toBe(false);
+    expect(changePasswordSchema.safeParse({ password: 'secretpass', confirm_password: 'secretpass' }).success).toBe(true);
+    expect(changePasswordSchema.safeParse({ password: 'secret123', confirm_password: 'secret123' }).success).toBe(false);
   });
 
   it('validates create firm input', () => {

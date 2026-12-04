@@ -78,9 +78,7 @@ export default async function FileEditPage(props: FileEditPageProps) {
       created_at,
       updated_at,
       clients:client_id (name, nif),
-      product_families:product_family_id (name),
-      assignee:assigned_to (full_name),
-      creator:created_by (full_name)
+      product_families:product_family_id (name)
     `)
     .eq('id', fileId)
     .single();
@@ -93,12 +91,18 @@ export default async function FileEditPage(props: FileEditPageProps) {
     redirect(`/files/${fileId}`);
   }
 
+  const userIds = [file.assigned_to, file.created_by].filter(Boolean) as string[];
+  const { data: userProfiles } = userIds.length > 0
+    ? await supabase.from('profiles').select('id, full_name').in('id', userIds)
+    : { data: [] };
+  const userMap = new Map((userProfiles || []).map((p) => [p.id, p.full_name]));
+
   const fileDetail: ShippingFileDetail = {
     ...file,
     client_name: (file.clients as unknown as { name: string; nif?: string | null } | null)?.name || 'Client',
     client_nif: (file.clients as unknown as { name: string; nif?: string | null } | null)?.nif,
-    assignee_name: (file.assignee as unknown as { full_name: string } | null)?.full_name,
-    creator_name: (file.creator as unknown as { full_name: string } | null)?.full_name,
+    assignee_name: file.assigned_to ? userMap.get(file.assigned_to) || null : null,
+    creator_name: file.created_by ? userMap.get(file.created_by) || null : null,
     product_family_name: (file.product_families as unknown as { name: string } | null)?.name,
   };
 

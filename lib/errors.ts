@@ -3,6 +3,10 @@
  * Translates PostgreSQL exception codes (P0001 / 42501 / P0002) into i18n keys.
  */
 
+export type ActionResult<T = void> =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+
 export const RPC_ERROR_CODES = [
   'forbidden',
   'not_found',

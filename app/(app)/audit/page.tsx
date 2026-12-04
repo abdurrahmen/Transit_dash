@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { getContext, can } from '@/lib/auth/context';
@@ -36,7 +37,7 @@ export default async function AuditPage(props: AuditPageProps) {
   }
 
   const cookieStore = await cookies();
-  const locale = (cookieStore.get('locale')?.value || 'fr') as 'fr' | 'ar';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
   const t = await getTranslations('audit');
 
   const params = await props.searchParams;

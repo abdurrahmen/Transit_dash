@@ -48,6 +48,7 @@ export function DocumentTypesTable({
 }: DocumentTypesTableProps) {
   const t = useTranslations('checklists.documentTypes');
   const tChecklists = useTranslations('checklists');
+  const tCommon = useTranslations('common');
   const tErr = useErrorMessage();
   const [isPending, startTransition] = useTransition();
 
@@ -152,7 +153,7 @@ export function DocumentTypesTable({
               <TableHead>{t('name')}</TableHead>
               <TableHead>{t('scope')}</TableHead>
               <TableHead>{t('status')}</TableHead>
-              <TableHead className="text-end">Actions</TableHead>
+              <TableHead className="text-end">{tCommon('actionsColumn')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -276,7 +277,7 @@ export function DocumentTypesTable({
                   required
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Ex: Certificat phytosanitaire"
+                  placeholder={t('namePlaceholder')}
                 />
               </div>
 
@@ -320,7 +321,7 @@ export function DocumentTypesTable({
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleEdit}>
             <DialogHeader>
-              <DialogTitle>Modifier le type de document</DialogTitle>
+              <DialogTitle>{t('editTitle')}</DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4 py-4">

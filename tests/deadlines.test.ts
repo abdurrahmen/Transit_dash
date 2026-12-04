@@ -1,15 +1,16 @@
 import { describe, it, expect } from 'vitest';
+import { createTranslator } from 'next-intl';
+import fr from '@/messages/fr.json';
+import ar from '@/messages/ar.json';
 import {
   calculateDaysLeft,
   calculateSeverity,
-  formatDeadlineRelative,
-  getDeadlineLabel,
-  getDeadlineTooltip,
   evaluateAuthorisationExpiry,
   todayDz,
   addDays,
   daysBetween,
 } from '@/lib/deadlines';
+import { formatDate } from '@/lib/format';
 
 describe('Deadlines Domain Logic', () => {
   describe('Algiers Timezone and Today Calculation (todayDz)', () => {
@@ -20,12 +21,9 @@ describe('Deadlines Domain Logic', () => {
     });
 
     it('handles leap year day transition properly', () => {
-      // 2028 is a leap year (February has 29 days)
-      // 2028-02-28 23:30 UTC is 2028-02-29 00:30 in Algiers
       const dateUtc = new Date('2028-02-28T23:30:00Z');
       expect(todayDz(dateUtc)).toBe('2028-02-29');
 
-      // 2028-02-29 23:30 UTC is 2028-03-01 00:30 in Algiers
       const leapEndUtc = new Date('2028-02-29T23:30:00Z');
       expect(todayDz(leapEndUtc)).toBe('2028-03-01');
     });
@@ -76,65 +74,84 @@ describe('Deadlines Domain Logic', () => {
     });
   });
 
-  describe('Relative Formatting (French and Arabic)', () => {
-    it('formats today, tomorrow, yesterday, and future/past days', () => {
-      expect(formatDeadlineRelative(0, 'fr')).toBe("Aujourd'hui");
-      expect(formatDeadlineRelative(0, 'ar')).toBe('اليوم');
+  describe('ICU Deadline Messages (French and Arabic)', () => {
+    const tFr = createTranslator({ locale: 'fr', messages: fr, namespace: 'deadline' });
+    const tAr = createTranslator({ locale: 'ar', messages: ar, namespace: 'deadline' });
 
-      expect(formatDeadlineRelative(1, 'fr')).toBe('Demain');
-      expect(formatDeadlineRelative(1, 'ar')).toBe('غداً');
+    it('translates today, tomorrow, yesterday, and all deadline kinds', () => {
+      expect(tFr('today')).toBe("Aujourd'hui");
+      expect(tAr('today')).toBe('اليوم');
 
-      expect(formatDeadlineRelative(-1, 'fr')).toBe('Hier');
-      expect(formatDeadlineRelative(-1, 'ar')).toBe('أمس');
+      expect(tFr('tomorrow')).toBe('Demain');
+      expect(tAr('tomorrow')).toBe('غداً');
 
-      expect(formatDeadlineRelative(5, 'fr')).toBe('Dans 5 jours');
-      expect(formatDeadlineRelative(5, 'ar')).toBe('خلال 5 أيام');
+      expect(tFr('yesterday')).toBe('Hier');
+      expect(tAr('yesterday')).toBe('أمس');
 
-      expect(formatDeadlineRelative(-4, 'fr')).toBe('En retard de 4 jours');
-      expect(formatDeadlineRelative(-4, 'ar')).toBe('متأخر بـ 4 أيام');
-    });
-  });
+      expect(tFr('declaration_due')).toBe('Déclaration due');
+      expect(tAr('declaration_due')).toBe('أجل التصريح المفصل');
 
-  describe('Labels and Tooltips', () => {
-    it('returns labels in French and Arabic for all kinds', () => {
-      expect(getDeadlineLabel('declaration_due', 'fr')).toBe('Déclaration due');
-      expect(getDeadlineLabel('declaration_due', 'ar')).toBe('أجل التصريح المفصل');
+      expect(tFr('storage_ends')).toBe('Fin séjour temporaire');
+      expect(tAr('storage_ends')).toBe('نهاية الإيداع المؤقت');
 
-      expect(getDeadlineLabel('storage_ends', 'fr')).toBe('Fin séjour temporaire');
-      expect(getDeadlineLabel('storage_ends', 'ar')).toBe('نهاية الإيداع المؤقت');
+      expect(tFr('removal_due')).toBe('Enlèvement des marchandises');
+      expect(tAr('removal_due')).toBe('أجل رفع البضائع');
 
-      expect(getDeadlineLabel('removal_due', 'fr')).toBe('Enlèvement des marchandises');
-      expect(getDeadlineLabel('removal_due', 'ar')).toBe('أجل رفع البضائع');
-
-      expect(getDeadlineLabel('authorisation_expires', 'fr')).toBe('Expiration autorisation');
-      expect(getDeadlineLabel('authorisation_expires', 'ar')).toBe('انتهاء الترخيص');
+      expect(tFr('authorisation_expires')).toBe('Expiration autorisation');
+      expect(tAr('authorisation_expires')).toBe('انتهاء الترخيص');
     });
 
-    it('formats tooltip text with date and relative status', () => {
-      const tooltipFr = getDeadlineTooltip('declaration_due', '2026-12-12', 5, 'fr');
-      expect(tooltipFr).toContain('Déclaration due le 12/12/2026 (Dans 5 jours)');
+    it('formats French plural forms for inDays and lateDays', () => {
+      expect(tFr('inDays', { count: 1 })).toBe('Dans 1 jour');
+      expect(tFr('inDays', { count: 5 })).toBe('Dans 5 jours');
+      expect(tFr('lateDays', { count: 1 })).toBe('En retard de 1 jour');
+      expect(tFr('lateDays', { count: 4 })).toBe('En retard de 4 jours');
+    });
 
-      const tooltipAr = getDeadlineTooltip('declaration_due', '2026-12-12', 5, 'ar');
-      expect(tooltipAr).toContain('أجل التصريح المفصل في 12/12/2026 (خلال 5 أيام)');
+    it('formats all Arabic CLDR plural forms (one, two, few, many, other)', () => {
+      expect(tAr('inDays', { count: 1 })).toBe('خلال يوم واحد');
+      expect(tAr('inDays', { count: 2 })).toBe('خلال يومين');
+      expect(tAr('inDays', { count: 5 })).toBe('خلال 5 أيام');
+      expect(tAr('inDays', { count: 11 })).toBe('خلال 11 يوماً');
+      expect(tAr('inDays', { count: 100 })).toBe('خلال 100 يوم');
+
+      expect(tAr('lateDays', { count: 1 })).toBe('متأخر بيوم واحد');
+      expect(tAr('lateDays', { count: 2 })).toBe('متأخر بيومين');
+      expect(tAr('lateDays', { count: 4 })).toBe('متأخر بـ 4 أيام');
+      expect(tAr('lateDays', { count: 11 })).toBe('متأخر بـ 11 يوماً');
+      expect(tAr('lateDays', { count: 100 })).toBe('متأخر بـ 100 يوم');
+    });
+
+    it('formats tooltips in French and Arabic', () => {
+      const tooltipFr = tFr('tooltip', {
+        label: tFr('declaration_due'),
+        date: formatDate('2026-12-12', 'short', 'fr'),
+        relative: tFr('inDays', { count: 5 }),
+      });
+      expect(tooltipFr).toBe('Déclaration due le 12/12/2026 (Dans 5 jours)');
+
+      const tooltipAr = tAr('tooltip', {
+        label: tAr('declaration_due'),
+        date: formatDate('2026-12-12', 'short', 'ar'),
+        relative: tAr('inDays', { count: 5 }),
+      });
+      expect(tooltipAr).toBe('أجل التصريح المفصل في 12/12/2026 (خلال 5 أيام)');
     });
   });
 
   describe('Authorisation Expiry Evaluation', () => {
     it('detects expiring soon and expired status with custom warning window', () => {
       const ref = '2026-11-21';
-      // 10 days left, warning window 15 days -> isExpiringSoon true, isExpired false
       const soon = evaluateAuthorisationExpiry('2026-12-01', 15, ref);
       expect(soon.isExpiringSoon).toBe(true);
       expect(soon.isExpired).toBe(false);
       expect(soon.severity).toBe('soon');
 
-      // 20 days left, warning window 15 days -> ok
       const ok = evaluateAuthorisationExpiry('2026-12-11', 15, ref);
       expect(ok.isExpiringSoon).toBe(false);
       expect(ok.isExpired).toBe(false);
       expect(ok.severity).toBe('ok');
 
-      // 2 days ago -> expired
       const expired = evaluateAuthorisationExpiry('2026-11-19', 15, ref);
       expect(expired.isExpired).toBe(true);
       expect(expired.severity).toBe('overdue');

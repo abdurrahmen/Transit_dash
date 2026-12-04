@@ -21,13 +21,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { AssigneeOption } from './file-header-actions';
+import type { ActionResult } from '@/lib/errors';
 
 interface BulkAssignDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   selectedFileIds: string[];
   assignees: AssigneeOption[];
-  onAssignSubmit: (assigneeId: string) => Promise<{ success: boolean; error?: string }>;
+  onAssignSubmit: (assigneeId: string) => Promise<ActionResult>;
 }
 
 export function BulkAssignDialog({
@@ -60,10 +61,10 @@ export function BulkAssignDialog({
     setError(null);
     try {
       const res = await onAssignSubmit(selectedAssignee);
-      if (res.success) {
+      if (res.ok) {
         setSelectedAssignee('');
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

@@ -113,7 +113,7 @@ export function FirmForm({ initialFirm }: FirmFormProps) {
             name="licence_reference"
             value={licenceReference}
             onChange={(e) => setLicenceReference(e.target.value)}
-            placeholder="Ex: 16/DGD/2020"
+            placeholder={t('firm.licencePlaceholder')}
           />
         </div>
 

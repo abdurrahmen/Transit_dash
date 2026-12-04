@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useTranslations } from 'next-intl';
 import { ErrorState } from '@/components/ui/error-state';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -11,13 +12,19 @@ interface Props {
   className?: string;
 }
 
+interface InnerProps extends Props {
+  errorTitle: string;
+  errorMessage: string;
+  retryLabel: string;
+}
+
 interface State {
   hasError: boolean;
   error?: Error;
 }
 
-export class WidgetErrorBoundary extends React.Component<Props, State> {
-  constructor(props: Props) {
+class WidgetErrorBoundaryInner extends React.Component<InnerProps, State> {
+  constructor(props: InnerProps) {
     super(props);
     this.state = { hasError: false };
   }
@@ -45,9 +52,9 @@ export class WidgetErrorBoundary extends React.Component<Props, State> {
           )}
         >
           <ErrorState
-            title="Erreur du composant"
-            message="Ce widget n'a pas pu se charger. Les autres sections restent disponibles."
-            retryLabel="Réessayer"
+            title={this.props.errorTitle}
+            message={this.props.errorMessage}
+            retryLabel={this.props.retryLabel}
             onRetry={this.handleRetry}
             className="w-full bg-transparent border-none p-0"
           />
@@ -57,4 +64,20 @@ export class WidgetErrorBoundary extends React.Component<Props, State> {
 
     return this.props.children;
   }
+}
+
+export function WidgetErrorBoundary({ children, isWide, className }: Props) {
+  const t = useTranslations('states');
+
+  return (
+    <WidgetErrorBoundaryInner
+      isWide={isWide}
+      className={className}
+      errorTitle={t('widgetErrorTitle')}
+      errorMessage={t('widgetErrorMessage')}
+      retryLabel={t('retry')}
+    >
+      {children}
+    </WidgetErrorBoundaryInner>
+  );
 }

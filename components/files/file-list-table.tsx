@@ -11,10 +11,11 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DeadlineChip } from './deadline-chip';
 import { BulkAssignDialog } from './bulk-assign-dialog';
 import { formatRelativeTime } from '@/lib/format';
+import { calculateDaysLeft } from '@/lib/deadlines';
 import { cn } from '@/lib/utils';
 import type { Database } from '@/types/database';
 import type { AssigneeOption } from './file-header-actions';
-import { assignFilesAction } from '@/app/(app)/files/actions';
+import { assignFilesAction } from '@/app/(app)/files/actions/stage';
 
 export type FileListItem = Database['public']['Views']['file_list']['Row'];
 
@@ -65,7 +66,7 @@ export function FileListTable({
 
   const handleBulkAssign = async (assigneeId: string) => {
     const res = await assignFilesAction(selectedIds, assigneeId);
-    if (res.success) {
+    if (res.ok) {
       setSelectedIds([]);
     }
     return res;
@@ -214,13 +215,7 @@ export function FileListTable({
                         <DeadlineChip
                           kind={file.next_deadline_kind}
                           dueOn={file.next_deadline_on}
-                          daysLeft={
-                            Math.round(
-                              (new Date(file.next_deadline_on).getTime() -
-                                new Date().setHours(0, 0, 0, 0)) /
-                                86400000
-                            )
-                          }
+                          daysLeft={calculateDaysLeft(file.next_deadline_on)}
                           severity={file.next_deadline_severity}
                         />
                       ) : (

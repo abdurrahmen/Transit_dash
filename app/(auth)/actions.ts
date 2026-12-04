@@ -2,15 +2,12 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, registerSchema, forgotPasswordSchema, resetPasswordSchema } from '@/lib/validation/auth';
-import { safeNextUrl } from '@/lib/validation/url';
-import { getErrorMessageKey } from '@/lib/errors';
+import { safeNextPath } from '@/lib/validation/url';
+import { resolveLocale } from '@/lib/i18n/locale';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { redirect } from 'next/navigation';
 
-export type ActionState<T = unknown> =
-  | { ok: true; data: T }
-  | { ok: false; error: string };
-
-export async function signInAction(formData: FormData): Promise<ActionState<{ nextUrl: string }>> {
+export async function signInAction(formData: FormData): Promise<ActionResult<{ nextUrl: string }>> {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
   const next = formData.get('next') as string | null;
@@ -30,16 +27,16 @@ export async function signInAction(formData: FormData): Promise<ActionState<{ ne
     return { ok: false, error: getErrorMessageKey(error) };
   }
 
-  const destination = safeNextUrl(next, '/dashboard');
+  const destination = safeNextPath(next);
   return { ok: true, data: { nextUrl: destination } };
 }
 
-export async function signUpAction(formData: FormData): Promise<ActionState<{ email: string }>> {
+export async function signUpAction(formData: FormData): Promise<ActionResult<{ email: string }>> {
   const full_name = formData.get('full_name') as string;
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
   const phone = formData.get('phone') as string;
-  const locale = (formData.get('locale') as 'fr' | 'ar') || 'fr';
+  const locale = resolveLocale(formData.get('locale'));
 
   const parsed = registerSchema.safeParse({ full_name, email, password, phone, locale });
   if (!parsed.success) {
@@ -66,7 +63,7 @@ export async function signUpAction(formData: FormData): Promise<ActionState<{ em
   return { ok: true, data: { email: parsed.data.email } };
 }
 
-export async function forgotPasswordAction(formData: FormData): Promise<ActionState<void>> {
+export async function forgotPasswordAction(formData: FormData): Promise<ActionResult<void>> {
   const email = formData.get('email') as string;
   const parsed = forgotPasswordSchema.safeParse({ email });
   if (!parsed.success) {
@@ -83,7 +80,7 @@ export async function forgotPasswordAction(formData: FormData): Promise<ActionSt
   return { ok: true, data: undefined };
 }
 
-export async function resetPasswordAction(formData: FormData): Promise<ActionState<void>> {
+export async function resetPasswordAction(formData: FormData): Promise<ActionResult<void>> {
   const password = formData.get('password') as string;
   const confirm_password = formData.get('confirm_password') as string;
 
@@ -108,7 +105,7 @@ export async function signOutAction(): Promise<void> {
   redirect('/login');
 }
 
-export async function acceptInviteAction(token: string): Promise<ActionState<{ membershipId: string }>> {
+export async function acceptInviteAction(token: string): Promise<ActionResult<{ membershipId: string }>> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('accept_invitation', { p_token: token });
 

@@ -5,7 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Search, Filter, UserCheck, X, Download, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { exportFilesCsvAction } from '@/app/(app)/files/actions';
+import { exportFilesCsvAction } from '@/app/(app)/files/actions/export';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -72,28 +72,30 @@ export function FileListToolbar({
       };
 
       const res = await exportFilesCsvAction(filters);
-      if (!res.success || !res.csv) {
-        toast.error(res.error || 'Erreur lors de l’export');
+      if (!res.ok) {
+        toast.error(res.error || t('exportError'));
         return;
       }
 
-      if (res.isTruncated) {
-        toast.warning('Export limité aux 5 000 premiers dossiers.');
+      const { csv, filename, exported, total, truncated } = res.data;
+
+      if (truncated) {
+        toast.warning(t('exportTruncated', { exported, total }));
       } else {
-        toast.success('Export terminé avec succès.');
+        toast.success(t('exportSuccess'));
       }
 
-      const blob = new Blob([res.csv], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', res.filename);
+      link.setAttribute('download', filename);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch {
-      toast.error('Erreur inattendue lors de l’export');
+      toast.error(t('exportUnexpectedError'));
     } finally {
       setExporting(false);
     }

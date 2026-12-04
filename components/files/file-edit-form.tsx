@@ -15,7 +15,7 @@ import {
   updateFileShipmentAction,
   updateFileBankAction,
   updateFileCustomsAction,
-} from '@/app/(app)/files/actions';
+} from '@/app/(app)/files/actions/crud';
 
 interface FileEditFormProps {
   file: ShippingFileDetail;
@@ -25,6 +25,7 @@ export function FileEditForm({ file }: FileEditFormProps) {
   const router = useRouter();
   const t = useTranslations('files.edit');
   const tDetail = useTranslations('files.detail');
+  const tFileErrors = useTranslations('files.errors');
   const tCommon = useTranslations('common');
 
   // Shipment fields
@@ -79,11 +80,13 @@ export function FileEditForm({ file }: FileEditFormProps) {
         arrivedOn: arrivedOn || null,
       });
 
-      if (!resShipment.success) {
-        if (resShipment.conflict) {
+      const conflictMsg = tFileErrors('conflict');
+
+      if (!resShipment.ok) {
+        if (resShipment.error === conflictMsg) {
           setConflict(true);
         } else {
-          setError(resShipment.error || 'Erreur lors de la mise à jour du transport');
+          setError(resShipment.error || tCommon('error'));
         }
         return;
       }
@@ -97,11 +100,11 @@ export function FileEditForm({ file }: FileEditFormProps) {
         invoiceCurrency,
       });
 
-      if (!resBank.success) {
-        if (resBank.conflict) {
+      if (!resBank.ok) {
+        if (resBank.error === conflictMsg) {
           setConflict(true);
         } else {
-          setError(resBank.error || 'Erreur lors de la mise à jour bancaire');
+          setError(resBank.error || tCommon('error'));
         }
         return;
       }
@@ -116,18 +119,18 @@ export function FileEditForm({ file }: FileEditFormProps) {
         deliveredOn: deliveredOn || null,
       });
 
-      if (!resCustoms.success) {
-        if (resCustoms.conflict) {
+      if (!resCustoms.ok) {
+        if (resCustoms.error === conflictMsg) {
           setConflict(true);
         } else {
-          setError(resCustoms.error || 'Erreur lors de la mise à jour douanière');
+          setError(resCustoms.error || tCommon('error'));
         }
         return;
       }
 
       router.push(`/files/${file.id}`);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur inattendue');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }
@@ -228,7 +231,7 @@ export function FileEditForm({ file }: FileEditFormProps) {
               id="incoterm"
               value={incoterm}
               onChange={(e) => setIncoterm(e.target.value.toUpperCase())}
-              placeholder="FOB, CIF..."
+              placeholder={t('incotermPlaceholder')}
               className="font-mono text-sm uppercase"
             />
           </div>
@@ -307,7 +310,7 @@ export function FileEditForm({ file }: FileEditFormProps) {
               value={invoiceCurrency}
               onChange={(e) => setInvoiceCurrency(e.target.value.toUpperCase())}
               maxLength={3}
-              placeholder="DZD, EUR, USD"
+              placeholder={t('currencyPlaceholder')}
               className="font-mono text-sm uppercase"
             />
           </div>

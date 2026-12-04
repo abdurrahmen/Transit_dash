@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import type { ActionResult } from '@/lib/errors';
 import { cn } from '@/lib/utils';
 import type { Database } from '@/types/database';
 
@@ -26,7 +27,7 @@ interface ChannelDialogProps {
   onSubmit: (
     channel: CustomsChannel,
     inspectionOn?: string | null
-  ) => Promise<{ success: boolean; error?: string }>;
+  ) => Promise<ActionResult>;
 }
 
 export function ChannelDialog({
@@ -64,9 +65,9 @@ export function ChannelDialog({
         channel,
         channel !== 'green' && inspectionOn ? inspectionOn : null
       );
-      if (res.success) {
+      if (res.ok) {
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {

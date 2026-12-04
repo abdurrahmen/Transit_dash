@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Languages } from 'lucide-react';
 
@@ -15,7 +14,6 @@ interface LanguageSwitchProps {
  * Clicking switches the active locale, writes the 'locale' cookie, and refreshes the page.
  */
 export function LanguageSwitch({ currentLocale }: LanguageSwitchProps) {
-  const router = useRouter();
   const nextLocale = currentLocale === 'ar' ? 'fr' : 'ar';
   const label = currentLocale === 'ar' ? 'Français' : 'العربية';
 

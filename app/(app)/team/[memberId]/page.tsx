@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { ArrowLeft, FileText, CheckCircle2, XCircle } from 'lucide-react';
 import { getContext, can } from '@/lib/auth/context';
 import { createClient } from '@/lib/supabase/server';
@@ -47,7 +48,7 @@ export default async function MemberPage({ params }: MemberPageProps) {
   }
 
   const cookieStore = await cookies();
-  const locale = (cookieStore.get('locale')?.value === 'ar' ? 'ar' : 'fr') as 'fr' | 'ar';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
   const t = await getTranslations('team');
   const tStatus = await getTranslations('team.status');
   const tTasks = await getTranslations('team.delegates.tasks');

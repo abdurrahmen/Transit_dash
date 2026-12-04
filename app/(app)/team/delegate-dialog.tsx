@@ -20,6 +20,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { UserCheck } from 'lucide-react';
 import { upsertDelegateAction } from './actions';
 import { useErrorMessage } from '@/lib/use-error-message';
+import { todayDz } from '@/lib/format';
 
 interface MemberOption {
   id: string;
@@ -189,7 +190,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
                 type="text"
                 required
                 defaultValue={delegateToEdit?.customs_reference || ''}
-                placeholder="Ex: DGD-2026-42"
+                placeholder={t('referencePlaceholder')}
                 disabled={isPending}
               />
             </div>
@@ -202,7 +203,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
                 name="declared_on"
                 type="date"
                 required
-                defaultValue={delegateToEdit?.declared_on || new Date().toISOString().split('T')[0]}
+                defaultValue={delegateToEdit?.declared_on || todayDz()}
                 disabled={isPending}
               />
             </div>
@@ -210,7 +211,7 @@ export function DelegateDialog({ members, delegateToEdit, trigger }: DelegateDia
 
           <div className="space-y-2">
             <Label htmlFor="notes" className="text-xs font-semibold">
-              Observations (facultatif)
+              {t('notesLabel')}
             </Label>
             <Input
               id="notes"

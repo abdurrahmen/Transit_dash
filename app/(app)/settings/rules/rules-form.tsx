@@ -390,7 +390,7 @@ export function RulesForm({ initialRules, rulesMeta }: RulesFormProps) {
                     e.target.value.toUpperCase().replace(/[^A-Z]/g, ''),
                   )
                 }
-                placeholder="DT"
+                placeholder={t('prefixPlaceholder')}
               />
             </div>
             {renderMetaAndReset('file_number_prefix')}

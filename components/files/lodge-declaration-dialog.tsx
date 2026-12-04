@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import type { ActionResult } from '@/lib/errors';
 import { todayDz, formatDateDz } from '@/lib/format';
 import { isBadRequired } from '@/lib/domain/rules';
 import { AlertCircle, FileText } from 'lucide-react';
@@ -29,7 +30,7 @@ interface LodgeDeclarationDialogProps {
   onSubmit: (
     declarationNo: string,
     lodgedOn: string
-  ) => Promise<{ success: boolean; error?: string }>;
+  ) => Promise<ActionResult>;
 }
 
 export function LodgeDeclarationDialog({
@@ -83,10 +84,10 @@ export function LodgeDeclarationDialog({
     setError(null);
     try {
       const res = await onSubmit(cleanNo, lodgedOn);
-      if (res.success) {
+      if (res.ok) {
         toast.success(t('successToast'));
         onOpenChange(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
@@ -157,7 +158,7 @@ export function LodgeDeclarationDialog({
                 if (error) setError(null);
               }}
               required
-              placeholder="Ex. 10203040/2026"
+              placeholder={t('declarationNoPlaceholder')}
               className="font-mono text-sm"
               autoFocus
             />

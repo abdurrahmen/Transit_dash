@@ -20,11 +20,7 @@
 # production
 /build
 
-#ignore all the .sql files 
-*.sql
 
-# ignore all the .md files 
-*.md
 
 
 # misc

@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { SidebarContent, type NavGroup } from './sidebar-content';
 import { SidebarDrawer } from './sidebar-drawer';
 import type { AppUserContext } from '@/lib/auth/types';
@@ -20,7 +21,7 @@ function hasPermission(context: AppUserContext | null | undefined, perm: Permiss
 async function getNavData(context?: AppUserContext | null) {
   const cookieStore = await cookies();
   const isCollapsed = cookieStore.get('sidebar-collapsed')?.value === 'true';
-  const locale = cookieStore.get('locale')?.value || 'fr';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
   const t = await getTranslations('nav');
 
   const groups: NavGroup[] = [];
@@ -35,6 +36,7 @@ async function getNavData(context?: AppUserContext | null) {
   if (hasPermission(context, 'clients.read')) {
     workItems.push({ labelKey: 'clients', label: t('clients'), href: '/clients' });
   }
+  workItems.push({ labelKey: 'calculator', label: t('calculator'), href: '/calculator' });
   groups.push({ labelKey: 'groupWork', label: t('groupWork'), items: workItems });
 
   // 2. Group Checks
@@ -81,6 +83,7 @@ async function getNavData(context?: AppUserContext | null) {
  */
 export async function Sidebar({ context }: SidebarProps = {}) {
   const { isCollapsed, locale, navigationGroups, firmName, user } = await getNavData(context);
+  const tA11y = await getTranslations('a11y');
 
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
@@ -92,7 +95,7 @@ export async function Sidebar({ context }: SidebarProps = {}) {
         width: isCollapsed ? '64px' : '248px',
         direction: dir,
       }}
-      aria-label="Main navigation"
+      aria-label={tA11y('mainNav')}
     >
       <SidebarContent
         isCollapsed={isCollapsed}

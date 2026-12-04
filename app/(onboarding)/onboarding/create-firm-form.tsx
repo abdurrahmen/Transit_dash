@@ -54,7 +54,7 @@ export function CreateFirmForm() {
           name="name"
           type="text"
           required
-          placeholder="SARL Transit Express"
+          placeholder={t('firmNamePlaceholder')}
           disabled={isPending}
         />
       </div>
@@ -66,7 +66,7 @@ export function CreateFirmForm() {
             id="city"
             name="city"
             type="text"
-            placeholder="Alger / Port d'Alger"
+            placeholder={t('cityPlaceholder')}
             disabled={isPending}
           />
         </div>

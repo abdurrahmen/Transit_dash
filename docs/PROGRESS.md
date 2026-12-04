@@ -80,29 +80,33 @@
   - [x] 10 dashboard widgets dynamically rendered by permission with WidgetErrorBoundary
   - [x] Command palette search (Ctrl+K / Cmd+K with 200ms debounce, files, clients, quick actions, localStorage recent items)
   - [x] Notifications (bell in Topbar with unread dot, live deadline counter, visibilitychange refresh, /notifications page with tabs, 25/page pagination, mark all read)
-  - [x] Audit log with actor, entity, date range, action, and file filters, expandable diff view with <bdi> and Show more
-  - [x] Export to Excel (files.read_all gated, up to 5,000 files, CSV with UTF-8 BOM, semicolon, CRLF, comma decimal, formula injection guard)
+  - [x] Audit log with actor, entity, date range, action, and file filters, expandable diff view with `<bdi>` and Show more
+  - [x] Export to Excel (files.read_all gated, paginated `.range()` up to 5,000 files, CSV with UTF-8 BOM, semicolon, CRLF, comma decimal, formula injection guard)
   - [x] Print summary (window.print() with A4 15mm print stylesheet, print header, avoid page breaks)
-  - [x] Quality: 133/133 tests passing; 0 ESLint warnings; 25/25 production Next.js routes compiled; 100% FR/AR i18n parity
+  - [x] Quality: 133/133 tests passing at M7
 
-- [x] M8: Polish & Handover
-  - [x] SQL: 090 (demo), 098 (verify)
-  - [x] Demo seed data
-  - [x] Full three-user test
-  - [x] Language/theme review
-  - [x] README with setup
-  - [x] Quality checks (section 12)
-  - [x] pnpm audit
-  - [x] Quality: all checks pass; setup ≤10 steps; ready for production
+- [x] M8: Polish, Review Remediation & Handover
+  - [x] SQL tracked in git (`queries/` including `090_demo_seed.sql`, `091_seed_demurrage_containers.sql`, `092_file_debours.sql`, `098_verify.sql`, and bundled `_all.sql`)
+  - [x] Security & routing hardening: `safeNextPath` open-redirect guard, `resolveLocale()` cookie validation, fail-closed `proxy.ts` using `getClaims()`, `/auth/` route match, client breadcrumbs, `getContext()` error separation + root `error.tsx`, 10-char password minimum, OTP type allow-list on `/auth/confirm`, fail-closed `503` on document access-log failure
+  - [x] Domain & i18n fixes: Algiers clock across all date logic, zero hard-coded JSX prop strings, complete Arabic ICU plurals, paginated CSV export with tab/CR formula guard, `normalizeSearchQuery` mirroring SQL `private.norm`
+  - [x] Code health & docs: unified `ActionResult<T>` across all server actions, split `files/actions.ts` and top 5 oversized view components under 250 lines, resolved all lint/TS issues, renamed `vitest.config.mts`, added missing `error.tsx`/`not-found.tsx`/`loading.tsx` boundaries, inline-end Toaster (`visibleToasts={3}`), `<Suspense>` around `<Topbar>`, `poweredByHeader: false` + HSTS, repo hygiene cleanup, and README/docs aligned with code
+
+## Current Quality Metrics
+- **Tests (`pnpm test`):** 29 test files, 213 tests passing (0 Vitest ESM warnings)
+- **Routes (`app/`):** 30 App Router endpoints (28 pages + 2 route handlers: `/auth/confirm`, `/documents/[versionId]/download`)
+- **TypeScript (`pnpm typecheck`):** 0 errors
+- **ESLint (`pnpm lint`):** 0 errors, 0 warnings
+- **i18n (`messages/fr.json`, `messages/ar.json`):** 1,593 leaf keys each (100% FR/AR parity, complete Arabic plural forms)
+- **Production build (`pnpm build`):** passes cleanly
 
 ## Current Status
-**Working on:** All milestones (M0 through M8) completed, verified, and audited. Ready for production handover.
-**Next step:** Production deployment and handover.
+**Working on:** All milestones (M0–M8) and full code-review remediation completed and verified.
+**Next step:** Manual Supabase Dashboard configuration (URL Configuration, Email Templates, 10-char password policy) and production deployment.
 
 ## Blockers
 None
 
 ## Notes
 - SQL gate: Each milestone waits for SQL confirmation before proceeding with code that depends on database
-- Guard tests run continuously to catch forbidden patterns
+- Guard tests (`tests/guards.test.ts`) enforce logical CSS, design tokens, Algiers date helpers, no `getSession()`, no `select('*')`, no role-name branching, and no literal letters in JSX `placeholder`/`aria-label`/`title`/`alt` props
 - Three-user permission test runs at M3, M6, M8

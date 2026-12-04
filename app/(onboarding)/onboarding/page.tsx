@@ -8,6 +8,7 @@ import { Logo } from '@/components/ui/logo';
 import { LanguageSwitch } from '@/components/layout/language-switch';
 import { ThemeMenu } from '@/components/layout/theme-menu';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { CreateFirmForm } from './create-firm-form';
 import { signOutAction } from '@/app/(auth)/actions';
 import { Building2, Link2, ShieldAlert } from 'lucide-react';
@@ -22,7 +23,7 @@ export default async function OnboardingPage() {
   }
 
   const cookieStore = await cookies();
-  const locale = cookieStore.get('locale')?.value || 'fr';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
 
   if (context?.deactivated) {
     return (

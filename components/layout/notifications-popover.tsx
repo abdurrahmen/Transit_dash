@@ -34,6 +34,8 @@ export function NotificationsPopover({
 }: NotificationsPopoverProps) {
   const router = useRouter();
   const t = useTranslations('notifications');
+  const tMessages = useTranslations('notifications.messages');
+  const tRoles = useTranslations('team.roles');
   const [open, setOpen] = React.useState(false);
   const [unreadCount, setUnreadCount] = React.useState(initialUnreadCount);
   const [localNotifications, setLocalNotifications] = React.useState(notifications);
@@ -180,7 +182,15 @@ export function NotificationsPopover({
                   <div className="mt-0.5">{getIcon(n.type)}</div>
                   <div className="flex-1 min-w-0">
                     <p className={`text-xs leading-snug ${isUnread ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
-                      {formatNotificationMessage(n, locale)}
+                      {formatNotificationMessage(
+                        n,
+                        (key, values) => tMessages(key, values),
+                        (roleKey) =>
+                          tRoles.has(roleKey as Parameters<typeof tRoles.has>[0])
+                            ? tRoles(roleKey as Parameters<typeof tRoles>[0])
+                            : roleKey,
+                        locale,
+                      )}
                     </p>
                     <span className="text-[10px] text-muted-foreground font-mono mt-1 block">
                       {formatDate(n.created_at, 'short')}

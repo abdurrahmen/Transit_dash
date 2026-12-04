@@ -12,6 +12,9 @@ import {
   History,
   CheckCircle,
   XCircle,
+  MessageSquare,
+  Calculator,
+  ScrollText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -31,6 +34,7 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { ActionResult } from '@/lib/errors';
 import {
   Select,
   SelectContent,
@@ -66,9 +70,12 @@ interface FileHeaderActionsProps {
   assignees: AssigneeOption[];
   currentAssigneeId?: string | null;
   onChangeStageClick: () => void;
-  onAssignSubmit: (assigneeId: string) => Promise<{ success: boolean; error?: string }>;
-  onCloseSubmit: () => Promise<{ success: boolean; error?: string }>;
-  onCancelSubmit: (reason: string) => Promise<{ success: boolean; error?: string }>;
+  onShareWhatsAppClick?: () => void;
+  onCalculatorClick?: () => void;
+  onExportCustomsClick?: () => void;
+  onAssignSubmit: (assigneeId: string) => Promise<ActionResult>;
+  onCloseSubmit: () => Promise<ActionResult>;
+  onCancelSubmit: (reason: string) => Promise<ActionResult>;
 }
 
 export function FileHeaderActions({
@@ -84,6 +91,9 @@ export function FileHeaderActions({
   assignees,
   currentAssigneeId,
   onChangeStageClick,
+  onShareWhatsAppClick,
+  onCalculatorClick,
+  onExportCustomsClick,
   onAssignSubmit,
   onCloseSubmit,
   onCancelSubmit,
@@ -114,13 +124,13 @@ export function FileHeaderActions({
     setError(null);
     try {
       const res = await onAssignSubmit(selectedAssignee);
-      if (res.success) {
+      if (res.ok) {
         setAssignDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de la réattribution');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }
@@ -130,7 +140,7 @@ export function FileHeaderActions({
     setLoading(true);
     try {
       const res = await onCloseSubmit();
-      if (res.success) {
+      if (res.ok) {
         setCloseDialogOpen(false);
       }
     } finally {
@@ -146,13 +156,13 @@ export function FileHeaderActions({
     setError(null);
     try {
       const res = await onCancelSubmit(cancelReason.trim());
-      if (res.success) {
+      if (res.ok) {
         setCancelDialogOpen(false);
-      } else if (res.error) {
+      } else {
         setError(res.error);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Erreur lors de l’annulation');
+      setError(err instanceof Error ? err.message : tCommon('error'));
     } finally {
       setLoading(false);
     }
@@ -188,6 +198,27 @@ export function FileHeaderActions({
             <DropdownMenuItem onClick={() => setAssignDialogOpen(true)}>
               <UserCheck className="size-4 me-2" />
               <span>{t('reassign')}</span>
+            </DropdownMenuItem>
+          )}
+
+          {onShareWhatsAppClick && (
+            <DropdownMenuItem onClick={onShareWhatsAppClick}>
+              <MessageSquare className="size-4 me-2 text-success" />
+              <span>{t('shareWhatsApp')}</span>
+            </DropdownMenuItem>
+          )}
+
+          {onCalculatorClick && (
+            <DropdownMenuItem onClick={onCalculatorClick}>
+              <Calculator className="size-4 me-2 text-primary" />
+              <span>{t('customsCalculator')}</span>
+            </DropdownMenuItem>
+          )}
+
+          {onExportCustomsClick && (
+            <DropdownMenuItem onClick={onExportCustomsClick}>
+              <ScrollText className="size-4 me-2 text-primary" />
+              <span>{t('exportCustoms')}</span>
             </DropdownMenuItem>
           )}
 

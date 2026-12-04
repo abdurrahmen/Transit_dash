@@ -12,7 +12,8 @@ import {
   UserCog, 
   Settings, 
   ClipboardList,
-  Loader2
+  Loader2,
+  Calculator,
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Logo } from '@/components/ui/logo';
@@ -25,6 +26,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
   files: FolderOpen,
   clients: Users,
+  calculator: Calculator,
   documents: FileText,
   authorisations: FileCheck,
   team: UserCog,
@@ -65,11 +67,12 @@ export function SidebarContent({
 }: SidebarContentProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setPendingHref(null);
-  }, [pathname]);
+  const [pendingNav, setPendingNav] = React.useState<{
+    href: string;
+    fromPathname: string;
+  } | null>(null);
+  const pendingHref =
+    pendingNav && pendingNav.fromPathname === pathname ? pendingNav.href : null;
 
   const userName = user?.name || 'User';
   const userEmail = user?.email || '';
@@ -143,7 +146,9 @@ export function SidebarContent({
                       onMouseEnter={() => router.prefetch(item.href)}
                       onTouchStart={() => router.prefetch(item.href)}
                       onClick={() => {
-                        if (!isActive) setPendingHref(item.href);
+                        if (!isActive) {
+                          setPendingNav({ href: item.href, fromPathname: pathname });
+                        }
                       }}
                       dir={dir}
                       style={{ direction: dir }}

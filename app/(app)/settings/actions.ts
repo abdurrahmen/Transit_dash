@@ -4,12 +4,11 @@ import { createClient } from '@/lib/supabase/server';
 import { getContext, can } from '@/lib/auth/context';
 import { updateProfileSchema, changePasswordSchema } from '@/lib/validation/auth';
 import { updateFirmSchema } from '@/lib/validation/firm';
-import { getErrorMessageKey } from '@/lib/errors';
-import type { ActionState } from '@/app/(auth)/actions';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 
-export async function updateProfileAction(formData: FormData): Promise<ActionState<void>> {
+export async function updateProfileAction(formData: FormData): Promise<ActionResult<void>> {
   const full_name = formData.get('full_name') as string;
   const phone = formData.get('phone') as string;
   const locale = formData.get('locale') as string;
@@ -51,7 +50,7 @@ export async function updateProfileAction(formData: FormData): Promise<ActionSta
   return { ok: true, data: undefined };
 }
 
-export async function changePasswordAction(formData: FormData): Promise<ActionState<void>> {
+export async function changePasswordAction(formData: FormData): Promise<ActionResult<void>> {
   const password = formData.get('password') as string;
   const confirm_password = formData.get('confirm_password') as string;
 
@@ -72,7 +71,7 @@ export async function changePasswordAction(formData: FormData): Promise<ActionSt
   return { ok: true, data: undefined };
 }
 
-export async function updateFirmAction(formData: FormData): Promise<ActionState<void>> {
+export async function updateFirmAction(formData: FormData): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'firm.manage') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };

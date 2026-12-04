@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { ThemeProvider } from 'next-themes';
 import { cookies } from 'next/headers';
+import { resolveLocale } from '@/lib/i18n/locale';
 import { DirectionProvider } from '@/components/ui/direction';
 import "./globals.css";
 
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Get locale from cookie (default: 'fr')
   const cookieStore = await cookies();
-  const locale = cookieStore.get('locale')?.value || 'fr';
+  const locale = resolveLocale(cookieStore.get('locale')?.value);
   
   // Get messages for the current locale
   const messages = await getMessages();
@@ -69,10 +70,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange={false}
         >
           <DirectionProvider dir={dir}>
-            <NavigationProgress />
             <NextIntlClientProvider messages={messages} locale={locale}>
+              <NavigationProgress />
               {children}
-              <Toaster position="top-center" richColors />
+              <Toaster
+                position={locale === 'ar' ? 'bottom-left' : 'bottom-right'}
+                visibleToasts={3}
+                richColors
+              />
             </NextIntlClientProvider>
           </DirectionProvider>
         </ThemeProvider>

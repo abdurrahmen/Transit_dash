@@ -10,16 +10,16 @@ import {
   type UpdateClientInput,
   type ClientContactInput,
 } from '@/lib/validation/client';
-import { getErrorMessageKey } from '@/lib/errors';
+import { getErrorMessageKey, type ActionResult } from '@/lib/errors';
 import { revalidatePath } from 'next/cache';
 
-export type ClientActionState<T = unknown> =
-  | { ok: true; data: T }
-  | { ok: false; error: string; duplicateClientId?: string };
+export type ClientActionResult<T = void> =
+  | ActionResult<T>
+  | { ok: false; error: string; duplicateClientId: string };
 
 export async function createClientAction(
   input: CreateClientInput,
-): Promise<ClientActionState<{ id: string }>> {
+): Promise<ClientActionResult<{ id: string }>> {
   const context = await getContext();
   if (!can(context, 'clients.write') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -86,7 +86,7 @@ export async function createClientAction(
 
 export async function updateClientAction(
   input: UpdateClientInput,
-): Promise<ClientActionState<void>> {
+): Promise<ClientActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'clients.write') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -170,7 +170,7 @@ export async function updateClientAction(
 
 export async function archiveClientAction(
   clientId: string,
-): Promise<ClientActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'clients.archive') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -196,7 +196,7 @@ export async function archiveClientAction(
 
 export async function restoreClientAction(
   clientId: string,
-): Promise<ClientActionState<void>> {
+): Promise<ClientActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'clients.archive') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -249,7 +249,7 @@ export async function restoreClientAction(
 
 export async function upsertContactAction(
   input: ClientContactInput,
-): Promise<ClientActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'clients.write') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };
@@ -317,7 +317,7 @@ export async function upsertContactAction(
 export async function deleteContactAction(
   contactId: string,
   clientId: string,
-): Promise<ClientActionState<void>> {
+): Promise<ActionResult<void>> {
   const context = await getContext();
   if (!can(context, 'clients.write') || !context?.firm?.id) {
     return { ok: false, error: 'errors.unauthorized' };

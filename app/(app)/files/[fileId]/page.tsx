@@ -10,6 +10,7 @@ import type { FileNoteItem } from '@/components/files/notes-thread';
 import type { ChecklistRowItem, OtherDocumentItem } from '@/components/documents/document-list';
 import type { DocTypeOption } from '@/components/documents/add-document-dialog';
 import type { VersionInfo } from '@/components/documents/versions-popover';
+import type { DeboursItem } from '@/lib/domain/debours';
 
 interface FileDetailPageProps {
   params: Promise<{
@@ -71,17 +72,44 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       search_text,
       created_at,
       updated_at,
-      clients:client_id (name, nif),
-      product_families:product_family_id (name),
-      assignee:assigned_to (full_name),
-      creator:created_by (full_name)
+      clients:client_id (
+        id,
+        name,
+        legal_form,
+        trade_register_no,
+        nif,
+        nis,
+        tax_article,
+        address,
+        city,
+        wilaya,
+        phone,
+        email,
+        bank_name
+      ),
+      product_families:product_family_id (name)
     `)
     .eq('id', fileId)
     .single();
 
   if (fileErr || !file) {
+    console.error('[FileDetailPage Error]', {
+      fileId,
+      code: fileErr?.code,
+      message: fileErr?.message,
+      details: fileErr?.details,
+      hint: fileErr?.hint,
+      hasFile: !!file,
+    });
     notFound();
   }
+
+  // 1b. Fetch firm details for customs declaration
+  const { data: firmData } = await supabase
+    .from('firms')
+    .select('id, name, address, city, phone, email, licence_reference')
+    .eq('id', file.firm_id)
+    .maybeSingle();
 
   // 2. Fetch deadlines for this file
   const { data: deadlines } = await supabase
@@ -97,15 +125,30 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     .eq('file_id', fileId)
     .order('created_at');
 
-  // 4. Fetch notes with author names
+  // 3b. Fetch debours
+  let debours: DeboursItem[] = [];
+  try {
+    const { data: deboursData, error: deboursErr } = await supabase
+      .from('file_debours')
+      .select('id, firm_id, file_id, category, description, amount_dzd, receipt_no, paid_by, paid_on, status, notes, created_at, updated_at')
+      .eq('file_id', fileId)
+      .order('paid_on', { ascending: false, nullsFirst: false });
+
+    if (!deboursErr && deboursData) {
+      debours = deboursData as unknown as DeboursItem[];
+    }
+  } catch {
+    debours = [];
+  }
+
+  // 4. Fetch notes
   const { data: rawNotes } = await supabase
     .from('file_notes')
     .select(`
       id,
       body,
       created_at,
-      created_by,
-      creator:created_by (full_name)
+      created_by
     `)
     .eq('file_id', fileId)
     .order('created_at', { ascending: false });
@@ -119,8 +162,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       to_stage,
       note,
       changed_at,
-      changed_by,
-      author:changed_by (full_name)
+      changed_by
     `)
     .eq('file_id', fileId)
     .order('changed_at', { ascending: false });
@@ -136,6 +178,25 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     name: m.full_name,
   }));
 
+  // Resolve user profile names for file creator, assignee, note authors, and stage changers
+  const userIds = Array.from(
+    new Set(
+      [
+        file.assigned_to,
+        file.created_by,
+        file.declaration_lodged_by,
+        ...(rawNotes || []).map((n) => n.created_by),
+        ...(stageHistory || []).map((sh) => sh.changed_by),
+      ].filter(Boolean) as string[]
+    )
+  );
+
+  const { data: userProfiles } = userIds.length > 0
+    ? await supabase.from('profiles').select('id, full_name').in('id', userIds)
+    : { data: [] };
+
+  const userNameMap = new Map((userProfiles || []).map((p) => [p.id, p.full_name]));
+
   // Build timeline events
   const timelineEvents: TimelineEvent[] = [];
 
@@ -144,7 +205,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     id: `creation-${file.id}`,
     type: 'created',
     timestamp: file.created_at,
-    actor_name: (file.creator as { full_name?: string } | null)?.full_name || null,
+    actor_name: file.created_by ? userNameMap.get(file.created_by) || null : null,
   });
 
   // Stage changes
@@ -153,7 +214,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       id: `sh-${sh.id}`,
       type: 'stage_change',
       timestamp: sh.changed_at,
-      actor_name: (sh.author as { full_name?: string } | null)?.full_name || null,
+      actor_name: sh.changed_by ? userNameMap.get(sh.changed_by) || null : null,
       from_stage: sh.from_stage,
       to_stage: sh.to_stage,
       note: sh.note,
@@ -166,7 +227,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       id: `note-${n.id}`,
       type: 'note',
       timestamp: n.created_at,
-      actor_name: (n.creator as { full_name?: string } | null)?.full_name || null,
+      actor_name: n.created_by ? userNameMap.get(n.created_by) || null : null,
       body: n.body,
     });
   });
@@ -206,27 +267,46 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
     body: n.body,
     created_at: n.created_at,
     created_by: n.created_by,
-    creator_name: (n.creator as unknown as { full_name?: string } | null)?.full_name || null,
+    creator_name: n.created_by ? userNameMap.get(n.created_by) || null : null,
   }));
 
-  let lodgedByName: string | null = null;
-  if (file.declaration_lodged_by) {
-    const { data: lodgedByProfile } = await supabase
-      .from('profiles')
-      .select('full_name')
-      .eq('id', file.declaration_lodged_by)
-      .maybeSingle();
-    lodgedByName = lodgedByProfile?.full_name || null;
-  }
+  const lodgedByName = file.declaration_lodged_by
+    ? userNameMap.get(file.declaration_lodged_by) || null
+    : null;
+
+  const rawClient = file.clients as unknown as {
+    name: string;
+    nif?: string | null;
+    phone?: string | null;
+    legal_form?: string | null;
+    trade_register_no?: string | null;
+    nis?: string | null;
+    tax_article?: string | null;
+    address?: string | null;
+    city?: string | null;
+    wilaya?: string | null;
+  } | null;
 
   const fileDetail: ShippingFileDetail = {
     ...file,
-    client_name: (file.clients as unknown as { name: string; nif?: string | null } | null)?.name || 'Client',
-    client_nif: (file.clients as unknown as { name: string; nif?: string | null } | null)?.nif || null,
-    assignee_name: (file.assignee as unknown as { full_name?: string } | null)?.full_name || null,
-    creator_name: (file.creator as unknown as { full_name?: string } | null)?.full_name || null,
+    client_name: rawClient?.name || 'Client',
+    client_nif: rawClient?.nif || null,
+    client_phone: rawClient?.phone || null,
+    client_legal_form: rawClient?.legal_form || null,
+    client_trade_register_no: rawClient?.trade_register_no || null,
+    client_nis: rawClient?.nis || null,
+    client_tax_article: rawClient?.tax_article || null,
+    client_address: rawClient?.address || null,
+    client_city: rawClient?.city || null,
+    client_wilaya: rawClient?.wilaya || null,
+    assignee_name: file.assigned_to ? userNameMap.get(file.assigned_to) || null : null,
+    creator_name: file.created_by ? userNameMap.get(file.created_by) || null : null,
     product_family_name: (file.product_families as unknown as { name: string } | null)?.name || null,
     lodged_by_name: lodgedByName,
+    firm_licence_reference: firmData?.licence_reference || null,
+    firm_address: firmData?.address || null,
+    firm_city: firmData?.city || null,
+    firm_phone: firmData?.phone || null,
   };
 
   const canUpdate = can(context, 'files.update');
@@ -511,6 +591,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       file={fileDetail}
       deadlines={(deadlines as DeadlineItem[]) || []}
       containers={(containers as ContainerRow[]) || []}
+      debours={debours}
       notes={notesList}
       timelineEvents={timelineEvents}
       assignees={assignees}
@@ -540,6 +621,7 @@ export default async function FileDetailPage({ params }: FileDetailPageProps) {
       warningDays={warningDays}
       canWriteAuthorisations={canWriteAuthorisations}
       canReadAudit={can(context, 'audit.read')}
+      firmName={context?.firm?.name}
     />
   );
 }
